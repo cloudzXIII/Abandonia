@@ -860,6 +860,52 @@ return {
 		  "by the number of owned jokers"
         },
       },
+	  c_abn_antiquity = {
+        name = "Antiquity",
+        text = {
+		  {
+			"Give {C:dark_edition}Abandoned Edition{} to the {C:attention}leftmost{} Joker",
+			"and {C:dark_edition}Vintage Edition{} to the {C:attention}rightmost{} Joker",
+		  },
+		  {
+			"If {C:attention}Returnia{} is active",
+			"another Joker gains {C:dark_edition}Calotype Edition",
+		  },
+		  {
+			"For every owned {C:attention}Joker{}",
+			"a random card in your {C:attention}deck{}",
+			"loses {C:chips}1{} Chip per owned Joker",
+		  },
+        },
+      },
+	  c_abn_intensity = {
+        name = "Intensity",
+        text = {
+		  {
+			"Level up all {C:attention}Underhands{} by the",
+			"{C:attention}highest level{} of any Poker Hand",
+			"{C:inactive}Currently:{} {C:attention}+#1#{}",
+		  },
+		  {
+			"If {C:attention}Returnia{} is active",
+			"increase the {C:attention}Imaginary{} level of all Hands by {C:attention}+2{}",
+		  },
+        },
+      },
+	  c_abn_order = {
+        name = "Order",
+        text = {
+		  {
+			"If you own the same number of {C:attention}Jokers{} and {C:attention}Consumables{}",
+			"give all of them either {C:dark_edition}Foil{}, {C:dark_edition}Holographic{} or {C:dark_edition}Polychrome{}",
+			"Increase the winning Ante by their {C:attention}combined number{}",
+		  },
+		  {
+			"If {C:attention}Cut-Out{} is active",
+			"{C:attention}evolve{} all {C:attention}evolvable{} Jokers",
+		  },
+        },
+      },
     },
   }
 }
