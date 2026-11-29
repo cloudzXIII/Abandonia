@@ -780,16 +780,6 @@ SMODS.Consumable {
 	},
 }
 
---[[
-For common effect of:
-Selected Joker gains <Edition>, and a number
-of random cards [in your full deck/held in hand] are
-<effect>, equal to number of owned jokers
-
-With optional:
-If the Cut-Out mod is installed,
-another random Joker gains <Cut-Out Edition>
---]]
 local function joker_edition_at_cost_of_cards(self, card, edition, list, card_effect, card_condition, cutout_edition)
   local target_joker = ABN.highlighted_jokers()[1]
   local jokers_owned = ABN.count_jokers()
@@ -1577,3 +1567,272 @@ SMODS.Consumable {
     artist = "TriangleSnack"
   },
 }
+
+SMODS.Consumable {
+  key = 'antiquity',
+  set = 'Spectral',
+  atlas = 'AbandoniaSpectrals',
+  pos = { x = 0, y = 5 },
+  cost = 4,
+  config = {},
+
+  loc_vars = function(self, info_queue, card)
+    info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_abandond
+    info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_vintage
+    if RETURNIA and G.P_CENTERS.e_returnia_calotype then
+      info_queue[#info_queue + 1] = G.P_CENTERS.e_returnia_calotype
+    end
+    return { vars = { G.jokers and #G.jokers.cards or 0 } }
+  end,
+  can_use = function(self, card)
+    return G.jokers and #G.jokers.cards > 0
+  end,
+  use = function(self, card, area, copier)
+    local jokers = G.jokers.cards
+    local leftmost = jokers[1]
+    local rightmost = jokers[#jokers]
+
+    local calotype_joker
+    if RETURNIA and G.P_CENTERS.e_returnia_calotype then
+      local candidates = {}
+      for _, j in ipairs(jokers) do
+        if j ~= leftmost and j ~= rightmost then
+          candidates[#candidates + 1] = j
+        end
+      end
+      if #candidates > 0 then
+        calotype_joker = pseudorandom_element(candidates, pseudoseed('returnia_antiquity_calotype'))
+      end
+    end
+
+    local deck_targets = { unpack(G.deck.cards) }
+    pseudoshuffle(deck_targets, pseudoseed('returnia_antiquity_deck'))
+
+    G.E_MANAGER:add_event(Event({
+      trigger = 'after',
+      delay = 0.4,
+      func = function()
+        play_sound('tarot1')
+        card:juice_up(0.3, 0.5)
+        return true
+      end
+    }))
+
+    G.E_MANAGER:add_event(Event({
+      trigger = 'after',
+      delay = 0.3,
+      func = function()
+        leftmost:set_edition('e_abn_abandond', true)
+        leftmost:juice_up(0.3, 0.5)
+        play_sound('card1')
+        return true
+      end
+    }))
+
+    if rightmost ~= leftmost then
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.3,
+        func = function()
+          rightmost:set_edition('e_abn_vintage', true)
+          rightmost:juice_up(0.3, 0.5)
+          play_sound('card1')
+          return true
+        end
+      }))
+    end
+
+    if calotype_joker then
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.3,
+        func = function()
+          calotype_joker:set_edition('e_returnia_calotype', true)
+          calotype_joker:juice_up(0.3, 0.5)
+          play_sound('card1')
+          return true
+        end
+      }))
+    end
+
+    G.E_MANAGER:add_event(Event({
+      trigger = 'after',
+      delay = 0.3,
+      func = function()
+        local count = #jokers
+        for i = 1, math.min(count, #deck_targets) do
+          deck_targets[i].ability.perma_bonus = (deck_targets[i].ability.perma_bonus or 0) - count
+        end
+        card:juice_up(0.3, 0.5)
+        return true
+      end
+    }))
+    delay(0.5)
+  end,
+
+  abn_artist_credits = {
+    artist = "Littlesamu"
+  },
+}
+
+
+SMODS.Consumable {
+  key = 'intensity',
+  set = 'Spectral',
+  atlas = 'AbandoniaSpectrals',
+  pos = { x = 1, y = 5 },
+  cost = 4,
+  config = {},
+
+  loc_vars = function(self, info_queue, card)
+    local highest_level = 0
+
+    if G.GAME and G.GAME.hands then
+      for hand_key, hand_data in pairs(G.GAME.hands) do
+        if hand_data.level > highest_level then
+          highest_level = hand_data.level
+        end
+      end
+    end
+
+    return { vars = { highest_level } }
+  end,
+
+  in_pool = function(self, args)
+    return G.GAME.abn_underhands_unlocked
+  end,
+
+  can_use = function(self, card)
+    return true
+  end,
+
+  use = function(self, card, area, copier)
+    local highest_level = 0
+
+    for hand_key, hand_data in pairs(G.GAME.hands) do
+      if hand_data.level > highest_level then
+        highest_level = hand_data.level
+      end
+    end
+
+    local underhand_count = 0
+
+    if G.GAME.abn_underhands and Abandonia and Abandonia.Underhands then
+      for hand_key, uh in pairs(Abandonia.Underhands) do
+        local hand_data = G.GAME.abn_underhands[hand_key]
+
+        if hand_data then
+          hand_data.level = (hand_data.level or 1) + highest_level
+          underhand_count = underhand_count + 1
+        end
+      end
+    end
+
+    G.E_MANAGER:add_event(Event({
+      trigger = 'after',
+      delay = 0.4,
+      func = function()
+        play_sound('tarot1')
+        card:juice_up(0.3, 0.5)
+        return true
+      end
+    }))
+
+    if RETURNIA and RETURNIA.level_up_all_imaginary then
+      RETURNIA.level_up_all_imaginary(card, 2)
+    end
+
+    delay(0.5)
+  end,
+
+  abn_artist_credits = {
+    artist = "Littlesamu"
+  },
+}
+
+
+SMODS.Consumable {
+    key = 'order',
+    set = 'Spectral',
+	atlas = 'AbandoniaSpectrals',
+	pos = { x = 2, y = 5 },
+	cost = 4,
+    config = { extra = {} },
+
+    abn_artist_credits = {
+        artist = "Littlesamu"
+    },
+
+    loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = G.P_CENTERS.e_foil
+		info_queue[#info_queue + 1] = G.P_CENTERS.e_holo
+		info_queue[#info_queue + 1] = G.P_CENTERS.e_polychrome
+        return { vars = {} }
+    end,
+
+    can_use = function(self, card)
+        return G.jokers and G.consumeables and #G.jokers.cards == #G.consumeables.cards or G.jokers and G.consumeables and #G.jokers.cards == #G.consumeables.cards - 1
+    end,
+
+    use = function(self, card, area, copier)
+        if G.jokers and G.consumeables and #G.jokers.cards == #G.consumeables.cards then
+
+            local total = #G.jokers.cards + #G.consumeables.cards
+
+            local editions = {
+                'e_foil',
+                'e_holo',
+                'e_polychrome'
+            }
+
+            local targets = {}
+
+            for _, joker in ipairs(G.jokers.cards) do
+                targets[#targets + 1] = joker
+            end
+
+            for _, consumable in ipairs(G.consumeables.cards) do
+                targets[#targets + 1] = consumable
+            end
+
+            for i, target in ipairs(targets) do
+                local edition = pseudorandom_element(
+                    editions,
+                    pseudoseed('abn_order' .. i)
+                )
+
+                G.E_MANAGER:add_event(Event({
+                    trigger = 'after',
+                    delay = 0.3,
+                    func = function()
+                        if target and not target.removed then
+                            target:set_edition(edition, true, true)
+                            target:juice_up(0.5, 0.5)
+                            play_sound('card1')
+                        end
+                        return true
+                    end
+                }))
+            end
+
+            G.GAME.win_ante = G.GAME.win_ante + total
+        end
+
+        if ABN and ABN.get_evolution and G.jokers then
+            local targets = {}
+
+            for _, joker in ipairs(G.jokers.cards) do
+                if ABN.get_evolution(joker) and not joker.debuff then
+                    targets[#targets + 1] = joker
+                end
+            end
+
+            for _, joker in ipairs(targets) do
+                joker:abn_init_evo()
+                joker.ability.abn_evo.ready = true
+                joker:abn_evolve()
+            end
+        end
+    end,
+}
+

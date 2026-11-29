@@ -723,11 +723,11 @@ SMODS.Voucher({
 })
 
 SMODS.Voucher({
-    key = "power_rank",
+    key = "empower",
     atlas = "AbandoniaVouchers",
     pos = {
-        x = 0,
-        y = 3,
+        x = 1,
+        y = 5,
     },
     cost = 10,
     in_pool = function(self, args)
@@ -737,19 +737,70 @@ SMODS.Voucher({
 			end
 		end
 	end,
-    
+
+    abn_artist_credits = {
+        artist = "Littlesamu",
+    },
+})
+
+SMODS.Voucher({
+    key = "power_rank",
+    atlas = "AbandoniaVouchers",
+    pos = {
+        x = 0,
+        y = 3,
+    },
+    cost = 10,
+    requires = { "v_abn_empower" },
+
     abn_artist_credits = {
         artist = "0kronix",
     },
 })
 
+local function abn_enh_pool(is_vanilla)
+	local pool = {}
+	for _, key in ipairs(ABN.EnhStickerPool) do
+		local sticker = ABN.EnhStickers[key]
+		if sticker and (sticker.abn_vanilla and true or false) == is_vanilla then
+			table.insert(pool, key)
+		end
+	end
+	return pool
+end
+local old_set_cost = Card.set_cost
+function Card:set_cost()
+	old_set_cost(self)
+	if self.ability and self.ability.abn_enh_cost then
+		self.cost = self.cost + self.ability.abn_enh_cost
+	end
+end
+
 local old_card_for_shop = create_card_for_shop
 function create_card_for_shop(area)
 	local card = old_card_for_shop(area)
-	if G.GAME.used_vouchers["v_abn_power_rank"] and card and card.ability and card.ability.set == "Joker" and pseudorandom(pseudoseed("v_abn_power_rank")) > 0.8 then
-		local enh_sticker = SMODS.poll_object({pool = ABN.EnhStickerPool, seed = "abn_enhstickerpool"})
+	if card and card.ability and card.ability.set == "Joker" then
+		local enh_sticker = nil
+		local cost_increase = 0
+
+		if G.GAME.used_vouchers["v_abn_power_rank"] then
+			if SMODS.pseudorandom_probability(card, "v_abn_power_rank_nonvanilla", 1, 6) then
+				enh_sticker = SMODS.poll_object({pool = abn_enh_pool(false), seed = "abn_power_rank_nonvanilla"})
+			elseif SMODS.pseudorandom_probability(card, "v_abn_power_rank_vanilla", 1, 3) then
+				enh_sticker = SMODS.poll_object({pool = abn_enh_pool(true), seed = "abn_power_rank_vanilla"})
+			end
+			cost_increase = 4
+		elseif G.GAME.used_vouchers["v_abn_empower"] then
+			if SMODS.pseudorandom_probability(card, "v_abn_empower", 1, 5) then
+				enh_sticker = SMODS.poll_object({pool = abn_enh_pool(true), seed = "abn_empower_vanilla"})
+			end
+			cost_increase = 2
+		end
+
 		if enh_sticker then
 			card:add_sticker(enh_sticker, true)
+			card.ability.abn_enh_cost = cost_increase
+			card:set_cost()
 		end
 	end
 
@@ -2128,6 +2179,28 @@ SMODS.Voucher {
   end,
 }
 
+
+local abn_vanilla_editions = {
+  e_foil = true,
+  e_holo = true,
+  e_polychrome = true,
+  e_negative = true,
+}
+
+local function abn_is_vanilla_blind_edition(blind_edition)
+  return abn_vanilla_editions[blind_edition.counterpart] == true
+end
+
+local function abn_force_blind_editions(modded, force)
+  for key, blind_edition in pairs(ABN.BlindEditions) do
+    if abn_is_vanilla_blind_edition(blind_edition) ~= modded then
+      ABN.force_blind_edition(key, false)
+    else
+      ABN.force_blind_edition(key, force)
+    end
+  end
+end
+
 local function abn_roll_pending_blind_editions()
   local blind_states = G.GAME.round_resets.blind_states or {}
   G.GAME.abn_blind_edition = G.GAME.abn_blind_edition or {}
@@ -2217,20 +2290,9 @@ SMODS.Voucher {
   end,
 
   redeem = function(self, card)
+    abn_force_blind_editions(false, true)
     abn_roll_pending_blind_editions()
   end,
-
-  calculate = function(self, card, context)
-    if context.abn_modify_blind_edition_pool then
-      local rep_pool = {}
-      for _, obj in pairs(context.abn_modify_blind_edition_pool) do
-        if ABN.BlindEditions[obj.name].vanilla then
-          table.insert(rep_pool, obj)
-        end
-      end
-      return rep_pool
-    end
-  end
 }
 
 SMODS.Voucher {
@@ -2246,18 +2308,7 @@ SMODS.Voucher {
   },
 
   redeem = function(self, card)
+    abn_force_blind_editions(true, true)
     abn_roll_pending_blind_editions()
   end,
-
-  calculate = function(self, card, context)
-    if context.abn_modify_blind_edition_pool then
-      local rep_pool = {}
-      for _, obj in pairs(context.abn_modify_blind_edition_pool) do
-        if not ABN.BlindEditions[obj.name].vanilla then
-          table.insert(rep_pool, obj)
-        end
-      end
-      return rep_pool
-    end
-  end
 }

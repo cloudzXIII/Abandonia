@@ -406,7 +406,7 @@ SMODS.Edition {
     key = 'abn_vintage',
     shader = "plata",
     discovered = true,
-    config = { chips = 2, mult = 1, dollars = 1 },
+    config = { chips = 5, mult = 8, dollars = 1 },
     in_shop = true,
     weight = 1.2,
     extra_cost = 4,
