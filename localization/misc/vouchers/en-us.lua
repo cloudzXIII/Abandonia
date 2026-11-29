@@ -204,11 +204,19 @@ return {
           "Earn {C:money}$2{} on every purchase",
         }
       },
+	  v_abn_empower = {
+        name = "Empower",
+        text = {
+          "{C:green}1 in 5{} Jokers in the shop have a {C:attention}Vanilla Enhancement{}",
+          "their {C:money}cost{} is {C:attention}increased{} by {C:money}$2{}",
+        }
+      },
       v_abn_power_rank = {
         name = "Power Rank",
         text = {
-          "{C:attention}Jokers{} may appear in the",
-          "shop with an {C:attention}Enhancement",
+          "{C:green}1 in 3{} Jokers in the shop have a {C:attention}Vanilla{} {C:dark_edition}Enhancement{}",
+		  "{C:green}1 in 6{} have a {C:attention}Modded{} {C:dark_edition}Enhancement{}",
+          "their {C:money}cost{} is {C:attention}increased{} by {C:money}$4{}",
         }
       },
       --#region Newestia
