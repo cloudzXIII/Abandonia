@@ -37,6 +37,16 @@ SMODS.Joker {
             }
         }
     end,
+	
+	add_to_deck = function(self, card, from_debuff)
+		G.GAME.abn_underhands_unlocked = true
+    end,
+
+    remove_from_deck = function(self, card, from_debuff)
+        if not next(SMODS.find_card('v_abn_forbidden_fruit' and not next(SMODS.find_card('v_abn_illegal_glove')))) then
+			G.GAME.abn_underhands_unlocked = false
+		end
+    end,
 
     calculate = function(self, card, context)
         local hand = G.GAME and G.GAME.current_round and G.GAME.current_round.current_hand
