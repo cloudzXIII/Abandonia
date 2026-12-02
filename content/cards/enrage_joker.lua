@@ -28,15 +28,14 @@ SMODS.Joker {
       local target_needed = card.ability.extra.selected - current_forced
       if target_needed > 0 and #available_cards > 0 then
         G.hand:unhighlight_all()
+		pseudoshuffle(available_cards, 'enrage_choice')
 
         for i = 1, math.min(target_needed, #available_cards) do
-          local forced_card, key = pseudorandom_element(available_cards, pseudoseed('enrage_choice'))
+          local forced_card = available_cards[i]
 
           forced_card.ability.forced_selection = true
           forced_card.ability.enrage_selected = true
           G.hand:add_to_highlighted(forced_card)
-
-          table.remove(available_cards, key)
         end
       end
     end
@@ -45,10 +44,10 @@ SMODS.Joker {
         x_chips = card.ability.extra.x_chips
       }
     end
-    if context.after and context.cardarea == G.play then
-      if context.other_card.ability.enrage_selected then
-        context.other_card.ability.forced_selection = nil
-        context.other_card.ability.enrage_selected = nil
+    if context.pre_discard or context.after or context.debuffed_hand then
+      for _, c in ipairs(G.playing_cards) do
+        c.ability.forced_selection = nil
+        c.ability.enrage_selected = nil
       end
     end
   end,
