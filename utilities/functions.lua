@@ -191,7 +191,7 @@ function ABN.get_missing_ranks()
       end
     end
 
-    for _, rank in ipairs(SMODS.Rank.obj_buffer) do
+    for _, rank in ipairs(G.GAME.abn_starting_ranks) do
       if not current_ranks[rank] then
         table.insert(missing_ranks, rank)
       end

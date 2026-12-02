@@ -474,6 +474,21 @@ function ABN.reset_game_globals(run_start)
 				G.GAME.abn_hidden_hand_list[#G.GAME.abn_hidden_hand_list + 1] = k
 			end
 		end
+
+        --Used for ABN.get_missing_ranks()
+		G.GAME.abn_starting_ranks = {}
+		local rank_map = {}
+		G.E_MANAGER:add_event(Event({
+			func = function()
+				for _, card in ipairs(G.playing_cards) do
+					if not SMODS.has_no_rank(card) and not rank_map[card.base.value] then
+						rank_map[card.base.value] = true
+						table.insert(G.GAME.abn_starting_ranks, card.base.value)
+					end
+				end
+				return true
+			end
+		}))
 	end
 end
 

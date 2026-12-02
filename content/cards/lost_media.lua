@@ -3,6 +3,9 @@ SMODS.Joker {
 
   loc_vars = function(self, info_queue, card)
     local missing_ranks = ABN.get_missing_ranks() or {}
+    for i, v in ipairs(missing_ranks) do
+      missing_ranks[i] = localize(v, 'ranks')
+    end
     local ranks = (#missing_ranks > 0) and table.concat(missing_ranks, ", ") or "None"
     local xmult = 1 + (#missing_ranks * card.ability.extra.x_mult_gain)
     return { vars = { xmult, card.ability.extra.x_mult_gain, ranks } }

@@ -29,44 +29,13 @@ SMODS.Joker {
 
   -- Only allow this Joker to appear if at least one rank is completely gone from the deck
   in_pool = function(self, args)
-    if not G.playing_cards then return false end
-    
-    local ranks_in_deck = {}
-    for _, playing_card in ipairs(G.playing_cards) do
-      if playing_card.base and playing_card.base.value then
-        ranks_in_deck[playing_card.base.value] = true
-      end
-    end
-
-    local standard_ranks = {'2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace'}
-    for _, rank in ipairs(standard_ranks) do
-      if not ranks_in_deck[rank] then
-        return true -- Found a missing rank, it's safe to put in the pool immediately
-      end
-    end
-
-    return false
+    return #ABN.get_missing_ranks() > 0
   end,
 
   calculate = function(self, card, context) 
     -- When selecting blind
     if context.setting_blind and not context.blueprint then
-      local ranks_in_deck = {}
-      for _, playing_card in ipairs(G.playing_cards) do
-        if playing_card.base and playing_card.base.value then
-          ranks_in_deck[playing_card.base.value] = true
-        end
-      end
-
-      local missing_count = 0
-      local standard_ranks = {'2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace'}
-      
-      for _, rank in ipairs(standard_ranks) do
-        if not ranks_in_deck[rank] then
-          missing_count = missing_count + 1
-        end
-      end
-
+      local missing_count = #ABN.get_missing_ranks()
       if missing_count > 0 then
         -- Upgrade the regular chips
         card.ability.extra.chips = card.ability.extra.chips + (card.ability.extra.chipsadd * missing_count)
