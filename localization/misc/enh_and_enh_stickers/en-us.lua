@@ -541,6 +541,14 @@ return {
           "{C:gold}+#1#{} Ascension Power",
         },
       },
+	  abn_stk_discontinued = {
+        name = "Discontinued",
+        text = {
+          "{C:chips}+#1#{} Chips and {C:attention}+#2#{} Ascension Power",
+		  "per unique {C:attention}Tag{} obtained this run",
+		  "{C:inactive}(Currently {C:chips}+#3# {C:inactive}Chips{} {C:gold}+#4#{} {C:inactive}Ascension)",
+        },
+      },
       --#endregion
     }
   },
@@ -575,6 +583,7 @@ return {
       abn_stk_flux = "Flux",
       abn_stk_zen = "Zen",
       abn_stk_plank = "Plank",
+	  abn_stk_discontinued = "Discontinued",
     }
   }
 }
