@@ -582,7 +582,11 @@ SMODS.Edition {
 				xchips = h.chips
 			}
 		end
-	end
+	end,
+	
+	abn_artist_credits = {
+        artist = "Kranlax"
+    },
 }
 
 SMODS.Sound({
@@ -612,7 +616,11 @@ SMODS.Edition {
 				chips = h.chips
 			}
 		end
-	end
+	end,
+	
+	abn_artist_credits = {
+        artist = "Kranlax"
+    },
 }
 
 local function fragment_card(card, effect, context)
@@ -694,7 +702,11 @@ SMODS.Edition {
 		if context.abn_alter_effect and (not card.playing_card and (context.card == card or context.abn_alter_effect.card == card or context.abn_alter_effect.juice_card == card)) then
 			fragment_card(card, context.abn_alter_effect, context)
 		end
-	end
+	end,
+	
+	abn_artist_credits = {
+        artist = "Kranlax"
+    },
 }
 
 SMODS.Edition {
@@ -719,7 +731,11 @@ SMODS.Edition {
 			end
         	return {mult = card.edition.mult * count}
 		end
-	end
+	end,
+	
+	abn_artist_credits = {
+        artist = "Kranlax"
+    },
 }
 
 SMODS.Sound({
@@ -744,7 +760,11 @@ SMODS.Edition {
 			local h = G.GAME.hands[context.scoring_name]
         	return {score = (h.mult + h.chips) * card.edition.score_mult}
 		end
-	end
+	end,
+	
+	abn_artist_credits = {
+        artist = "Kranlax"
+    },
 }
 
 SMODS.Shader({key = 'bunnet_heat', path = 'bunnet_heat.fs'})
@@ -797,5 +817,9 @@ SMODS.Edition {
 				}, card, true)
 			end
 		end
-	end
+	end,
+	
+	abn_artist_credits = {
+        artist = "Cassknows"
+    },
 }
