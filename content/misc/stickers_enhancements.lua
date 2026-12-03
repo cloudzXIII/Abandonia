@@ -1189,6 +1189,54 @@ ABN.EnhSticker {
 }
 
 
+ABN.EnhSticker {
+  key = 'stk_discontinued',
+  atlas = "AbandoniaStickers",
+  pos = { x = 2, y = 20 }, 
+  badge_colour = HEX("d9d1c3"), 
+
+  loc_vars = function(self, info_queue, card)
+    local unique_tags = 0
+    local unique_tag_data = G.GAME and G.GAME.abn_UniqueTags
+    if type(unique_tag_data) == 'table' then
+      for _ in pairs(unique_tag_data) do unique_tags = unique_tags + 1 end
+    elseif type(unique_tag_data) == 'number' then
+      unique_tags = unique_tag_data
+    end
+    return { vars = {
+      self.config.extra.chips,
+      self.config.extra.asc,
+      self.config.extra.chips * unique_tags,
+      self.config.extra.asc * unique_tags,
+    } }
+  end,
+  config = {
+    extra = {
+      chips = 10,
+      asc = 0.1,
+    }
+  },
+
+  calculate = function(self, card, context)
+    if context.joker_main then
+      local unique_tags = 0
+      local unique_tag_data = G.GAME.abn_UniqueTags
+      if type(unique_tag_data) == 'table' then
+        for _ in pairs(unique_tag_data) do unique_tags = unique_tags + 1 end
+      elseif type(unique_tag_data) == 'number' then
+        unique_tags = unique_tag_data
+      end
+
+      if unique_tags > 0 then
+        return {
+          chips = self.config.extra.chips * unique_tags,
+          asc = self.config.extra.asc * unique_tags,
+        }
+      end
+    end
+  end,
+}
+
 
 
 
@@ -1311,5 +1359,9 @@ ABN.enh_stickers_vars = {
   },
   abn_stk_plank         = SMODS.Stickers["abn_stk_plank"] and {
     SMODS.Stickers["abn_stk_plank"].config.extra.asc,
+  },
+  abn_stk_discontinued = SMODS.Stickers["abn_stk_discontinued"] and {
+    SMODS.Stickers["abn_stk_discontinued"].config.extra.chips,
+    SMODS.Stickers["abn_stk_discontinued"].config.extra.asc,
   },
 }
