@@ -26,16 +26,15 @@ function ABN.add_edition_to_blind(blind_on_deck, args)
 	if not args.pool and not forced_pool then
 		local cret = {}
 		SMODS.calculate_context({abn_modify_blind_edition_pool = ABN.BlindEditionPool, blind = blind_on_deck, args = args}, cret)
-		if next(cret) then
-			modified_pool = {}
-			for _, eval in pairs(cret) do
-				for _, pool in pairs(eval) do
-					for _, obj in ipairs(pool) do
-						table.insert(modified_pool, obj)
-					end
+		local _modified_pool = {}
+		for _, eval in pairs(cret) do
+			for _, pool in pairs(eval) do
+				for _, obj in ipairs(pool) do
+					table.insert(_modified_pool, obj)
 				end
 			end
 		end
+		if next(_modified_pool) then modified_pool = _modified_pool end
 	end
 	args.pool = args.pool or forced_pool or modified_pool or ABN.BlindEditionPool
 	local ble = SMODS.poll_object(args)
