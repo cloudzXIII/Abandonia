@@ -856,12 +856,14 @@ return {
           {
             "If hand contains an {C:attention}even{} number",
             "of scoring cards, gain {C:chips}Chips{} equal to",
-            "{C:attention}2X{} the {C:money}sell value{} of current Jokers",
+            "{C:attention}X#1#{} the {C:money}sell value{} of current Jokers",
+            "{C:inactive}(Currently: {C:chips}+#2#{C:inactive} Chips)"
           },
           {
             "If hand contains an {C:attention}odd{} number",
             "of scoring cards, gain {C:mult}Mult{} equal to",
-            "{C:attention}2X{} the {C:money}sell value{} of current Jokers",
+            "{C:attention}X#3#{} the {C:money}sell value{} of current Jokers",
+            "{C:inactive}(Currently: {C:mult}+#4#{C:inactive} Mult)"
           }
         }
       },
@@ -7137,16 +7139,18 @@ return {
         name = "Old Scratch",
         text = {
           {
-            "First scoring {C:attention}#1#{} gains",
-            "{C:dark_edition}Chthonian{} edition"
+            "Each scoring {C:attention}#1#{} gains {C:dark_edition}Chthonian{} edition"
           },
           {
-            "Scoring {C:attention}#1#s{} with {C:dark_edition}Chthonian{}",
-            "edition becomes {C:attention}Darkner{} card"
+            "Cards held in hand with {C:dark_edition}Chthonian{}",
+            "edition will count towards scoring",
+            "and gain the {C:attention}Darkner{} Enhancement"
           },
           {
-            "{C:attention}#2#{} made of {C:attention}#1#s{}",
-            "gives triple its {C:chips}Chips{} and {C:mult{}Mult"
+            "Playing a {C:attention}#2#{} of {C:attention}#1#s{}",
+            "gives triple its base {C:chips}Chips{} and {C:mult}Mult{},",
+            "and a joker with the {C:attention}Darkner",
+            "Enhancement will become {C:dark_edition}Negative"
           }
         }
       },

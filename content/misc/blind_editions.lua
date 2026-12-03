@@ -109,17 +109,6 @@ function Blind:draw()
 	end
 end
 
-local old_set_blind = Blind.set_blind
-function Blind:set_blind(blind, reset, silent)
-	local edition = G.GAME.abn_blind_edition[self:get_type()]
-	if edition then
-		blind = blind or {}
-		blind.dollars = (blind.dollars or 0) + (edition.config.add_dollars or 0)
-		blind.dollars = blind.dollars * (edition.config.mult_dollars or 1)
-	end
-	old_set_blind(self, blind, reset, silent)
-end
-
 function ABN.localize_blind_edition(loc_name, text_table, blind_edition)
 	loc_name = localize{type = "variable", key = "k_abn_edition_after_name", vars = {
 		loc_name,

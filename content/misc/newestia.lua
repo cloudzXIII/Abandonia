@@ -1081,7 +1081,7 @@ ABN.NewestiaBlind({
 				G.E_MANAGER:add_event(Event({
 					func = function()
 						blind:juice_up(0.8, 0.8)
-						target:start_dissolve({G.C.RED}, nil, 1.6)
+						SMODS.destroy_cards(target, {colours = {G.C.RED}, immediate = true, dissolve_time_fac = 1.6}) 
 						return true
 					end
 				}))

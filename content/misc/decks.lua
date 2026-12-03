@@ -428,6 +428,7 @@ SMODS.Back {
 
     apply = function()
         G.GAME.abn_blind_edition_rate = 1
+		SMODS.upgrade_poker_hands({ instant = true, level_up = 2 })
     end,
 
     calculate = function(self, card, context)
@@ -909,6 +910,7 @@ SMODS.Back {
     name = 'Crumbling Deck',
     atlas = 'AbandoniaDecks',
     pos = { x = 1, y = 9 },
+	config = {vouchers = {"v_abn_silver_spoon", "v_illusion", "v_magic_trick"}},
 
     loc_vars = function(self, info_queue, back)
 		local config = SMODS.Stickers.abn_fragile.config

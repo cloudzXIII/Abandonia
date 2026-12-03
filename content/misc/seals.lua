@@ -361,28 +361,19 @@ SMODS.Seal {
     artist = "Vega",
   },
 }
+
 local oldsmodsscorecard = SMODS.score_card
 function SMODS.score_card(card, context)
-  local conditions = false
-  if G.hand and G.hand.cards then
-    for _, playing in ipairs(G.hand.cards) do
-      if playing.seal and playing.seal == "abn_skyblue" then
-        conditions = true
-        break
-      end
-    end
-  end
-
-  if not G.scorehand and conditions and context.cardarea == G.hand then
-    G.scorehand = true
+  if not G.abn_scorehand and context.cardarea == G.hand then
+    G.abn_scorehand = true
     context.cardarea = G.play
 
-    if card.seal and card.seal == "abn_skyblue" then
+    if card.seal == "abn_skyblue" or (card.edition and card.edition.key == "e_abn_chthonian" and #SMODS.find_card("j_abn_old_scratch") > 0) then
       SMODS.score_card(card, context)
     end
 
     context.cardarea = G.hand
-    G.scorehand = nil
+    G.abn_scorehand = nil
   end
   return oldsmodsscorecard(card, context)
 end

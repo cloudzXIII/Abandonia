@@ -149,6 +149,7 @@ return {
         name = "Platinum Deck",
         text = {
           "{C:attention}+5{} Hand Size, {C:red}-1{} Discard",
+          "All hand levels start at {C:attention}3",
           "All {C:attention}Blinds{} come with {C:inactive}Vanilla {C:dark_edition}Editions"
         }
       },
@@ -255,6 +256,8 @@ return {
       b_abn_crumbling = {
         name = "Crumbling Deck",
         text = {
+          "Start run with {C:attention,T:v_abn_silver_spoon}Silver Spoon{},",
+          "{C:attention,T:v_magic_trick}Magic Trick{}, and {C:attention,T:v_illusion}Illusion{} vouchers",
           "First hand each round is",
           "{C:red}destroyed{} after scoring",
           "Purchased Jokers are {C:attention}Fragile"
