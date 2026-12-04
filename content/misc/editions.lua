@@ -818,7 +818,36 @@ SMODS.Edition {
 			end
 		end
 	end,
-	
+	abn_artist_credits = {
+        artist = "Cassknows"
+    },
+}
+
+SMODS.Shader({key = 'bunnet_xray', path = 'bunnet_xray.fs'})
+
+SMODS.Edition {
+    key = 'xray',
+    shader = 'bunnet_xray',
+    in_shop = true,
+    weight = 0.5,
+    extra_cost = 7,
+    calculate = function(self, card, context)
+        if (context.pre_joker or (context.main_scoring and context.cardarea == G.play)) and not G.abn_rescore_cards then
+			local rescore_cards = {}
+			for _, c in ipairs(context.scoring_hand) do
+				if c ~= card then
+					table.insert(rescore_cards, c)
+				end
+			end
+			if #rescore_cards > 0 then
+				G.abn_rescore_cards = G.abn_rescore_cards or {}
+				table.insert(G.abn_rescore_cards, rescore_cards)
+			end
+		end
+	end,
+    in_pool = function(self)
+        return G.GAME.abn_newestia
+    end,
 	abn_artist_credits = {
         artist = "Cassknows"
     },

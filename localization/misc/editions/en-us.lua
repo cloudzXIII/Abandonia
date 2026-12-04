@@ -169,6 +169,12 @@ return {
           "add the base {C:mult}Mult{} and {C:chips}Chips{} twice",
         }
       },
+      e_abn_xray = {
+        name = "X-Ray",
+        text = {
+          "Rescore Test",
+        }
+      },
     },
   },
   misc = {
@@ -194,6 +200,7 @@ return {
       abn_sparkling = "Sparkling",
       abn_glitter = "Glitter",
       abn_thermal = "Thermal",
+      abn_xray = "X-Ray",
     }
   }
 }

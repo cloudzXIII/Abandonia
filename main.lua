@@ -459,6 +459,38 @@ ABN.calculate = function(self, context)
       end
     end
   end
+
+  -- G.abn_rescore_cards should be a list of lists of cards to be rescored.
+  -- Each card can only be rescored once per hand played, to prevent endless looping.
+  if context.final_scoring_step and G.abn_rescore_cards then
+    G.abn_rescore_cards = SMODS.merge_lists(G.abn_rescore_cards)
+    if #G.abn_rescore_cards == 0 then
+      G.abn_rescore_cards = nil
+    else
+      G.E_MANAGER:add_event(Event({
+        func = function()
+          play_sound('timpani')
+          return true
+        end
+      }))
+      play_area_status_text(localize("k_abn_repeat_ex"), false, 1.2)
+
+      SMODS.calculate_main_scoring({
+        cardarea = G.play,
+	    scoring_hand = G.abn_rescore_cards,
+        full_hand = context.full_hand,
+        scoring_name = context.scoring_name,
+        poker_hands = context.poker_hands
+      }, G.abn_rescore_cards)
+
+      G.E_MANAGER:add_event(Event({
+        func = function()
+          G.abn_rescore_cards = nil
+          return true
+        end
+      }))
+    end
+  end
 end
 
 function ABN.reset_game_globals(run_start)

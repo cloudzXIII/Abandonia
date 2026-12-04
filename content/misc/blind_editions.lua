@@ -288,14 +288,14 @@ ABN.BlindEdition {
 				edition.config.triggers[context.other_card.sort_id][context.other_card.repetition_trigger] = true
 				return {message = "Invert!"}
 			end
-		elseif context.abn_alter_effect and context.card and edition.config.triggers[context.card.sort_id] and edition.config.triggers[context.card.sort_id][context.card.repetition_trigger] then
+		elseif context.abn_alter_effect and context.card and edition.config.triggers and edition.config.triggers[context.card.sort_id] and edition.config.triggers[context.card.sort_id][context.card.repetition_trigger] then
 			for k, v in pairs(context.abn_alter_effect) do
 				if Spectrallib.is_number(v) then
 					context.abn_alter_effect[k] = -v
 				end
 			end
 		elseif context.after then
-			edition.config.triggers = {}
+			edition.config.triggers = nil
 		end
 	end
 }
