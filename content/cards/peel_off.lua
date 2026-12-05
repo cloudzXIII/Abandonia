@@ -1,3 +1,11 @@
+local function peel_off_can_remove(key)
+  local sticker = SMODS.Stickers[key]
+  if not sticker then return false end
+  if ABN.EnhStickers[key] then return false end
+  if sticker.set == "aura" then return false end
+  return true
+end
+
 SMODS.Joker {
   key = 'peel_off',
 
@@ -23,37 +31,51 @@ SMODS.Joker {
       x_mult_gain = 0.1
     },
   },
+
   calculate = function(self, card, context)
-    if context.setting_blind then
-      local sticker_count, jokers = ABN.count_stickers()
-      if #jokers > 0 then
-        for _, v in pairs(jokers or {}) do
-          for key, _ in pairs(SMODS.Sticker.obj_table) do
-            SMODS.Stickers[key]:apply(v, false)
-            v:juice_up()
+    if context.setting_blind and not context.blueprint then
+      local removed_count = 0
+
+      ABN.all_jokers(function(v)
+        local removed_here = false
+        for key, _ in pairs(SMODS.Stickers) do
+          if v.ability[key] and peel_off_can_remove(key) then
+            v:remove_sticker(key)
+            removed_count = removed_count + 1
+            removed_here = true
           end
         end
-      end
-      if sticker_count > 0 then
+        if removed_here then v:juice_up() end
+      end)
+
+      if removed_count > 0 then
         SMODS.scale_card(card, {
           ref_table = card.ability.extra,
           ref_value = 'x_mult',
           scalar_value = 'x_mult_gain',
           operation = function(ref_table, ref_value, initial, change)
-            ref_table[ref_value] = initial + (sticker_count * change)
+            ref_table[ref_value] = initial + (removed_count * change)
           end,
           message_key = "a_xmult"
         })
       end
     end
+
+    if context.joker_main then
+      return {
+        xmult = card.ability.extra.x_mult
+      }
+    end
   end,
+
   abn_artist_credits = {
     artist = "BlackATM"
   },
+
   in_pool = function(self, args)
-    for key, _ in pairs(SMODS.Sticker.obj_table or {}) do
-      for _, joker in pairs(G.jokers.cards or {}) do
-        if joker.ability and joker.ability[key] then
+    for _, joker in ipairs(G.jokers and G.jokers.cards or {}) do
+      for key, _ in pairs(SMODS.Stickers) do
+        if joker.ability[key] and peel_off_can_remove(key) then
           return true
         end
       end
