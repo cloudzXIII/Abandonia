@@ -272,6 +272,27 @@ return {
           "Gain an {C:planet,T:tag_orbital}Orbital Tag"
         }
       },
+	  b_abn_branded_deck = {
+        name = "Branded Deck",
+        text = {
+          "{C:attention}+#1#{} Joker Slots",
+		  "{C:attention}+#2#{} Hand Selection",
+		  "Start with {C:money}$#3#{} extra",
+		  "each hand costs {C:money}$#4#{} to play",
+		  "After {C:attention}defeating{} each {C:attention}Boss Blind{}",
+		  "obtain a {C:mult}Malicious{} Tag",
+        }
+      },
+	  b_abn_oxygen_bill_deck = {
+        name = "Oxygen Bill Deck",
+        text = {
+		  "{C:attention}+#1#{} Hand Selection",
+		  "{C:attention}+#2#{} Hand Size",
+		  "{C:attention}0{} {C:mult}Discards{}",
+		  "Each time a {C:attention}Boss Blind{} is {C:attention}selected{}",
+		  "Gain a random {C:mult}Malicious{} and {C:abn_hazard}Hazard{} Tag",
+        }
+      },
     },
   },
 }
