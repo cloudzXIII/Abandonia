@@ -964,3 +964,132 @@ function get_pack(_key, _type)
 
 	return pack_center
 end
+
+
+SMODS.Back {
+    key = 'branded_deck',
+    name = 'Branded Deck',
+    atlas = 'AbandoniaDecks',
+    pos = { x = 2, y = 9 },
+
+    config = {
+        joker_slot = 2,
+        dollars = 25,
+        extra = {
+            hand_selection = 2,
+            hand_cost = 3,
+        }
+    },
+
+    loc_vars = function(self, info_queue, back)
+        return {
+            vars = {
+                self.config.joker_slot,
+                self.config.extra.hand_selection,
+                self.config.dollars,
+                self.config.extra.hand_cost,
+            }
+        }
+    end,
+
+    apply = function(self, back)
+        G.E_MANAGER:add_event(Event({
+            func = function()
+                SMODS.change_play_limit(self.config.extra.hand_selection)
+                SMODS.change_discard_limit(self.config.extra.hand_selection)
+                return true
+            end
+        }))
+    end,
+
+    calculate = function(self, back, context)
+        if context.before then
+            local effect = {
+                dollars = -self.config.extra.hand_cost,
+            }
+            if G.GAME.dollars < 0 then
+                effect.message = "The House Always Wins"
+            end
+            return effect
+        end
+
+        if context.end_of_round and context.main_eval and G.GAME.blind and G.GAME.blind.boss then
+            G.E_MANAGER:add_event(Event({
+                func = function()
+                    local pool = {}
+                    for tag_key, tag_center in pairs(G.P_TAGS) do
+                        if tag_center.atlas == G.P_TAGS["tag_abn_common_malice"].atlas then
+                            table.insert(pool, tag_key)
+                        end
+                    end
+                    table.sort(pool)
+                    add_tag(Tag(pseudorandom_element(pool, pseudoseed('abn_branded_deck'))))
+                    play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
+                    return true
+                end
+            }))
+            return {
+                message = "The House Always Wins",
+            }
+        end
+    end,
+}
+
+SMODS.Back {
+    key = 'oxygen_bill_deck',
+    name = 'Oxygen Bill Deck',
+    atlas = 'AbandoniaDecks',
+    pos = { x = 4, y = 9 },
+
+    config = {
+        hand_size = 3,
+        discards = -3,
+        extra = {
+            selection_limit = 1,
+        }
+    },
+
+    loc_vars = function(self, info_queue, back)
+        return {
+            vars = {
+                self.config.extra.selection_limit,
+                self.config.hand_size,
+            }
+        }
+    end,
+
+    apply = function(self, back)
+        G.E_MANAGER:add_event(Event({
+            func = function()
+                SMODS.change_play_limit(self.config.extra.selection_limit)
+                SMODS.change_discard_limit(self.config.extra.selection_limit)
+                return true
+            end
+        }))
+    end,
+
+    calculate = function(self, back, context)
+        if context.setting_blind and G.GAME.blind and G.GAME.blind.boss then
+            G.E_MANAGER:add_event(Event({
+                func = function()
+                    local malicious_pool = {}
+                    local hazard_pool = {}
+                    for tag_key, tag_center in pairs(G.P_TAGS) do
+                        if tag_center.atlas == G.P_TAGS["tag_abn_common_malice"].atlas then
+                            table.insert(malicious_pool, tag_key)
+                        end
+                        if tag_center.config and tag_center.config.hazard then
+                            table.insert(hazard_pool, tag_key)
+                        end
+                    end
+                    table.sort(malicious_pool)
+                    table.sort(hazard_pool)
+                    add_tag(Tag(pseudorandom_element(malicious_pool, pseudoseed('abn_oxygen_bill_malicious'))))
+                    add_tag(Tag(pseudorandom_element(hazard_pool, pseudoseed('abn_oxygen_bill_hazard'))))
+                    play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
+                    return true
+                end
+            }))
+        end
+    end,
+}
