@@ -104,6 +104,13 @@ SMODS.Atlas({
 })
 
 SMODS.Atlas({
+  key = "AbandoniaMaliciousTags",
+  path = "tags/maliciustags.png",
+  px = 34,
+  py = 34,
+})
+
+SMODS.Atlas({
   key = 'AbandoniaBlinds',
   path = 'blinds/blinds.png',
   px = 34,
