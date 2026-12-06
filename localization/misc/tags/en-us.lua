@@ -568,6 +568,143 @@ return {
           "Has a free {C:abn_black_seal}Virus{} Joker",
         },
       },
+	  tag_abn_common_malice = {
+        name = "Common Malice",
+        text = {
+          "{C:mult}Destroy{} all {C:attention}held{}",
+		  "{C:common}Common{} Jokers",
+        },
+      },
+	  tag_abn_uncommon_illness = {
+        name = "Uncommon Illness",
+        text = {
+          "{C:mult}Destroy{} all {C:attention}held{}",
+		  "{C:uncommon}Uncommon{} Jokers",
+        },
+      },
+	  tag_abn_rare_disease = {
+        name = "Rare Disease",
+        text = {
+          "{C:mult}Destroy{} all {C:attention}held{}",
+		  "{C:rare}Rare{} Jokers",
+        },
+      },
+	  tag_abn_foreign_exchange = {
+        name = "Foreign Exchange",
+        text = {
+          "Lose {C:money}$#1#{} after {C:attention}defeating{}",
+		  "next {C:attention}Boss Blind{}",
+        },
+      },
+	  tag_abn_nuclear_meltdown = {
+        name = "Nuclear Meltdown",
+        text = {
+          "Increase next {C:attention}Blind Requirement{} by {X:mult,C:white}X#1#{}",
+		  "per owned {C:attention}Joker{}",
+        },
+      },
+	  tag_abn_debuffer = {
+        name = "Debuffer",
+        text = {
+          "Permanently {C:mult}Debuff{} {C:attention}2{} cards",
+		  "in your deck for each owned Joker",
+        },
+      },
+	  tag_abn_divide = {
+        name = "Divide",
+        text = {
+          "{C:attention}Reduce{} the number of {C:chips}Chips{} to {C:chips}1{}",
+		  "on {C:attention}2{} cards per owned Joker",
+        },
+      },
+	  tag_abn_bloody_eternity = {
+        name = "Bloody Eternity",
+        text = {
+          "All Jokers gain",
+		  "{C:abn_eternal}Eternal{}, {C:money}Rental{} and {C:glyphs}Eraser",
+        },
+      },
+	  tag_abn_combustible = {
+        name = "Combustible",
+        text = {
+          "{C:mult}Destroy{} all held {C:attention}Consumables{}",
+		  "lose {C:money}${} {C:attention}equal{} to {X:attention,C:white}2X{}",
+		  "their {C:money}sell value{}",
+        },
+      },
+	  tag_abn_binary = {
+        name = "Binary",
+        text = {
+          "Create {C:attention}2{} random",
+		  "{C:mult}Malicious{} Tags",
+        },
+      },
+	  tag_abn_foil_minus = {
+		name = "Foil Minus",
+		text = {
+			"{C:mult}Destroy{} all {C:attention}Jokers{} with",
+			"{C:dark_edition}Foil{}, {C:dark_edition}Gloss{}, or {C:dark_edition}Glitter{}",
+			"and {C:attention}2{} cards of the same {C:dark_edition}edition{} for every {C:mult}destroyed{} Joker",
+		},
+	  },
+	  tag_abn_holographic_minus = {
+		name = "Holographic Minus",
+		text = {
+			"{C:mult}Destroy{} all {C:attention}Jokers{} with",
+			"{C:dark_edition}Holographic{}, {C:dark_edition}RGB{}, {C:dark_edition}Fractured{}, or {C:dark_edition}Pearlescent{}",
+			"and {C:attention}2{} cards of the same {C:dark_edition}edition{} for every {C:mult}destroyed{} Joker",
+		},
+	  },
+	  tag_abn_polychrome_minus = {
+		name = "Polychrome Minus",
+		text = {
+			"{C:mult}Destroy{} all {C:attention}Jokers{} with",
+			"{C:dark_edition}Polychrome{}, {C:dark_edition}Ultraviolet{}, {C:dark_edition}Reel{}, {C:dark_edition}Bit Rot{}, or {C:dark_edition}Chromatic{}",
+			"and {C:attention}2{} cards of the same {C:dark_edition}edition{} for every {C:mult}destroyed{} Joker",
+		},
+	  },
+	  tag_abn_negative_minus = {
+		name = "Negative Minus",
+		text = {
+			"{C:mult}Destroy{} all {C:attention}Jokers{} with",
+			"{C:dark_edition}Negative{}, {C:dark_edition}Vintage{}, {C:dark_edition}Abandoned{}, {C:dark_edition}Opaque{}, or {C:dark_edition}Bright{}",
+			"and {C:attention}2{} cards of the same {C:dark_edition}edition{} for every {C:mult}destroyed{} Joker",
+		},
+	  },
+	  tag_abn_voucherless = {
+        name = "Voucherless",
+        text = {
+          "{C:mult}Remove{} any {C:attention}unclaimed Vouchers{}",
+		  "from this {C:attention}Ante{}",
+        },
+      },
+	  tag_abn_putrid = {
+        name = "Putrid",
+        text = {
+          "Add {C:green}Platano{} to all {C:attention}Jokers{}",
+        },
+      },
+	  tag_abn_caution = {
+        name = "Caution",
+        text = {
+          "The next {C:attention}Boss Blind{}",
+		  "becomes a {C:abn_hazard}Hazard Blind{}",
+        },
+      },
+	  tag_abn_death = {
+        name = "Death",
+        text = {
+          "{C:mult}Destroy{} {C:attention}2{} cards in your deck",
+		  "for each owned {C:attention}Joker",
+        },
+      },
+	  tag_abn_voltage = {
+        name = "Voltage",
+        text = {
+          "Start {C:attention}next round{}",
+		  "with {C:attention}0{} {C:mult}discards{}",
+        },
+      },
       --#endregion
     },
   }
