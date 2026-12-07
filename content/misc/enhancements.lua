@@ -1723,3 +1723,62 @@ SMODS.Enhancement({
     artist = "Super Thing",
   },
 })
+
+
+-- =========================
+-- Null Hand Display Enhancements
+-- These are only used for poker hand examples.
+-- =========================
+
+SMODS.Enhancement {
+    key = "null_example_stone",
+    pos = { x = 5, y = 0 },
+    no_collection = true,
+    in_pool = function(self)
+        return false
+    end,
+    replace_base_card = false,
+    no_rank = false,
+    no_suit = false,
+    always_scores = false,
+    loc_txt = {
+        name = "Stone Card",
+        text = {}
+    }
+}
+
+SMODS.Enhancement {
+    key = "null_example_polkadot",
+    atlas = "AbandoniaEnhancements",
+    pos = { x = 3, y = 0 },
+    no_collection = true,
+    in_pool = function(self)
+        return false
+    end,
+    replace_base_card = false,
+    no_rank = false,
+    no_suit = false,
+    always_scores = false,
+    loc_txt = {
+        name = "Polkadot Card",
+        text = {}
+    }
+}
+
+SMODS.Enhancement {
+    key = "null_example_petroleum",
+    atlas = "AbandoniaEnhancements",
+    pos = { x = 7, y = 0 },
+    no_collection = true,
+    in_pool = function(self)
+        return false
+    end,
+    replace_base_card = false,
+    no_rank = false,
+    no_suit = false,
+    always_scores = false,
+    loc_txt = {
+        name = "Petroleum Card",
+        text = {}
+    }
+}

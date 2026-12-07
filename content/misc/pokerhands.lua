@@ -930,3 +930,283 @@ SMODS.PokerHand {
     return {SMODS.merge_lists(parts._straight, parts.abn_spectrum)}
   end
 }
+
+
+-- =========================
+-- Null Hand Detection
+-- =========================
+
+local function get_null_cards(hand)
+    local null_cards = {}
+
+    for _, card in ipairs(hand) do
+        local enhancement = card.config.center.key
+
+        if (enhancement == 'm_stone'
+        or enhancement == 'm_abn_polkadot'
+        or enhancement == 'm_abn_petroleum')
+        and not SMODS.has_no_rank(card)
+        and not SMODS.has_no_suit(card) then
+            table.insert(null_cards, card)
+        end
+    end
+
+    return null_cards
+end
+
+-- =========================
+-- Null Flush
+-- =========================
+
+SMODS.PokerHand {
+    key = 'Null Flush',
+    visible = false,
+    chips = 100,
+    mult = 8,
+    l_chips = 50,
+    l_mult = 6,
+
+    example = {
+        { 'S_2', true, enhancement = "m_abn_null_example_stone" },
+        { 'S_5', true, enhancement = "m_abn_null_example_stone" },
+        { 'S_7', true, enhancement = "m_abn_null_example_stone" },
+        { 'S_J', true, enhancement = "m_abn_null_example_stone" },
+        { 'S_K', true, enhancement = "m_abn_null_example_stone" },
+    },
+
+    evaluate = function(parts, hand)
+        local cards = get_null_cards(hand)
+        if #cards < 5 then return {} end
+
+        return get_flush(cards)
+    end
+}
+
+-- =========================
+-- Null Straight
+-- =========================
+
+SMODS.PokerHand {
+    key = 'Null Straight',
+    visible = false,
+    chips = 100,
+    mult = 6,
+    l_chips = 50,
+    l_mult = 6,
+
+    example = {
+        { 'S_2', true, enhancement = "m_abn_null_example_stone" },
+        { 'H_3', true, enhancement = "m_abn_null_example_stone" },
+        { 'D_4', true, enhancement = "m_abn_null_example_stone" },
+        { 'C_5', true, enhancement = "m_abn_null_example_stone" },
+        { 'S_6', true, enhancement = "m_abn_null_example_stone" },
+    },
+
+    evaluate = function(parts, hand)
+        local cards = get_null_cards(hand)
+        if #cards < 5 then return {} end
+
+        return get_straight(
+            cards,
+            SMODS.four_fingers('straight'),
+            SMODS.shortcut(),
+            SMODS.wrap_around_straight()
+        )
+    end
+}
+
+-- =========================
+-- Null House
+-- =========================
+
+SMODS.PokerHand {
+    key = 'Null House',
+    visible = false,
+    chips = 100,
+    mult = 5,
+    l_chips = 50,
+    l_mult = 6,
+
+    example = {
+        { 'S_Q', true, enhancement = "m_abn_null_example_stone" },
+        { 'H_Q', true, enhancement = "m_abn_null_example_stone" },
+        { 'D_Q', true, enhancement = "m_abn_null_example_stone" },
+        { 'C_8', true, enhancement = "m_abn_null_example_stone" },
+        { 'S_8', true, enhancement = "m_abn_null_example_stone" },
+    },
+
+    evaluate = function(parts, hand)
+        local cards = get_null_cards(hand)
+        if #cards < 5 then return {} end
+
+        local threes = get_X_same(3, cards)
+        local twos = get_X_same(2, cards)
+
+        for _, three in ipairs(threes) do
+            for _, two in ipairs(twos) do
+                if three[1]:get_id() ~= two[1]:get_id() then
+                    return { SMODS.merge_lists(three, two) }
+                end
+            end
+        end
+
+        return {}
+    end
+}
+
+-- =========================
+-- Null Straight Flush
+-- =========================
+
+SMODS.PokerHand {
+    key = 'Null Straight Flush',
+    visible = false,
+    chips = 200,
+    mult = 16,
+    l_chips = 50,
+    l_mult = 6,
+
+    example = {
+        { 'S_2', true, enhancement = "m_abn_null_example_stone" },
+        { 'S_3', true, enhancement = "m_abn_null_example_stone" },
+        { 'S_4', true, enhancement = "m_abn_null_example_stone" },
+        { 'S_5', true, enhancement = "m_abn_null_example_stone" },
+        { 'S_6', true, enhancement = "m_abn_null_example_stone" },
+    },
+
+    evaluate = function(parts, hand)
+        local cards = get_null_cards(hand)
+        if #cards < 5 then return {} end
+
+        local straight = get_straight(
+            cards,
+            SMODS.four_fingers('straight'),
+            SMODS.shortcut(),
+            SMODS.wrap_around_straight()
+        )
+
+        local flush = get_flush(cards)
+
+        if not next(straight) or not next(flush) then
+            return {}
+        end
+
+        return {
+            SMODS.merge_lists(straight[1], flush[1])
+        }
+    end
+}
+
+-- =========================
+-- Null Five of a Kind
+-- =========================
+
+SMODS.PokerHand {
+    key = 'Null Five of a Kind',
+    visible = false,
+    chips = 240,
+    mult = 24,
+    l_chips = 50,
+    l_mult = 6,
+
+    example = {
+        { 'S_7', true, enhancement = "m_abn_null_example_stone" },
+        { 'D_7', true, enhancement = "m_abn_null_example_stone" },
+        { 'H_7', true, enhancement = "m_abn_null_example_stone" },
+        { 'C_7', true, enhancement = "m_abn_null_example_stone" },
+        { 'S_7', true, enhancement = "m_abn_null_example_stone" },
+    },
+
+    evaluate = function(parts, hand)
+        local cards = get_null_cards(hand)
+        if #cards < 5 then return {} end
+
+        return get_X_same(5, cards)
+    end
+}
+
+-- =========================
+-- Null Spectrum
+-- =========================
+
+SMODS.PokerHand {
+    key = 'Null Spectrum',
+    visible = false,
+    chips = 140,
+    mult = 12,
+    l_chips = 50,
+    l_mult = 6,
+
+    example = {
+        { 'S_2', true, enhancement = "m_abn_null_example_stone" },
+        { 'D_7', true, enhancement = "m_abn_null_example_stone" },
+        { 'C_3', true, enhancement = "m_abn_null_example_stone" },
+        { 'H_5', true, enhancement = "m_abn_null_example_stone" },
+        { 'abn_TI_K', true, enhancement = "m_abn_null_example_stone" },
+    },
+
+    evaluate = function(parts, hand)
+        local cards = get_null_cards(hand)
+        if #cards < 5 then return {} end
+
+        local suits = {}
+
+        for _, card in ipairs(cards) do
+            local suit = card.base.suit
+
+            if suits[suit] then
+                return {}
+            end
+
+            suits[suit] = true
+        end
+
+        return { cards }
+    end
+}
+
+-- =========================
+-- Null Skeet Straight
+-- =========================
+
+SMODS.PokerHand {
+    key = 'Null Skeet Straight',
+    visible = false,
+    chips = 200,
+    mult = 16,
+    l_chips = 50,
+    l_mult = 6,
+
+    example = {
+        { 'C_abn_14', true, enhancement = "m_abn_null_example_stone" },
+        { 'C_abn_13', true, enhancement = "m_abn_null_example_stone" },
+        { 'D_abn_12', true, enhancement = "m_abn_null_example_stone" },
+        { 'H_abn_11', true, enhancement = "m_abn_null_example_stone" },
+        { 'S_T', true, enhancement = "m_abn_null_example_stone" },
+    },
+
+    evaluate = function(parts, hand)
+        local cards = get_null_cards(hand)
+        if #cards < 5 then return {} end
+
+        local straight = get_straight(
+            cards,
+            SMODS.four_fingers('straight'),
+            SMODS.shortcut(),
+            SMODS.wrap_around_straight()
+        )
+
+        if not next(straight) then return {} end
+
+        for _, card in ipairs(straight[1]) do
+            local rank = not SMODS.has_no_rank(card)
+                and SMODS.Ranks[card.base.value]
+
+            if not rank or not ABN.skeet_ranks[rank.key] then
+                return {}
+            end
+        end
+
+        return straight
+    end
+}
