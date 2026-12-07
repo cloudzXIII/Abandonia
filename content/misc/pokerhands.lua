@@ -932,9 +932,7 @@ SMODS.PokerHand {
 }
 
 
--- =========================
--- Null Hand Detection
--- =========================
+-- Null Hands
 
 local function get_null_cards(hand)
     local null_cards = {}
@@ -954,9 +952,6 @@ local function get_null_cards(hand)
     return null_cards
 end
 
--- =========================
--- Null Flush
--- =========================
 
 SMODS.PokerHand {
     key = 'Null Flush',
@@ -981,10 +976,6 @@ SMODS.PokerHand {
         return get_flush(cards)
     end
 }
-
--- =========================
--- Null Straight
--- =========================
 
 SMODS.PokerHand {
     key = 'Null Straight',
@@ -1014,10 +1005,6 @@ SMODS.PokerHand {
         )
     end
 }
-
--- =========================
--- Null House
--- =========================
 
 SMODS.PokerHand {
     key = 'Null House',
@@ -1053,10 +1040,6 @@ SMODS.PokerHand {
         return {}
     end
 }
-
--- =========================
--- Null Straight Flush
--- =========================
 
 SMODS.PokerHand {
     key = 'Null Straight Flush',
@@ -1097,10 +1080,6 @@ SMODS.PokerHand {
     end
 }
 
--- =========================
--- Null Five of a Kind
--- =========================
-
 SMODS.PokerHand {
     key = 'Null Five of a Kind',
     visible = false,
@@ -1124,10 +1103,6 @@ SMODS.PokerHand {
         return get_X_same(5, cards)
     end
 }
-
--- =========================
--- Null Spectrum
--- =========================
 
 SMODS.PokerHand {
     key = 'Null Spectrum',
@@ -1164,10 +1139,6 @@ SMODS.PokerHand {
         return { cards }
     end
 }
-
--- =========================
--- Null Skeet Straight
--- =========================
 
 SMODS.PokerHand {
     key = 'Null Skeet Straight',
