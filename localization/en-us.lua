@@ -1305,6 +1305,13 @@ return {
 	  ['abn_Skeet Straight'] = "Skeet Straight",
 	  ['abn_Skeet Flush'] = "Skeet Flush",
 	  ['abn_Skeet Spectrum'] = "Skeet Spectrum",
+	  ['abn_Null Flush'] = "Null Flush",
+	  ['abn_Null Straight'] = "Null Straight",
+	  ['abn_Null House'] = "Null House",
+	  ['abn_Null Straight Flush'] = "Null Straight Flush",
+	  ['abn_Null Five of a Kind'] = "Null Five of a Kind",
+	  ['abn_Null Spectrum'] = "Null Spectrum",
+	  ['abn_Null Skeet Straight'] = "Null Skeet Straight",
 
       -- Paperback Crossmod
       ['abn_Rapture'] = 'Rapture',
@@ -1419,6 +1426,34 @@ return {
 	  ['abn_Skeet Spectrum'] = {
         "A Straight Spectrum containing",
         "only ranks 10 though 14"
+	  },
+	  ['abn_Null Flush'] = {
+        "A Flush made of",
+        "cards that shouldn't have suits"
+	  },
+	  ['abn_Null Straight'] = {
+        "A Straight made of",
+        "cards that shouldn't have suits"
+	  },
+	  ['abn_Null House'] = {
+        "A Full House made of",
+        "cards that shouldn't have suits"
+	  },
+	  ['abn_Null Straight Flush'] = {
+        "A Straight Flush made of",
+        "cards that shouldn't have suits"
+	  },
+	  ['abn_Null Five of a Kind'] = {
+        "A Five of a Kind made of",
+        "cards that shouldn't have suits"
+	  },
+	  ['abn_Null Spectrum'] = {
+        "A Spectrum made of",
+        "cards that shouldn't have suits"
+	  },
+	  ['abn_Null Skeet Straight'] = {
+        "A Skeet Straight made of",
+        "cards that shouldn't have suits"
 	  },
 
       -- Paperback Crossmod
