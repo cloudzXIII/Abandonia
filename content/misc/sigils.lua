@@ -1477,8 +1477,8 @@ ABN.Sigil {
 SMODS.Consumable {
   key = "baphomet",
   set = "Spectral",
-  pos = { x = 4, y = 3 },
-  soul_pos = { x = 5, y = 3 },
+  pos = { x = 0, y = 4 },
+  soul_pos = { x = 1, y = 4 },
   atlas = "AbandoniaSigils",
   cost = 4,
 
