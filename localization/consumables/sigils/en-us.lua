@@ -261,6 +261,110 @@ return {
           },
         }
       },
+	  c_abn_marbas = {
+        name = "Marbas",
+        text = {
+          {
+            "Next eligible hand is",
+            "transformed into",
+            "{C:attention}Spectrum{}",
+          },
+          {
+            "{C:attention}Spectrum{} gains {C:attention}1{} level",
+          },
+        }
+      },
+	  c_abn_sitri = {
+        name = "Sitri",
+        text = {
+          {
+            "Next eligible hand is",
+            "transformed into",
+            "{C:attention}Skeet Straight{}",
+          },
+          {
+            "{C:attention}Skeet Straight{} gains {C:attention}1{} level",
+          },
+        }
+      },
+	  c_abn_purson = {
+        name = "Purson",
+        text = {
+          {
+            "Next eligible hand is",
+            "transformed into",
+            "{C:attention}Void Space{}",
+          },
+          {
+            "{C:attention}Void Space{} gains {C:attention}1{} level",
+          },
+        }
+      },
+	  c_abn_naberius = {
+        name = "Naberius",
+        text = {
+          {
+            "Next eligible hand is",
+            "transformed into",
+            "{C:attention}Skeet Spectrum{}",
+          },
+          {
+            "{C:attention}Skeet Spectrum{} gains {C:attention}1{} level",
+          },
+        }
+      },
+	  c_abn_stolas = {
+        name = "Stolas",
+        text = {
+          {
+            "Next eligible hand is",
+            "transformed into",
+            "{C:attention}Straight Specflush{}",
+          },
+          {
+            "{C:attention}Straight Specflush{} gains {C:attention}1{} level",
+          },
+        }
+      },
+	  c_abn_malphas = {
+        name = "Malphas",
+        text = {
+          {
+            "Next eligible hand is",
+            "transformed into",
+            "{C:attention}Spectrum House{}",
+          },
+          {
+            "{C:attention}Spectrum House{} gains {C:attention}1{} level",
+          },
+        }
+      },
+	  c_abn_andrealphus = {
+        name = "Andrealphus",
+        text = {
+          {
+            "Next eligible hand is",
+            "transformed into",
+            "{C:attention}Spectrum Five{}",
+          },
+          {
+            "{C:attention}Spectrum Five{} gains {C:attention}1{} level",
+          },
+        }
+      },
+	  c_abn_dantalion = {
+        name = "Dantalion",
+        text = {
+          {
+            "Next eligible hand is",
+            "transformed into",
+            "{C:attention}Empty Throne{}",
+          },
+          {
+            "{C:attention}Empty Throne{} gains {C:attention}1{} level",
+          },
+        }
+      },
     },
   },
 }

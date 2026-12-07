@@ -186,6 +186,10 @@ return {
       abn_dark_suit = {
         name = "Dark Suit",
         text = {
+--Spades, Clubs, Penumbras,
+--Bows, Anchors, Arrows, Moons,
+--Stars, Chalices, Swords,
+--Acorns, Bells, Megido,
           "{C:spades}Spades{}, {C:clubs}Clubs{},",
           "{C:abn_penumbra}Penumbras{}, {C:abn_bow}Bows{}",
         }
@@ -193,6 +197,10 @@ return {
       abn_light_suit = {
         name = "Light Suit",
         text = {
+--Hearts, Diamonds, Snows,
+--Ties, Shields, Roses, Talons,
+--Crowns, Coins, Batons,
+--Florettes, Leaves, Musica,
           "{C:hearts}Hearts{}, {C:diamonds}Diamonds{},",
           "{C:abn_snow}Snows{}, {C:abn_tie}Ties{}",
         }

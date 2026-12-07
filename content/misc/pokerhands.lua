@@ -476,13 +476,13 @@ SMODS.PokerHand {
     for _, card in ipairs(hand) do
       if SMODS.has_no_rank(card) then
         table.insert(rankless_cards, card)
-      elseif SMODS.has_no_suit(card) and not SMODS.has_no_rank(card) then
+      elseif SMODS.has_no_suit(card) then
         table.insert(suitless_cards, card)
       end
     end
 
     if #rankless_cards >= 2 and #suitless_cards >= 3 then
-      return { SMODS.merge_lists(rankless_cards, suitless_cards) }
+      return { SMODS.merge_lists({rankless_cards}, {suitless_cards}) }
     end
     return {}
   end

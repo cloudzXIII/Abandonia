@@ -17,2342 +17,1490 @@ SMODS.UndiscoveredSprite {
   pos = { x = 2, y = 1 },
 }
 
-SMODS.Consumable {
+ABN.PokerHandToSigil = {}
+
+ABN.Sigil = SMODS.Consumable:extend {
+	set = "sigils",
+	config = { extra = { used = false } },
+	atlas = "abn_AbandoniaSigils",
+	cost = 4,
+
+	inject = function(self)
+		ABN.Sigil.super.inject(self)
+		ABN.PokerHandToSigil[self.abn_sigil_hand] = self
+	end,
+
+	can_use = function(self, card)
+		return true
+	end,
+
+	use = function(self, card, area, copier)
+		G.GAME.abn.used_sigils[self.key] = true
+		-- Create the card as a Voucher to live in the voucher area
+		local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, self.key)
+		_card:add_to_deck()
+		G.vouchers:emplace(_card)
+	end,
+
+	abn_sigil_hand = "High Card",
+	abn_sigil_min = 1,
+
+	abn_sigil_filter = function(self, card, other_card)
+		--If false, given other_card won't be eligible for placement in the post-transformation hand.
+		--If the resultig hand size would fall below abn_sigil_min, The sigil won't activate.
+		return true
+	end,
+
+	abn_sigil_transform = function(self, card, hand)
+		--Insert hand transformation effect here, when making individual sigils.
+		--Optional, return true to prevent the sigil from being used up
+		--as a form of condition that relies on the filtered+shuffled hand already being present.
+	end,
+
+	calculate = function(self, card, context)
+		if context.press_play and card.area == G.vouchers then
+			G.E_MANAGER:add_event(Event({
+				func = function()
+					if not G.play or not G.play.cards or #G.play.cards < self.abn_sigil_min then return true end
+					local cards = {}
+					for _, c in ipairs(G.play.cards) do
+						if self:abn_sigil_filter(card, c) then
+							table.insert(cards, c)
+						end
+					end
+					if #cards < self.abn_sigil_min then return true end
+					pseudoshuffle(cards, self.key.."_shuffle")
+					if self:abn_sigil_transform(card, cards) then return true end
+					card.ability.extra.used = true
+					return true
+				end
+			}))
+		end
+
+		if context.before and card.area == G.vouchers and card.ability.extra.used and context.scoring_name == self.abn_sigil_hand then
+			return {level_up = true}
+		end
+
+		if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used then
+			G.GAME.abn.used_sigils[self.key] = nil
+			card:start_dissolve()
+		end
+	end,
+
+	abn_artist_credits = {
+		artist = "Robnnuy",
+	},
+}
+
+ABN.Sigil {
   key = "bael",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 0, y = 0 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
 
-  can_use = function(self, card)
-    return true
-  end,
-
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    -- Create the card as a Voucher to live in the voucher area
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_bael')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          -- Pick a random index to keep using the game's seeded random
-          local survivor_index = pseudorandom('bael_survivor', 1, #G.play.cards)
-
-          if #G.play.cards > 1 then
-            -- Loop through and dissolve all cards instantly EXCEPT the survivor
-            for i = #G.play.cards, 1, -1 do
-              if i ~= survivor_index then
-                G.play.cards[i]:start_dissolve({ G.C.RED }, nil, 1.6, false)
-                card.ability.extra.used = 1
-              end
-            end
-            return true
-          end
-        end
-      }))
-      return true
-    end
-
-    --level up
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "High Card" then
-      return {
-        level_up = true,
-      }
-    end
-
-    --kill self
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+  abn_sigil_transform = function(self, card, hand)
+    for _, c in ipairs(G.play.cards) do
+      if c ~= hand[1] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
     end
   end,
-
-  abn_artist_credits = {
-    artist = "Robnnuy",
-  },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "botis",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 1, y = 0 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "Pair",
+  abn_sigil_min = 2,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_botis')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          -- Check inside as requested
-          if G.play and G.play.cards and #G.play.cards >= 2 then
-            local indices = {}
-            for i = 1, #G.play.cards do table.insert(indices, i) end
-
-            -- Pick Source
-            local k1 = pseudorandom_element(indices, pseudoseed('botis_s1'))
-            for k, v in ipairs(indices) do
-              if v == k1 then
-                table.remove(indices, k)
-                break
-              end
-            end
-
-            -- Pick Target
-            local k2 = pseudorandom_element(indices, pseudoseed('botis_s2'))
-
-            local s1 = G.play.cards[k1]
-            local s2 = G.play.cards[k2]
-
-            if s1 and s2 then
-              -- Dissolve others first
-              for i = #G.play.cards, 1, -1 do
-                local check_card = G.play.cards[i]
-                if check_card ~= s1 and check_card ~= s2 then
-                  check_card:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              -- update rank
-              local target_suit = s2.base.suit
-              local source_rank = s1.base.value
-
-              SMODS.change_base(s2, target_suit, source_rank)
-
-              -- Visuals
-              s2:juice_up(0.3, 0.3)
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    for _, c in ipairs(G.play.cards) do
+      if c ~= hand[1] and c ~= hand[2] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
     end
-
-    -- level up
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "Pair" then
-      return { level_up = true }
-    end
-
-    -- kill self
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    if hand[1].base.value ~= hand[2].base.value then
+      SMODS.change_base(hand[2], nil, hand[1].base.value)
+      hand[2]:juice_up(0.3, 0.3)
+      play_sound('card1', 1)
     end
   end,
-
-  abn_artist_credits = { artist = "Robnnuy" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "vinea",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 2, y = 0 },
-  atlas = "AbandoniaSigils",
-  cost = 6,
-  discovered = false,
+  abn_sigil_hand = "Two Pair",
+  abn_sigil_min = 4,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_vinea')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards >= 4 then
-            local rank_list = { '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace' }
-
-            -- 1. Check for distinct ranks
-            local distinct_ranks = {}
-            for _, c in ipairs(G.play.cards) do
-              distinct_ranks[c.base.value] = true
-            end
-
-            local count = 0
-            local current_rank = nil
-            for r, _ in pairs(distinct_ranks) do
-              count = count + 1
-              current_rank = r
-            end
-
-            -- 2. RANDOMIZED FORCED VARIETY
-            if count < 2 then
-              -- Filter rank_list to exclude the current rank
-              local possible_new_ranks = {}
-              for _, r in ipairs(rank_list) do
-                if r ~= current_rank then
-                  table.insert(possible_new_ranks, r)
-                end
-              end
-
-              -- Pick a random rank from the remaining 12 options
-              local new_rank = pseudorandom_element(possible_new_ranks, pseudoseed('vinea_force_rank'))
-
-              -- Transform the first card to this random new rank
-              SMODS.change_base(G.play.cards[1], G.play.cards[1].base.suit, new_rank)
-            end
-
-            -- 3. SELECTION LOGIC
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            -- Pick Source 1
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('vinea_s1'))
-            local s1 = G.play.cards[idx_s1]
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            -- Pick Source 2 (Guaranteed different rank now)
-            local diff_rank_indices = {}
-            for _, idx in ipairs(potential_indices) do
-              if G.play.cards[idx].base.value ~= s1.base.value then
-                table.insert(diff_rank_indices, idx)
-              end
-            end
-
-            local idx_s2 = pseudorandom_element(diff_rank_indices, pseudoseed('vinea_s2'))
-            local s2 = G.play.cards[idx_s2]
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s2 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            -- Pick Targets
-            local idx_t1 = pseudorandom_element(potential_indices, pseudoseed('vinea_t1'))
-            for k, v in ipairs(potential_indices) do
-              if v == idx_t1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local idx_t2 = pseudorandom_element(potential_indices, pseudoseed('vinea_t2'))
-            for k, v in ipairs(potential_indices) do
-              if v == idx_t2 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local t1 = G.play.cards[idx_t1]
-            local t2 = G.play.cards[idx_t2]
-
-            if s1 and s2 and t1 and t2 then
-              -- 4. DESTRUCTION
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                if c ~= s1 and c ~= s2 and c ~= t1 and c ~= t2 then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              -- 5. FINAL TRANSFORMATION
-              SMODS.change_base(t1, t1.base.suit, s1.base.value)
-              SMODS.change_base(t2, t2.base.suit, s2.base.value)
-
-              t1:juice_up(0.3, 0.3)
-              t2:juice_up(0.3, 0.3)
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    local targets = {}
+    for _, c in ipairs(hand) do
+      if not targets[1] then
+        targets[1] = c
+      elseif targets[1].base.value ~= c.base.value then
+        targets[2] = c
+        break
+      end
     end
-
-    -- Level up Two Pair
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "Two Pair" then
-      return { level_up = true }
+    if #targets < 2 then return true end
+    local others = {}
+    for _, c in ipairs(hand) do
+      if c ~= targets[1] and c ~= targets[2] then
+        table.insert(others, c)
+        if #others >= 2 then break end
+      end
     end
-
-    -- Kill self
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    if #others < 2 then return true end
+    for _, c in ipairs(G.play.cards) do
+      if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    for i = 1, 2 do
+      if targets[i].base.value ~= others[i].base.value then
+        SMODS.change_base(others[i], nil, targets[i].base.value)
+        others[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
   end,
-
-  abn_artist_credits = { artist = "Robnnuy" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "morax",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 3, y = 0 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "Three of a Kind",
+  abn_sigil_min = 3,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_morax')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          -- Validation: Must have at least 3 cards to make a 3-of-a-kind
-          if G.play and G.play.cards and #G.play.cards >= 3 then
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            -- 1. Pick Source (The Rank Provider)
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('morax_s1'))
-            local s1 = G.play.cards[idx_s1]
-
-            -- Remove source from potential targets
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            -- 2. Pick Two Targets
-            local idx_t1 = pseudorandom_element(potential_indices, pseudoseed('morax_t1'))
-            for k, v in ipairs(potential_indices) do
-              if v == idx_t1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local idx_t2 = pseudorandom_element(potential_indices, pseudoseed('morax_t2'))
-            for k, v in ipairs(potential_indices) do
-              if v == idx_t2 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local t1 = G.play.cards[idx_t1]
-            local t2 = G.play.cards[idx_t2]
-
-            if s1 and t1 and t2 then
-              -- 3. Dissolve everything else (4th and 5th cards)
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                if c ~= s1 and c ~= t1 and c ~= t2 then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              -- 4. Transformation
-              -- Update both targets to the source rank
-              SMODS.change_base(t1, t1.base.suit, s1.base.value)
-              SMODS.change_base(t2, t2.base.suit, s1.base.value)
-
-              t1:juice_up(0.3, 0.3)
-              t2:juice_up(0.3, 0.3)
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    for _, c in ipairs(G.play.cards) do
+      if c ~= hand[1] and c ~= hand[2] and c ~= hand[3] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
     end
-
-    -- Level up Three of a Kind
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "Three of a Kind" then
-      return { level_up = true }
-    end
-
-    -- Kill self
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    for i = 2, 3 do
+      if hand[1].base.value ~= hand[i].base.value then
+        SMODS.change_base(hand[i], nil, hand[1].base.value)
+        hand[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
   end,
-
-  abn_artist_credits = { artist = "Robnnuy" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "bune",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 4, y = 0 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "Four of a Kind",
+  abn_sigil_min = 4,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_bune')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          -- Validation: Must have at least 4 cards to make a 4-of-a-kind
-          if G.play and G.play.cards and #G.play.cards >= 4 then
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            -- 1. Pick Source (The Rank Provider)
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('bune_s1'))
-            local s1 = G.play.cards[idx_s1]
-
-            -- Remove source from potential targets list
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            -- 2. Pick Three Targets
-            local targets = {}
-            for i = 1, 3 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('bune_t' .. i))
-              table.insert(targets, G.play.cards[idx_t])
-              -- Remove picked target so it isn't picked again
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            if s1 and #targets == 3 then
-              -- 3. Dissolve everything else (the 5th card if it exists)
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_target = false
-                for _, t in ipairs(targets) do if c == t then is_target = true end end
-
-                if c ~= s1 and not is_target then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              -- 4. Transformation
-              -- Update all three targets to match the source rank
-              for _, t in ipairs(targets) do
-                SMODS.change_base(t, t.base.suit, s1.base.value)
-                t:juice_up(0.3, 0.3)
-              end
-
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    for _, c in ipairs(G.play.cards) do
+      if c ~= hand[1] and c ~= hand[2] and c ~= hand[3] and c ~= hand[4] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
     end
-
-    -- Level up Four of a Kind
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "Four of a Kind" then
-      return { level_up = true }
-    end
-
-    -- Kill self
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    for i = 2, 4 do
+      if hand[1].base.value ~= hand[i].base.value then
+        SMODS.change_base(hand[i], nil, hand[1].base.value)
+        hand[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
   end,
-
-  abn_artist_credits = { artist = "Robnnuy" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "furfur",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 5, y = 0 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "Straight",
+  abn_sigil_min = 5,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_furfur')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards == 5 then
-            local rank_list = { '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace' }
-            local suit_list = { 'Spades', 'Hearts', 'Clubs', 'Diamonds' }
-
-            -- 1. Determine the Straight Ranks
-            local anchor_card = G.play.cards[1]
-            local anchor_rank_idx = 1
-            for i, v in ipairs(rank_list) do
-              if v == anchor_card.base.value then
-                anchor_rank_idx = i
-                break
-              end
-            end
-
-            local start_idx = math.max(1, math.min(9, anchor_rank_idx - 2))
-
-            -- 2. Apply Rank Transformations
-            for i = 1, 5 do
-              local target_rank = rank_list[start_idx + i - 1]
-              SMODS.change_base(G.play.cards[i], G.play.cards[i].base.suit, target_rank)
-            end
-
-            -- 3. ANTI-STRAIGHT-FLUSH CHECK
-            local suits_present = {}
-            for _, c in ipairs(G.play.cards) do
-              suits_present[c.base.suit] = true
-            end
-
-            local unique_suit_count = 0
-            local first_suit = nil
-            for s, _ in pairs(suits_present) do
-              unique_suit_count = unique_suit_count + 1
-              first_suit = s
-            end
-
-            -- If only 1 suit exists, it's a Straight Flush. Break it.
-            if unique_suit_count == 1 then
-              local break_idx = pseudorandom(pseudoseed('furfur_suit_break'), 1, 5)
-              local target_card = G.play.cards[break_idx]
-
-              -- Pick a suit that isn't the current one
-              local new_suit = nil
-              for _, s in ipairs(suit_list) do
-                if s ~= first_suit then
-                  new_suit = s
-                  break
-                end
-              end
-
-              SMODS.change_base(target_card, new_suit, target_card.base.value)
-            end
-
-            -- Visuals
-            for _, c in ipairs(G.play.cards) do c:juice_up(0.3, 0.3) end
-            play_sound('card1', 1)
-            card.ability.extra.used = 1
-          end
-          return true
+  abn_sigil_transform = function(self, card, hand)
+    local straight = {table.remove(hand, 1)}
+    local added = true
+    while added do
+      added = false
+      local next_map = {}
+      local starting_straight = #straight == 1
+      if not SMODS.Ranks[straight[#straight].base.value].straight_edge or starting_straight then
+        for _, r in ipairs(SMODS.Ranks[straight[#straight].base.value].next) do
+          next_map[r] = true
         end
-      }))
-      return true
+      end
+      local prev_map = {}
+      if not SMODS.Ranks[straight[1].base.value].straight_edge or starting_straight then
+        for r, data in pairs(SMODS.Ranks) do
+          for _, r2 in ipairs(data.next) do
+            if r2 == straight[1].base.value then
+              prev_map[r] = true
+              break
+            end
+          end
+        end
+      end
+      local found_next, found_prev = false, false
+      for i = #hand, 1, -1 do
+        local r = hand[i].base.value
+        if next_map[r] and not found_next then
+          found_next = true
+          added = true
+          table.insert(straight, table.remove(hand, i))
+        elseif prev_map[r] and not found_prev then
+          found_prev = true
+          added = true
+          table.insert(straight, 1, table.remove(hand, i))
+        end
+        if (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
+      end
     end
-
-    -- Level up Straight
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "Straight" then
-      return { level_up = true }
+    local rank_transforms = {}
+    while #straight < 5 do
+      local next_rank = rank_transforms[straight[#straight]] or straight[#straight].base.value
+      local next_list = SMODS.Ranks[next_rank].straight_edge and #straight > 1 and {} or SMODS.Ranks[next_rank].next
+      local prev_rank = rank_transforms[straight[1]] or straight[1].base.value
+      local prev_list = {}
+      if not SMODS.Ranks[prev_rank].straight_edge then
+        for r, data in pairs(SMODS.Ranks) do
+          for _, r2 in ipairs(data.next) do
+            if r2 == prev_rank then
+              table.insert(prev_list, r)
+              break
+            end
+          end
+        end
+      end
+      if #next_list == 0 and #prev_list == 0 then return true end
+      if #next_list > 0 then
+        table.insert(straight, table.remove(hand, 1))
+        rank_transforms[straight[#straight]] = pseudorandom_element(next_list, self.key.."_next")
+      end
+      if #prev_list > 0 and #straight < 5 then
+        table.insert(straight, 1, table.remove(hand, 1))
+        rank_transforms[straight[1]] = pseudorandom_element(prev_list, self.key.."_prev")
+      end
     end
-
-    -- Cleanup
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    for _, c in ipairs(G.play.cards) do
+      if c ~= straight[1] and c ~= straight[2] and c ~= straight[3] and c ~= straight[4] and c ~= straight[5] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      elseif rank_transforms[c] then
+        SMODS.change_base(c, nil, rank_transforms[c])
+        c:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
-  end,
-
-  abn_artist_credits = { artist = "Robnnuy" },
+  end
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "bifrons",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 6, y = 0 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "Flush",
+  abn_sigil_min = 5,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_suit(other_card) or SMODS.has_any_suit(other_card)
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_bifrons')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          -- Validation: Flushes require at least 5 cards
-          if G.play and G.play.cards and #G.play.cards >= 5 then
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            -- 1. Pick Source (The Suit Provider)
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('bifrons_s1'))
-            local s1 = G.play.cards[idx_s1]
-            local target_suit = s1.base.suit
-
-            -- 2. Identify the 4 Targets
-            -- We remove the source so it doesn't try to transform into itself
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local targets = {}
-            -- We need exactly 4 more cards to make a 5-card flush
-            for i = 1, 4 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('bifrons_t' .. i))
-              table.insert(targets, G.play.cards[idx_t])
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            if s1 and #targets == 4 then
-              -- If they played more than 5 cards dissolve the extras.
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_target = false
-                for _, t in ipairs(targets) do if c == t then is_target = true end end
-
-                if c ~= s1 and not is_target then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              -- 4. Transformation
-              -- Update all 4 targets to match the source's suit
-              for _, t in ipairs(targets) do
-                SMODS.change_base(t, target_suit, t.base.value)
-                t:juice_up(0.3, 0.3)
-              end
-
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
+  abn_sigil_transform = function(self, card, hand)
+    for _, c in ipairs(G.play.cards) do
+      if not SMODS.has_any_suit(c) then
+        if SMODS.has_no_suit(c) then
+          c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        elseif c.base.suit ~= hand[1].base.suit then
+          SMODS.change_base(c, hand[1].base.suit)
+          c:juice_up(0.3, 0.3)
+          play_sound('card1', 1)
         end
-      }))
-      return true
+      end
     end
-
-    -- Level up Flush
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "Flush" then
-      return { level_up = true }
-    end
-
-    -- Kill self
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
-    end
-  end,
-
-  abn_artist_credits = { artist = "Robnnuy" },
+  end
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "crocell",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 7, y = 0 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "Full House",
+  abn_sigil_min = 5,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_crocell')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards >= 5 then
-            local rank_list = { '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace' }
-            local suit_list = { 'Spades', 'Hearts', 'Clubs', 'Diamonds' }
-
-            -- 1. Check for distinct ranks
-            local distinct_ranks = {}
-            for _, c in ipairs(G.play.cards) do
-              distinct_ranks[c.base.value] = true
-            end
-
-            local count = 0
-            local current_rank = nil
-            for r, _ in pairs(distinct_ranks) do
-              count = count + 1
-              current_rank = r
-            end
-
-            -- 2. RANDOMIZED FORCED VARIETY
-            if count < 2 then
-              local possible_new_ranks = {}
-              for _, r in ipairs(rank_list) do
-                if r ~= current_rank then table.insert(possible_new_ranks, r) end
-              end
-              local new_rank = pseudorandom_element(possible_new_ranks, pseudoseed('crocell_force_rank'))
-              SMODS.change_base(G.play.cards[1], G.play.cards[1].base.suit, new_rank)
-            end
-
-            -- 3. SELECTION LOGIC
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('crocell_s1'))
-            local s1 = G.play.cards[idx_s1]
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local diff_rank_indices = {}
-            for _, idx in ipairs(potential_indices) do
-              if G.play.cards[idx].base.value ~= s1.base.value then
-                table.insert(diff_rank_indices, idx)
-              end
-            end
-            local idx_s2 = pseudorandom_element(diff_rank_indices, pseudoseed('crocell_s2'))
-            local s2 = G.play.cards[idx_s2]
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s2 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local triplet_targets = {}
-            for i = 1, 2 do
-              local idx = pseudorandom_element(potential_indices, pseudoseed('crocell_t_trip' .. i))
-              table.insert(triplet_targets, G.play.cards[idx])
-              for k, v in ipairs(potential_indices) do
-                if v == idx then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            local idx_p = pseudorandom_element(potential_indices, pseudoseed('crocell_t_pair'))
-            local pair_target = G.play.cards[idx_p]
-            for k, v in ipairs(potential_indices) do
-              if v == idx_p then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            if s1 and s2 and pair_target and #triplet_targets == 2 then
-              -- 4. Dissolve Extras
-              local final_hand = { s1, s2, pair_target, triplet_targets[1], triplet_targets[2] }
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_reserved = false
-                for _, fh in ipairs(final_hand) do if c == fh then is_reserved = true end end
-                if not is_reserved then c:start_dissolve({ G.C.RED }, nil, 1.6) end
-              end
-
-              -- 5. Transformation (Ranks)
-              for _, t in ipairs(triplet_targets) do
-                SMODS.change_base(t, t.base.suit, s1.base.value)
-              end
-              SMODS.change_base(pair_target, pair_target.base.suit, s2.base.value)
-
-              -- 6. ANTI-FLUSH CHECK
-              local suits_present = {}
-              for _, c in ipairs(final_hand) do suits_present[c.base.suit] = true end
-
-              local unique_suit_count = 0
-              local first_suit = nil
-              for s, _ in pairs(suits_present) do
-                unique_suit_count = unique_suit_count + 1
-                first_suit = s
-              end
-
-              if unique_suit_count == 1 then
-                local break_idx = pseudorandom(pseudoseed('crocell_suit_break'), 1, 5)
-                local target_card = final_hand[break_idx]
-                local new_suit = nil
-                for _, s in ipairs(suit_list) do
-                  if s ~= first_suit then
-                    new_suit = s
-                    break
-                  end
-                end
-                SMODS.change_base(target_card, new_suit, target_card.base.value)
-              end
-
-              -- Visuals
-              for _, c in ipairs(final_hand) do c:juice_up(0.3, 0.3) end
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    local targets = {}
+    for _, c in ipairs(hand) do
+      if not targets[1] then
+        targets[1] = c
+      elseif targets[1].base.value ~= c.base.value then
+        targets[2] = c
+        break
+      end
     end
-
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "Full House" then
-      return { level_up = true }
+    if #targets < 2 then return true end
+    local others = {}
+    for _, c in ipairs(hand) do
+      if c ~= targets[1] and c ~= targets[2] then
+        table.insert(others, c)
+        if #others >= 3 then break end
+      end
     end
-
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    if #others < 3 then return true end
+    for _, c in ipairs(G.play.cards) do
+      if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    table.insert(targets, targets[2])
+    for i = 1, 3 do
+      if targets[i].base.value ~= others[i].base.value then
+        SMODS.change_base(others[i], nil, targets[i].base.value)
+        others[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
   end,
-
-  abn_artist_credits = { artist = "Robnnuy" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "belial",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 0, y = 1 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "Straight Flush",
+  abn_sigil_min = 5,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card) and (not SMODS.has_no_suit(other_card) or SMODS.has_any_suit(other_card))
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_belial')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards == 5 then
-            local rank_list = { '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace' }
-
-            -- 1. Identify all suits currently in the hand
-            local suits_in_hand = {}
-            for _, c in ipairs(G.play.cards) do
-              table.insert(suits_in_hand, c.base.suit)
-            end
-
-            -- 2. Pick ONE random suit from those present
-            local target_suit = pseudorandom_element(suits_in_hand, pseudoseed('belial_suit'))
-
-            -- 3. Get Anchor Rank from the first card (to start the sequence)
-            local anchor_card = G.play.cards[1]
-            local anchor_rank_idx = 1
-            for i, v in ipairs(rank_list) do
-              if v == anchor_card.base.value then
-                anchor_rank_idx = i
-                break
-              end
-            end
-
-            -- 4. Calculate valid start index for the 5-card sequence
-            local start_idx = math.max(1, math.min(9, anchor_rank_idx - 2))
-
-            -- 5. Force the Straight Flush using the randomly chosen suit
-            for i = 1, 5 do
-              local current_card = G.play.cards[i]
-              local target_rank = rank_list[start_idx + i - 1]
-
-              SMODS.change_base(current_card, target_suit, target_rank)
-              current_card:juice_up(0.3, 0.3)
-            end
-
-            play_sound('card1', 1)
-            card.ability.extra.used = 1
-          end
-          return true
+  abn_sigil_transform = function(self, card, hand)
+    local straight = {table.remove(hand, 1)}
+    local added = true
+    while added do
+      added = false
+      local next_map = {}
+      local starting_straight = #straight == 1
+      if not SMODS.Ranks[straight[#straight].base.value].straight_edge or starting_straight then
+        for _, r in ipairs(SMODS.Ranks[straight[#straight].base.value].next) do
+          next_map[r] = true
         end
-      }))
-      return true
+      end
+      local prev_map = {}
+      if not SMODS.Ranks[straight[1].base.value].straight_edge or starting_straight then
+        for r, data in pairs(SMODS.Ranks) do
+          for _, r2 in ipairs(data.next) do
+            if r2 == straight[1].base.value then
+              prev_map[r] = true
+              break
+            end
+          end
+        end
+      end
+      local found_next, found_prev = false, false
+      for i = #hand, 1, -1 do
+        local r = hand[i].base.value
+        if next_map[r] and not found_next then
+          found_next = true
+          added = true
+          table.insert(straight, table.remove(hand, i))
+        elseif prev_map[r] and not found_prev then
+          found_prev = true
+          added = true
+          table.insert(straight, 1, table.remove(hand, i))
+        end
+        if (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
+      end
     end
-
-    -- Level up Straight Flush
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "Straight Flush" then
-      return { level_up = true }
+    local rank_transforms = {}
+    while #straight < 5 do
+      local next_rank = rank_transforms[straight[#straight]] or straight[#straight].base.value
+      local next_list = SMODS.Ranks[next_rank].straight_edge and #straight > 1 and {} or SMODS.Ranks[next_rank].next
+      local prev_rank = rank_transforms[straight[1]] or straight[1].base.value
+      local prev_list = {}
+      if not SMODS.Ranks[prev_rank].straight_edge then
+        for r, data in pairs(SMODS.Ranks) do
+          for _, r2 in ipairs(data.next) do
+            if r2 == prev_rank then
+              table.insert(prev_list, r)
+              break
+            end
+          end
+        end
+      end
+      if #next_list == 0 and #prev_list == 0 then return true end
+      if #next_list > 0 then
+        table.insert(straight, table.remove(hand, 1))
+        rank_transforms[straight[#straight]] = pseudorandom_element(next_list, self.key.."_next")
+      end
+      if #prev_list > 0 and #straight < 5 then
+        table.insert(straight, 1, table.remove(hand, 1))
+        rank_transforms[straight[1]] = pseudorandom_element(prev_list, self.key.."_prev")
+      end
     end
-
-    -- Cleanup
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    for _, c in ipairs(G.play.cards) do
+      if c ~= straight[1] and c ~= straight[2] and c ~= straight[3] and c ~= straight[4] and c ~= straight[5] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      elseif rank_transforms[c] or (c.base.suit ~= straight[1].base.suit and not SMODS.has_any_suit(c)) then
+        SMODS.change_base(c, straight[1].base.suit, rank_transforms[c])
+        c:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
-  end,
-
-  abn_artist_credits = { artist = "Robnnuy" },
+  end
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "astaroth",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 1, y = 1 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "Five of a Kind",
+  abn_sigil_min = 5,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_astaroth')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards >= 5 then
-            local suit_list = { 'Spades', 'Hearts', 'Clubs', 'Diamonds' }
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            -- 1. Pick Source (The Rank Provider)
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('astaroth_s1'))
-            local s1 = G.play.cards[idx_s1]
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            -- 2. Pick Four Targets
-            local targets = {}
-            for i = 1, 4 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('astaroth_t' .. i))
-              table.insert(targets, G.play.cards[idx_t])
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            if s1 and #targets == 4 then
-              local final_hand = { s1, targets[1], targets[2], targets[3], targets[4] }
-
-              -- 3. Dissolve everything else
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_reserved = false
-                for _, fh in ipairs(final_hand) do if c == fh then is_reserved = true end end
-                if not is_reserved then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              -- 4. Transformation (Ranks)
-              for _, t in ipairs(targets) do
-                SMODS.change_base(t, t.base.suit, s1.base.value)
-              end
-
-              -- 5. ANTI-FLUSH CHECK
-              local suits_present = {}
-              for _, c in ipairs(final_hand) do suits_present[c.base.suit] = true end
-
-              local unique_suit_count = 0
-              local first_suit = nil
-              for s, _ in pairs(suits_present) do
-                unique_suit_count = unique_suit_count + 1
-                first_suit = s
-              end
-
-              -- If it's a Flush Five, sabotage one suit
-              if unique_suit_count == 1 then
-                local break_idx = pseudorandom(pseudoseed('astaroth_suit_break'), 1, 5)
-                local target_card = final_hand[break_idx]
-                local new_suit = nil
-                for _, s in ipairs(suit_list) do
-                  if s ~= first_suit then
-                    new_suit = s
-                    break
-                  end
-                end
-                SMODS.change_base(target_card, new_suit, target_card.base.value)
-              end
-
-              -- Visuals
-              for _, c in ipairs(final_hand) do c:juice_up(0.3, 0.3) end
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    for _, c in ipairs(G.play.cards) do
+      if c ~= hand[1] and c ~= hand[2] and c ~= hand[3] and c ~= hand[4] and c ~= hand[5] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
     end
-
-    -- Level up Five of a Kind
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "Five of a Kind" then
-      return { level_up = true }
-    end
-
-    -- Kill self
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    for i = 2, 5 do
+      if hand[1].base.value ~= hand[i].base.value then
+        SMODS.change_base(hand[i], nil, hand[1].base.value)
+        hand[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
   end,
-
-  abn_artist_credits = { artist = "Robnnuy" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "asmodeus",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 2, y = 1 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "Flush House",
+  abn_sigil_min = 5,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card) and (not SMODS.has_no_suit(other_card) or SMODS.has_any_suit(other_card))
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_asmodeus')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards >= 5 then
-            local rank_list = { '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace' }
-
-            -- 1. Determine Master Suit (Pick a random one from the hand)
-            local suits_in_hand = {}
-            for _, c in ipairs(G.play.cards) do table.insert(suits_in_hand, c.base.suit) end
-            local master_suit = pseudorandom_element(suits_in_hand, pseudoseed('asmodeus_suit'))
-
-            -- 2. Forced Rank Variety
-            local distinct_ranks = {}
-            for _, c in ipairs(G.play.cards) do distinct_ranks[c.base.value] = true end
-
-            local count = 0
-            local current_rank = nil
-            for r, _ in pairs(distinct_ranks) do
-              count = count + 1
-              current_rank = r
-            end
-
-            if count < 2 then
-              local possible_new_ranks = {}
-              for _, r in ipairs(rank_list) do
-                if r ~= current_rank then table.insert(possible_new_ranks, r) end
-              end
-              local new_rank = pseudorandom_element(possible_new_ranks, pseudoseed('asmodeus_force_rank'))
-              SMODS.change_base(G.play.cards[1], G.play.cards[1].base.suit, new_rank)
-            end
-
-            -- 3. Selection Logic (1 Source for Trip, 1 Source for Pair)
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('asmodeus_s1'))
-            local s1 = G.play.cards[idx_s1]
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local diff_rank_indices = {}
-            for _, idx in ipairs(potential_indices) do
-              if G.play.cards[idx].base.value ~= s1.base.value then table.insert(diff_rank_indices, idx) end
-            end
-            local idx_s2 = pseudorandom_element(diff_rank_indices, pseudoseed('asmodeus_s2'))
-            local s2 = G.play.cards[idx_s2]
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s2 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            -- 4. Assign Targets (2 for Trip, 1 for Pair)
-            local trip_targets = {}
-            for i = 1, 2 do
-              local idx = pseudorandom_element(potential_indices, pseudoseed('asmodeus_t_trip' .. i))
-              table.insert(trip_targets, G.play.cards[idx])
-              for k, v in ipairs(potential_indices) do
-                if v == idx then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            local idx_p = pseudorandom_element(potential_indices, pseudoseed('asmodeus_t_pair'))
-            local pair_target = G.play.cards[idx_p]
-
-            if s1 and s2 and pair_target and #trip_targets == 2 then
-              local final_hand = { s1, s2, pair_target, trip_targets[1], trip_targets[2] }
-
-              -- 5. Dissolve Extras
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_reserved = false
-                for _, fh in ipairs(final_hand) do if c == fh then is_reserved = true end end
-                if not is_reserved then c:start_dissolve({ G.C.RED }, nil, 1.6) end
-              end
-
-              -- 6. Final Transformation (Force Suit AND Rank)
-              -- Transform Trip
-              SMODS.change_base(s1, master_suit, s1.base.value)
-              for _, t in ipairs(trip_targets) do
-                SMODS.change_base(t, master_suit, s1.base.value)
-              end
-              -- Transform Pair
-              SMODS.change_base(s2, master_suit, s2.base.value)
-              SMODS.change_base(pair_target, master_suit, s2.base.value)
-
-              for _, c in ipairs(final_hand) do c:juice_up(0.3, 0.3) end
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    local targets = {}
+    for _, c in ipairs(hand) do
+      if not targets[1] then
+        targets[1] = c
+      elseif targets[1].base.value ~= c.base.value then
+        targets[2] = c
+        break
+      end
     end
-
-    -- Level up Flush House
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "Flush House" then
-      return { level_up = true }
+    if #targets < 2 then return true end
+    local others = {}
+    for _, c in ipairs(hand) do
+      if c ~= targets[1] and c ~= targets[2] then
+        table.insert(others, c)
+        if #others >= 3 then break end
+      end
     end
-
-    -- Kill self
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    if #others < 3 then return true end
+    for _, c in ipairs(G.play.cards) do
+      if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    table.insert(targets, targets[2])
+    for i = 1, 3 do
+      if targets[i].base.value ~= others[i].base.value or (targets[1].base.suit ~= others[i].base.suit and not SMODS.has_any_suit(others[i])) then
+        SMODS.change_base(others[i], targets[1].base.suit, targets[i].base.value)
+        others[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
+    end
+    if targets[1].base.suit ~= targets[2].base.suit and not SMODS.has_any_suit(targets[2]) then
+      SMODS.change_base(targets[2], targets[1].base.suit)
+      targets[2]:juice_up(0.3, 0.3)
+      play_sound('card1', 1)
     end
   end,
-
-  abn_artist_credits = { artist = "Robnnuy" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "camio",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 3, y = 1 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "Flush Five",
+  abn_sigil_min = 5,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card) and (not SMODS.has_no_suit(other_card) or SMODS.has_any_suit(other_card))
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_camio')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          -- Validation: Requires 5 cards
-          if G.play and G.play.cards and #G.play.cards >= 5 then
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            -- 1. Pick the Alpha (The Rank AND Suit Provider)
-            local idx_alpha = pseudorandom_element(potential_indices, pseudoseed('camio_alpha'))
-            local alpha = G.play.cards[idx_alpha]
-            local target_suit = alpha.base.suit
-            local target_rank = alpha.base.value
-
-            -- Remove alpha from potential targets
-            for k, v in ipairs(potential_indices) do
-              if v == idx_alpha then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            -- 2. Identify the 4 Targets
-            local targets = {}
-            for i = 1, 4 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('camio_t' .. i))
-              table.insert(targets, G.play.cards[idx_t])
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            if alpha and #targets == 4 then
-              -- 3. Dissolve Extras (keeping only the 5-card Flush Five)
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_target = false
-                for _, t in ipairs(targets) do if c == t then is_target = true end end
-
-                if c ~= alpha and not is_target then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              -- 4. The Grand Transformation
-              -- Force both Suit and Rank onto all 4 targets
-              for _, t in ipairs(targets) do
-                SMODS.change_base(t, target_suit, target_rank)
-                t:juice_up(0.3, 0.3)
-              end
-
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    for _, c in ipairs(G.play.cards) do
+      if c ~= hand[1] and c ~= hand[2] and c ~= hand[3] and c ~= hand[4] and c ~= hand[5] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
     end
-
-    -- Level up Flush Five
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "Flush Five" then
-      return { level_up = true }
-    end
-
-    -- Cleanup
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    for i = 2, 5 do
+      if hand[1].base.value ~= hand[i].base.value or (hand[1].base.suit ~= hand[i].base.suit and not SMODS.has_any_suit(hand[i])) then
+        SMODS.change_base(hand[i], hand[1].base.suit, hand[1].base.value)
+        hand[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
   end,
-
-  abn_artist_credits = { artist = "Robnnuy" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "ipos",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 4, y = 1 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "abn_Royal Flush",
+  abn_sigil_min = 5,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card) and (not SMODS.has_no_suit(other_card) or SMODS.has_any_suit(other_card))
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_ipos')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards >= 5 then
-            local royal_ranks = { '10', 'Jack', 'Queen', 'King', 'Ace' }
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('ipos_s1'))
-            local s1 = G.play.cards[idx_s1]
-            local target_suit = s1.base.suit
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local targets = {}
-            for i = 1, 4 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('ipos_t' .. i))
-              table.insert(targets, G.play.cards[idx_t])
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            if s1 and #targets == 4 then
-              local final_hand = { s1, targets[1], targets[2], targets[3], targets[4] }
-
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_reserved = false
-                for _, fh in ipairs(final_hand) do
-                  if c == fh then is_reserved = true end
-                end
-                if not is_reserved then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              for i = 1, 5 do
-                SMODS.change_base(final_hand[i], target_suit, royal_ranks[i])
-                final_hand[i]:juice_up(0.3, 0.3)
-              end
-
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    local needed_ranks = { ['10'] = true, Jack = true, Queen = true, King = true, Ace = true }
+    local rank_map = {}
+    local card_map = {}
+    local targets = {}
+    local others = {}
+    for _, c in ipairs(hand) do
+      local rank = tostring(c.base.value)
+      if needed_ranks[rank] and not rank_map[rank] then
+        rank_map[rank] = c
+        card_map[c] = rank
+      else
+        table.insert(others, c)
+      end
     end
-
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "abn_Royal Flush" then
-      return { level_up = true }
+    for rank in pairs(needed_ranks) do
+      if not rank_map[rank] then
+        rank_map[rank] = table.remove(others, 1)
+        card_map[rank_map[rank]] = rank
+      end
+      table.insert(targets, rank_map[rank])
     end
-
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    for _, c in ipairs(G.play.cards) do
+      if not card_map[c] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    for i, c in ipairs(targets) do
+      local csuit, crank = nil, nil
+      if c.base.value ~= card_map[c] then
+        crank = card_map[c]
+      end
+      if c.base.suit ~= targets[1].base.suit and not SMODS.has_any_suit(c) then
+        csuit = targets[1].base.suit
+      end
+      if csuit or crank then
+        SMODS.change_base(c, csuit, crank)
+        c:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
   end,
 
   abn_artist_credits = { artist = "0kronix" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "forneus",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 5, y = 1 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "abn_Flush Six",
+  abn_sigil_min = 6,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card) and (not SMODS.has_no_suit(other_card) or SMODS.has_any_suit(other_card))
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_forneus')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards >= 6 then
-            local rank_list = { '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace' }
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('forneus_s1'))
-            local s1 = G.play.cards[idx_s1]
-            local target_suit = s1.base.suit
-            local target_rank = s1.base.value
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local targets = {}
-            for i = 1, 5 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('forneus_t' .. i))
-              table.insert(targets, G.play.cards[idx_t])
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            if s1 and #targets == 5 then
-              local final_hand = { s1, targets[1], targets[2], targets[3], targets[4], targets[5] }
-
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_reserved = false
-                for _, fh in ipairs(final_hand) do
-                  if c == fh then is_reserved = true end
-                end
-                if not is_reserved then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              for _, t in ipairs(targets) do
-                SMODS.change_base(t, target_suit, target_rank)
-                t:juice_up(0.3, 0.3)
-              end
-              s1:juice_up(0.3, 0.3)
-
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    for _, c in ipairs(G.play.cards) do
+      if c ~= hand[1] and c ~= hand[2] and c ~= hand[3] and c ~= hand[4] and c ~= hand[5] and c ~= hand[6] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
     end
-
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "abn_Flush Six" then
-      return { level_up = true }
-    end
-
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    for i = 2, 6 do
+      if hand[1].base.value ~= hand[i].base.value or (hand[1].base.suit ~= hand[i].base.suit and not SMODS.has_any_suit(hand[i])) then
+        SMODS.change_base(hand[i], hand[1].base.suit, hand[1].base.value)
+        hand[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
   end,
 
   abn_artist_credits = { artist = "0kronix" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "oso",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 6, y = 1 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "abn_6oak",
+  abn_sigil_min = 6,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_oso')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards >= 6 then
-            local suit_list = { 'Spades', 'Hearts', 'Clubs', 'Diamonds' }
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('oso_s1'))
-            local s1 = G.play.cards[idx_s1]
-            local target_rank = s1.base.value
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local targets = {}
-            for i = 1, 5 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('oso_t' .. i))
-              table.insert(targets, G.play.cards[idx_t])
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            if s1 and #targets == 5 then
-              local final_hand = { s1, targets[1], targets[2], targets[3], targets[4], targets[5] }
-
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_reserved = false
-                for _, fh in ipairs(final_hand) do
-                  if c == fh then is_reserved = true end
-                end
-                if not is_reserved then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              for _, t in ipairs(targets) do
-                SMODS.change_base(t, t.base.suit, target_rank)
-              end
-
-              local suits_present = {}
-              for _, c in ipairs(final_hand) do suits_present[c.base.suit] = true end
-
-              local unique_suit_count = 0
-              local first_suit = nil
-              for s, _ in pairs(suits_present) do
-                unique_suit_count = unique_suit_count + 1
-                first_suit = s
-              end
-
-              if unique_suit_count == 1 then
-                local break_idx = pseudorandom(pseudoseed('oso_suit_break'), 1, 6)
-                local target_card = final_hand[break_idx]
-
-                local new_suit = nil
-                for _, s in ipairs(suit_list) do
-                  if s ~= first_suit then
-                    new_suit = s
-                    break
-                  end
-                end
-
-                SMODS.change_base(target_card, new_suit, target_card.base.value)
-              end
-
-              for _, c in ipairs(final_hand) do c:juice_up(0.3, 0.3) end
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    for _, c in ipairs(G.play.cards) do
+      if c ~= hand[1] and c ~= hand[2] and c ~= hand[3] and c ~= hand[4] and c ~= hand[5] and c ~= hand[6] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
     end
-
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "abn_6oak" then
-      return { level_up = true }
-    end
-
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    for i = 2, 6 do
+      if hand[1].base.value ~= hand[i].base.value then
+        SMODS.change_base(hand[i], nil, hand[1].base.value)
+        hand[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
   end,
 
   abn_artist_credits = { artist = "0kronix" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "alocas",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 0, y = 2 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "abn_double_triple",
+  abn_sigil_min = 6,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_alocas')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards >= 6 then
-            local rank_list = { '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace' }
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('alocas_s1'))
-            local s1 = G.play.cards[idx_s1]
-            local rank1 = s1.base.value
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local idx_s2 = pseudorandom_element(potential_indices, pseudoseed('alocas_s2'))
-            local s2 = G.play.cards[idx_s2]
-            local rank2 = s2.base.value
-
-            if rank1 == rank2 then
-              local valid_ranks = {}
-              for _, r in ipairs(rank_list) do
-                if r ~= rank1 then table.insert(valid_ranks, r) end
-              end
-              rank2 = pseudorandom_element(valid_ranks, pseudoseed('alocas_r2'))
-            end
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s2 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local trio1_targets = {}
-            for i = 1, 2 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('alocas_t1_' .. i))
-              table.insert(trio1_targets, G.play.cards[idx_t])
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            local trio2_targets = {}
-            for i = 1, 2 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('alocas_t2_' .. i))
-              table.insert(trio2_targets, G.play.cards[idx_t])
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            if s1 and s2 and #trio1_targets == 2 and #trio2_targets == 2 then
-              local trio1 = { s1, trio1_targets[1], trio1_targets[2] }
-              local trio2 = { s2, trio2_targets[1], trio2_targets[2] }
-
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_reserved = false
-                for _, fh in ipairs(trio1) do if c == fh then is_reserved = true end end
-                for _, fh in ipairs(trio2) do if c == fh then is_reserved = true end end
-                if not is_reserved then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              for _, c in ipairs(trio1) do
-                SMODS.change_base(c, c.base.suit, rank1)
-                c:juice_up(0.3, 0.3)
-              end
-
-              for _, c in ipairs(trio2) do
-                SMODS.change_base(c, c.base.suit, rank2)
-                c:juice_up(0.3, 0.3)
-              end
-
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
+  abn_sigil_transform = function(self, card, hand)
+    local targets = {}
+    for _, c in ipairs(hand) do
+      if not targets[1] then
+        targets[1] = c
+      elseif targets[1].base.value ~= c.base.value then
+        targets[2] = c
+        break
+      end
+    end
+    if #targets < 2 then return true end
+    local others = {}
+    for _, c in ipairs(hand) do
+      if c ~= targets[1] and c ~= targets[2] then
+        table.insert(others, c)
+        if #others >= 4 then break end
+      end
+    end
+    if #others < 4 then return true end
+    for _, c in ipairs(G.play.cards) do
+      if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] and c ~= others[4] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    for t = 1, 2 do
+      for o = 1+2*(t-1), t*2 do
+        if targets[t].base.value ~= others[o].base.value then
+          SMODS.change_base(others[o], nil, targets[t].base.value)
+          others[o]:juice_up(0.3, 0.3)
+          play_sound('card1', 1)
         end
-      }))
-      return true
-    end
-
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "abn_double_triple" then
-      return { level_up = true }
-    end
-
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+      end
     end
   end,
 
   abn_artist_credits = { artist = "0kronix" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "gaap",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 1, y = 2 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "abn_triple_pair",
+  abn_sigil_min = 6,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_gaap')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards >= 6 then
-            local rank_list = { '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace' }
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('gaap_s1'))
-            local s1 = G.play.cards[idx_s1]
-            local rank1 = s1.base.value
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local idx_s2 = pseudorandom_element(potential_indices, pseudoseed('gaap_s2'))
-            local s2 = G.play.cards[idx_s2]
-            local rank2 = s2.base.value
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s2 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local idx_s3 = pseudorandom_element(potential_indices, pseudoseed('gaap_s3'))
-            local s3 = G.play.cards[idx_s3]
-            local rank3 = s3.base.value
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s3 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local used_ranks = {}
-            used_ranks[rank1] = true
-
-            if used_ranks[rank2] then
-              local valid_ranks = {}
-              for _, r in ipairs(rank_list) do
-                if not used_ranks[r] then table.insert(valid_ranks, r) end
-              end
-              rank2 = pseudorandom_element(valid_ranks, pseudoseed('gaap_r2'))
-            end
-            used_ranks[rank2] = true
-
-            if used_ranks[rank3] then
-              local valid_ranks = {}
-              for _, r in ipairs(rank_list) do
-                if not used_ranks[r] then table.insert(valid_ranks, r) end
-              end
-              rank3 = pseudorandom_element(valid_ranks, pseudoseed('gaap_r3'))
-            end
-
-            local idx_t1 = pseudorandom_element(potential_indices, pseudoseed('gaap_t1'))
-            local t1 = G.play.cards[idx_t1]
-            for k, v in ipairs(potential_indices) do
-              if v == idx_t1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local idx_t2 = pseudorandom_element(potential_indices, pseudoseed('gaap_t2'))
-            local t2 = G.play.cards[idx_t2]
-            for k, v in ipairs(potential_indices) do
-              if v == idx_t2 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local idx_t3 = pseudorandom_element(potential_indices, pseudoseed('gaap_t3'))
-            local t3 = G.play.cards[idx_t3]
-            for k, v in ipairs(potential_indices) do
-              if v == idx_t3 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            if s1 and s2 and s3 and t1 and t2 and t3 then
-              local pair1 = { s1, t1 }
-              local pair2 = { s2, t2 }
-              local pair3 = { s3, t3 }
-
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_reserved = false
-                for _, fh in ipairs(pair1) do if c == fh then is_reserved = true end end
-                for _, fh in ipairs(pair2) do if c == fh then is_reserved = true end end
-                for _, fh in ipairs(pair3) do if c == fh then is_reserved = true end end
-                if not is_reserved then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              for _, c in ipairs(pair1) do
-                SMODS.change_base(c, c.base.suit, rank1)
-                c:juice_up(0.3, 0.3)
-              end
-
-              for _, c in ipairs(pair2) do
-                SMODS.change_base(c, c.base.suit, rank2)
-                c:juice_up(0.3, 0.3)
-              end
-
-              for _, c in ipairs(pair3) do
-                SMODS.change_base(c, c.base.suit, rank3)
-                c:juice_up(0.3, 0.3)
-              end
-
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    local targets = {}
+    for _, c in ipairs(hand) do
+      if not targets[1] then
+        targets[1] = c
+      elseif not targets[2] and targets[1].base.value ~= c.base.value then
+        targets[2] = c
+      elseif targets[1].base.value ~= c.base.value and targets[2].base.value ~= c.base.value then
+        targets[3] = c
+        break
+      end
     end
-
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "abn_triple_pair" then
-      return { level_up = true }
+    if #targets < 3 then return true end
+    local others = {}
+    for _, c in ipairs(hand) do
+      if c ~= targets[1] and c ~= targets[2] and c ~= targets[3] then
+        table.insert(others, c)
+        if #others >= 3 then break end
+      end
     end
-
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    if #others < 3 then return true end
+    for _, c in ipairs(G.play.cards) do
+      if c ~= targets[1] and c ~= targets[2] and c ~= targets[3] and c ~= others[1] and c ~= others[2] and c ~= others[3] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    for i = 1, 3 do
+      if targets[i].base.value ~= others[i].base.value then
+        SMODS.change_base(others[i], nil, targets[i].base.value)
+        others[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
   end,
 
   abn_artist_credits = { artist = "0kronix" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "bathin",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 2, y = 2 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "abn_Emperium Flush",
+  abn_sigil_min = 5,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card) and (not SMODS.has_no_suit(other_card) or SMODS.has_any_suit(other_card))
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_bathin')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards >= 5 then
-            local emperium_ranks = { 'abn_14', 'abn_13', 'abn_12', 'abn_11', 'Ace' }
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('bathin_s1'))
-            local s1 = G.play.cards[idx_s1]
-            local target_suit = s1.base.suit
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local targets = {}
-            for i = 1, 4 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('bathin_t' .. i))
-              table.insert(targets, G.play.cards[idx_t])
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            if s1 and #targets == 4 then
-              local final_hand = { s1, targets[1], targets[2], targets[3], targets[4] }
-
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_reserved = false
-                for _, fh in ipairs(final_hand) do
-                  if c == fh then is_reserved = true end
-                end
-                if not is_reserved then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              for i = 1, 5 do
-                SMODS.change_base(final_hand[i], target_suit, emperium_ranks[i])
-                final_hand[i]:juice_up(0.3, 0.3)
-              end
-
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    local needed_ranks = { Ace = true, abn_11 = true, abn_12 = true, abn_13 = true, abn_14 = true }
+    local rank_map = {}
+    local card_map = {}
+    local targets = {}
+    local others = {}
+    for _, c in ipairs(hand) do
+      local rank = tostring(c.base.value)
+      if needed_ranks[rank] and not rank_map[rank] then
+        rank_map[rank] = c
+        card_map[c] = rank
+      else
+        table.insert(others, c)
+      end
     end
-
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "abn_Emperium Flush" then
-      return { level_up = true }
+    for rank in pairs(needed_ranks) do
+      if not rank_map[rank] then
+        rank_map[rank] = table.remove(others, 1)
+        card_map[rank_map[rank]] = rank
+      end
+      table.insert(targets, rank_map[rank])
     end
-
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    for _, c in ipairs(G.play.cards) do
+      if not card_map[c] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    for i, c in ipairs(targets) do
+      local csuit, crank = nil, nil
+      if c.base.value ~= card_map[c] then
+        crank = card_map[c]
+      end
+      if c.base.suit ~= targets[1].base.suit and not SMODS.has_any_suit(c) then
+        csuit = targets[1].base.suit
+      end
+      if csuit or crank then
+        SMODS.change_base(c, csuit, crank)
+        c:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
   end,
 
   abn_artist_credits = { artist = "0kronix" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "vassago",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 7, y = 1 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "abn_Mansion",
+  abn_sigil_min = 6,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_vassago')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards >= 6 then
-            local suit_list = { 'Spades', 'Hearts', 'Clubs', 'Diamonds' }
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('vassago_s1'))
-            local s1 = G.play.cards[idx_s1]
-            local suit1 = s1.base.suit
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local idx_s2 = pseudorandom_element(potential_indices, pseudoseed('vassago_s2'))
-            local s2 = G.play.cards[idx_s2]
-            local suit2 = s2.base.suit
-
-            if suit1 == suit2 then
-              local valid_suits = {}
-              for _, s in ipairs(suit_list) do
-                if s ~= suit1 then table.insert(valid_suits, s) end
-              end
-              suit2 = pseudorandom_element(valid_suits, pseudoseed('vassago_s2_alt'))
-            end
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s2 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local trio_targets = {}
-            for i = 1, 3 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('vassago_t1_' .. i))
-              table.insert(trio_targets, G.play.cards[idx_t])
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            local idx_t2 = pseudorandom_element(potential_indices, pseudoseed('vassago_t2'))
-            local t2 = G.play.cards[idx_t2]
-
-            if s1 and s2 and #trio_targets == 3 and t2 then
-              local quad_suit = { s1, trio_targets[1], trio_targets[2], trio_targets[3] }
-              local pair_suit = { s2, t2 }
-
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_reserved = false
-                for _, fh in ipairs(quad_suit) do if c == fh then is_reserved = true end end
-                for _, fh in ipairs(pair_suit) do if c == fh then is_reserved = true end end
-                if not is_reserved then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              for _, c in ipairs(quad_suit) do
-                SMODS.change_base(c, suit1, c.base.value)
-                c:juice_up(0.3, 0.3)
-              end
-
-              for _, c in ipairs(pair_suit) do
-                SMODS.change_base(c, suit2, c.base.value)
-                c:juice_up(0.3, 0.3)
-              end
-
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    local targets = {}
+    for _, c in ipairs(hand) do
+      if not targets[1] then
+        targets[1] = c
+      elseif targets[1].base.value ~= c.base.value then
+        targets[2] = c
+        break
+      end
     end
-
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "abn_Mansion" then
-      return { level_up = true }
+    if #targets < 2 then return true end
+    local others = {}
+    for _, c in ipairs(hand) do
+      if c ~= targets[1] and c ~= targets[2] then
+        table.insert(others, c)
+        if #others >= 4 then break end
+      end
     end
-
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    if #others < 4 then return true end
+    for _, c in ipairs(G.play.cards) do
+      if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] and c ~= others[4] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    table.insert(targets, targets[2])
+    table.insert(targets, targets[2])
+    for i = 1, 4 do
+      if targets[i].base.value ~= others[i].base.value then
+        SMODS.change_base(others[i], nil, targets[i].base.value)
+        others[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
     end
   end,
 
   abn_artist_credits = { artist = "0kronix" },
 }
 
-SMODS.Consumable {
+ABN.Sigil {
   key = "murmur",
-  set = "sigils",
-  config = { extra = { used = 0 } },
   pos = { x = 3, y = 2 },
-  atlas = "AbandoniaSigils",
-  cost = 4,
-  discovered = false,
+  abn_sigil_hand = "abn_Flush Mansion",
+  abn_sigil_min = 6,
 
-  can_use = function(self, card)
-    return true
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card) and (not SMODS.has_no_suit(other_card) or SMODS.has_any_suit(other_card))
   end,
 
-  use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    local _card = create_card('Voucher', G.vouchers, nil, nil, nil, nil, 'c_abn_murmur')
-    _card:add_to_deck()
-    G.vouchers:emplace(_card)
-  end,
-
-  calculate = function(self, card, context)
-    if context.press_play and card.area == G.vouchers and card.ability.extra.used == 0 then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          if G.play and G.play.cards and #G.play.cards >= 6 then
-            local rank_list = { '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace' }
-            local potential_indices = {}
-            for i = 1, #G.play.cards do table.insert(potential_indices, i) end
-
-            local idx_s1 = pseudorandom_element(potential_indices, pseudoseed('murmur_s1'))
-            local s1 = G.play.cards[idx_s1]
-            local target_suit = s1.base.suit
-            local rank1 = s1.base.value
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s1 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local idx_s2 = pseudorandom_element(potential_indices, pseudoseed('murmur_s2'))
-            local s2 = G.play.cards[idx_s2]
-            local rank2 = s2.base.value
-
-            if rank1 == rank2 then
-              local valid_ranks = {}
-              for _, r in ipairs(rank_list) do
-                if r ~= rank1 then table.insert(valid_ranks, r) end
-              end
-              rank2 = pseudorandom_element(valid_ranks, pseudoseed('murmur_r2'))
-            end
-
-            for k, v in ipairs(potential_indices) do
-              if v == idx_s2 then
-                table.remove(potential_indices, k)
-                break
-              end
-            end
-
-            local trio1_targets = {}
-            for i = 1, 2 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('murmur_t1_' .. i))
-              table.insert(trio1_targets, G.play.cards[idx_t])
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            local trio2_targets = {}
-            for i = 1, 2 do
-              local idx_t = pseudorandom_element(potential_indices, pseudoseed('murmur_t2_' .. i))
-              table.insert(trio2_targets, G.play.cards[idx_t])
-              for k, v in ipairs(potential_indices) do
-                if v == idx_t then
-                  table.remove(potential_indices, k)
-                  break
-                end
-              end
-            end
-
-            if s1 and s2 and #trio1_targets == 2 and #trio2_targets == 2 then
-              local trio1 = { s1, trio1_targets[1], trio1_targets[2] }
-              local trio2 = { s2, trio2_targets[1], trio2_targets[2] }
-
-              for i = #G.play.cards, 1, -1 do
-                local c = G.play.cards[i]
-                local is_reserved = false
-                for _, fh in ipairs(trio1) do if c == fh then is_reserved = true end end
-                for _, fh in ipairs(trio2) do if c == fh then is_reserved = true end end
-                if not is_reserved then
-                  c:start_dissolve({ G.C.RED }, nil, 1.6)
-                end
-              end
-
-              for _, c in ipairs(trio1) do
-                SMODS.change_base(c, target_suit, rank1)
-                c:juice_up(0.3, 0.3)
-              end
-
-              for _, c in ipairs(trio2) do
-                SMODS.change_base(c, target_suit, rank2)
-                c:juice_up(0.3, 0.3)
-              end
-
-              play_sound('card1', 1)
-              card.ability.extra.used = 1
-            end
-          end
-          return true
-        end
-      }))
-      return true
+  abn_sigil_transform = function(self, card, hand)
+    local targets = {}
+    for _, c in ipairs(hand) do
+      if not targets[1] then
+        targets[1] = c
+      elseif targets[1].base.value ~= c.base.value then
+        targets[2] = c
+        break
+      end
     end
-
-    if context.before and card.area == G.vouchers and card.ability.extra.used == 1 and context.scoring_name == "abn_Flush Mansion" then
-      return { level_up = true }
+    if #targets < 2 then return true end
+    local others = {}
+    for _, c in ipairs(hand) do
+      if c ~= targets[1] and c ~= targets[2] then
+        table.insert(others, c)
+        if #others >= 4 then break end
+      end
     end
-
-    if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used == 1 then
-      G.GAME.abn.used_sigils[card.config.center.key] = nil
-      card:start_dissolve()
+    if #others < 4 then return true end
+    for _, c in ipairs(G.play.cards) do
+      if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] and c ~= others[4] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    table.insert(targets, targets[2])
+    table.insert(targets, targets[2])
+    for i = 1, 4 do
+      if targets[i].base.value ~= others[i].base.value or (targets[1].base.suit ~= others[i].base.value and not SMODS.has_any_suit(others[i])) then
+        SMODS.change_base(others[i], targets[1].base.suit, targets[i].base.value)
+        others[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
+    end
+    if targets[1].base.suit ~= targets[2].base.suit and not SMODS.has_any_suit(targets[2]) then
+      SMODS.change_base(targets[2], targets[1].base.suit)
+      targets[2]:juice_up(0.3, 0.3)
+      play_sound('card1', 1)
     end
   end,
 
   abn_artist_credits = { artist = "0kronix" },
+}
+
+ABN.Sigil {
+  key = "marbas",
+  pos = { x = 4, y = 2 },
+  abn_sigil_hand = "abn_Spectrum",
+  abn_sigil_min = 5,
+
+  abn_sigil_filter = function(self, card, other_card)
+    return SMODS.has_any_suit(other_card) or not SMODS.has_no_suit(other_card)
+  end,
+
+  abn_sigil_transform = function(self, card, hand)
+    local suit_map = {}
+    local card_map = {}
+    local count = 0
+    for i = #hand, 1, -1 do
+      if SMODS.has_any_suit(hand[i]) then
+        card_map[table.remove(hand, i)] = true
+        count = count + 1
+      elseif not suit_map[hand[i].base.suit] then
+        suit_map[hand[i].base.suit] = true
+        card_map[table.remove(hand, i)] = true
+        count = count + 1
+      end
+      if count >= 5 then break end
+    end
+    local suit_pool = {}
+    for suit in pairs(SMODS.Suits) do
+      if not suit_map[suit] and suit ~= "abn_suitless" and suit ~= "abn_Vortex" then
+        table.insert(suit_pool, suit)
+      end
+    end
+    for _, c in ipairs(G.play.cards) do
+      if not card_map[c] then
+        if count < 5 then
+          count = count + 1
+          local suit = table.remove(suit_pool, pseudorandom(self.key.."_suit", 1, #suit_pool))
+          SMODS.change_base(c, suit)
+          c:juice_up(0.3, 0.3)
+          play_sound('card1', 1)
+        else
+          c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        end
+      end
+    end
+  end,
+
+  abn_artist_credits = { artist = "0kronix" },
+}
+
+ABN.Sigil {
+  key = "sitri",
+  pos = { x = 5, y = 2 },
+  abn_sigil_hand = "abn_Skeet Straight",
+  abn_sigil_min = 5,
+
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
+  end,
+
+  abn_sigil_transform = function(self, card, hand)
+    local needed_ranks = { ['10'] = true, abn_11 = true, abn_12 = true, abn_13 = true, abn_14 = true }
+    local rank_map = {}
+    local card_map = {}
+    local targets = {}
+    local others = {}
+    for _, c in ipairs(hand) do
+      local rank = tostring(c.base.value)
+      if needed_ranks[rank] and not rank_map[rank] then
+        rank_map[rank] = c
+        card_map[c] = rank
+      else
+        table.insert(others, c)
+      end
+    end
+    for rank in pairs(needed_ranks) do
+      if not rank_map[rank] then
+        rank_map[rank] = table.remove(others, 1)
+        card_map[rank_map[rank]] = rank
+      end
+      table.insert(targets, rank_map[rank])
+    end
+    for _, c in ipairs(G.play.cards) do
+      if not card_map[c] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    for i, c in ipairs(targets) do
+      if c.base.value ~= card_map[c] then
+        SMODS.change_base(c, nil, card_map[c])
+        c:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
+    end
+  end,
+
+  abn_artist_credits = { artist = "0kronix" },
+}
+
+ABN.Sigil {
+  key = "purson",
+  pos = { x = 6, y = 2 },
+  abn_sigil_hand = "abn_Void Space",
+  abn_sigil_min = 5,
+
+  abn_sigil_transform = function(self, card, hand)
+    local card_data = {}
+    local rankless_or_both, suitless_only, other = {}, {}, {}
+    for _, c in ipairs(hand) do
+      if SMODS.has_no_rank(c) then
+        card_data[c] = {}
+        table.insert(rankless_or_both, c)
+      elseif SMODS.has_no_suit(c) then
+        card_data[c] = {}
+        table.insert(suitless_only, c)
+      else
+        table.insert(other, c)
+      end
+    end
+    if #suitless_only + #other < 3 then return true end
+    local rankless_enh_pool = {}
+    for enh, data in pairs(G.P_CENTERS) do
+      if data.set == "Enhanced" and data.no_rank then
+        table.insert(rankless_enh_pool, enh)
+      end
+    end
+    local suitless_suit_pool = {"abn_suitless", "abn_Vortex"}
+    while #rankless_or_both < 2 do
+      local c = table.remove(other, 1)
+      card_data[c] = {enh = pseudorandom_element(rankless_enh_pool, self.key.."_enh")}
+      table.insert(rankless_or_both, c)
+    end
+    while #suitless_only < 3 do
+      local c = table.remove(other, 1)
+      card_data[c] = {suit = pseudorandom_element(suitless_suit_pool, self.key.."_suit")}
+      table.insert(suitless_only, c)
+    end
+    for _, c in ipairs(G.play.cards) do
+      if card_data[c] then
+        local any = false
+        if card_data[c].enh then
+          any = true
+          c:set_ability(card_data[c].enh)
+        elseif card_data[c].suit then
+          any = true
+          SMODS.change_base(c, card_data[c].suit)
+        end
+        if any then
+          c:juice_up(0.3, 0.3)
+          play_sound('card1', 1)
+        end
+      else
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+  end,
+
+  abn_artist_credits = { artist = "0kronix" },
+}
+
+ABN.Sigil {
+  key = "naberius",
+  pos = { x = 7, y = 2 },
+  abn_sigil_hand = "abn_Skeet Spectrum",
+  abn_sigil_min = 5,
+
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card) and (SMODS.has_any_suit(other_card) or not SMODS.has_no_suit(other_card))
+  end,
+
+  abn_sigil_transform = function(self, card, hand)
+    local needed_ranks = { ['10'] = true, abn_11 = true, abn_12 = true, abn_13 = true, abn_14 = true }
+    local rank_map = {}
+    local suit_map = {}
+    local card_map = {}
+    local targets = {}
+    local others = {}
+    local suit_pool = {}
+    for _, c in ipairs(hand) do
+      if not SMODS.has_any_suit(c) then
+        suit_map[c.base.suit] = true
+      end
+      local rank = tostring(c.base.value)
+      if needed_ranks[rank] and not rank_map[rank] then
+        rank_map[rank] = c
+        card_map[c] = rank
+      else
+        table.insert(others, c)
+      end
+    end
+    for suit in pairs(SMODS.Suits) do
+      if not suit_map[suit] and suit ~= "abn_suitless" and suit ~= "abn_Vortex" then
+        table.insert(suit_pool, suit)
+      end
+    end
+    for rank in pairs(needed_ranks) do
+      if not rank_map[rank] then
+        rank_map[rank] = table.remove(others, 1)
+        card_map[rank_map[rank]] = rank
+      end
+      table.insert(targets, rank_map[rank])
+    end
+    for _, c in ipairs(G.play.cards) do
+      if not card_map[c] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    for i, c in ipairs(targets) do
+      local suit = nil
+      if not SMODS.has_any_suit(c) then
+        if not suit_map[c.base.suit] then
+          suit_map[c.base.suit] = true
+        else
+          suit = table.remove(suit_pool, pseudorandom(self.key.."_suit", 1, #suit_pool))
+        end
+      end
+      if c.base.value ~= card_map[c] or suit then
+        SMODS.change_base(c, suit, card_map[c])
+        c:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
+    end
+  end,
+
+  abn_artist_credits = { artist = "0kronix" },
+}
+
+ABN.Sigil {
+  key = "stolas",
+  pos = { x = 0, y = 3 },
+  abn_sigil_hand = "abn_Straight Specflush",
+  abn_sigil_min = 5,
+
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card) and (not SMODS.has_no_suit(other_card) or SMODS.has_any_suit(other_card))
+  end,
+
+  abn_sigil_transform = function(self, card, hand)
+    local straight = {table.remove(hand, 1)}
+    local added = true
+    while added do
+      added = false
+      local next_map = {}
+      local starting_straight = #straight == 1
+      if not SMODS.Ranks[straight[#straight].base.value].straight_edge or starting_straight then
+        for _, r in ipairs(SMODS.Ranks[straight[#straight].base.value].next) do
+          next_map[r] = true
+        end
+      end
+      local prev_map = {}
+      if not SMODS.Ranks[straight[1].base.value].straight_edge or starting_straight then
+        for r, data in pairs(SMODS.Ranks) do
+          for _, r2 in ipairs(data.next) do
+            if r2 == straight[1].base.value then
+              prev_map[r] = true
+              break
+            end
+          end
+        end
+      end
+      local found_next, found_prev = false, false
+      for i = #hand, 1, -1 do
+        local r = hand[i].base.value
+        if next_map[r] and not found_next then
+          found_next = true
+          added = true
+          table.insert(straight, table.remove(hand, i))
+        elseif prev_map[r] and not found_prev then
+          found_prev = true
+          added = true
+          table.insert(straight, 1, table.remove(hand, i))
+        end
+        if (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
+      end
+    end
+    local rank_transforms = {}
+    while #straight < 5 do
+      local next_rank = rank_transforms[straight[#straight]] or straight[#straight].base.value
+      local next_list = SMODS.Ranks[next_rank].straight_edge and #straight > 1 and {} or SMODS.Ranks[next_rank].next
+      local prev_rank = rank_transforms[straight[1]] or straight[1].base.value
+      local prev_list = {}
+      if not SMODS.Ranks[prev_rank].straight_edge then
+        for r, data in pairs(SMODS.Ranks) do
+          for _, r2 in ipairs(data.next) do
+            if r2 == prev_rank then
+              table.insert(prev_list, r)
+              break
+            end
+          end
+        end
+      end
+      if #next_list == 0 and #prev_list == 0 then return true end
+      if #next_list > 0 then
+        table.insert(straight, table.remove(hand, 1))
+        rank_transforms[straight[#straight]] = pseudorandom_element(next_list, self.key.."_next")
+      end
+      if #prev_list > 0 and #straight < 5 then
+        table.insert(straight, 1, table.remove(hand, 1))
+        rank_transforms[straight[1]] = pseudorandom_element(prev_list, self.key.."_prev")
+      end
+    end
+    local found_non_wild = false
+    for _, c in ipairs(G.play.cards) do
+      if c ~= straight[1] and c ~= straight[2] and c ~= straight[3] and c ~= straight[4] and c ~= straight[5] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      else
+        local crank = rank_transforms[c]
+        local wildify = false
+        if not SMODS.has_any_suit(c) then
+          if not found_non_wild then
+            found_non_wild = true
+          else
+            wildify = true
+          end
+        end
+        if crank or wildify then
+          if crank then SMODS.change_base(c, straight[1].base.suit, rank_transforms[c]) end
+          if wildify then c:set_ability("m_wild") end
+          c:juice_up(0.3, 0.3)
+          play_sound('card1', 1)
+        end
+      end
+    end
+  end,
+
+  abn_artist_credits = { artist = "0kronix" },
+}
+
+ABN.Sigil {
+  key = "malphas",
+  pos = { x = 1, y = 3 },
+  abn_sigil_hand = "Full House",
+  abn_sigil_min = 5,
+
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card) and (not SMODS.has_no_suit(other_card) or SMODS.has_any_suit(other_card))
+  end,
+
+  abn_sigil_transform = function(self, card, hand)
+    local targets = {}
+    local suit_map = {}
+    local suit_card_map = {}
+    local suit_pool = {}
+    for _, c in ipairs(hand) do
+      if not targets[1] then
+        targets[1] = c
+      elseif targets[1].base.value ~= c.base.value then
+        targets[2] = c
+        break
+      end
+    end
+    if #targets < 2 then return true end
+    local others = {}
+    for _, c in ipairs(hand) do
+      if not SMODS.has_any_suit(c) then
+        suit_map[c.base.suit] = true
+      end
+      if c ~= targets[1] and c ~= targets[2] then
+        table.insert(others, c)
+        if #others >= 3 then break end
+      end
+    end
+    for suit in pairs(SMODS.Suits) do
+      if not suit_map[suit] and suit ~= "abn_suitless" and suit ~= "abn_Vortex" then
+        table.insert(suit_pool, suit)
+      end
+    end
+    if #others < 3 then return true end
+    for _, c in ipairs(G.play.cards) do
+      if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      else
+        if not SMODS.has_any_suit(c) then
+          if not suit_map[c.base.suit] then
+            suit_map[c.base.suit] = true
+          else
+            suit_card_map[c] = table.remove(suit_pool, pseudorandom(self.key.."_suit", 1, #suit_pool))
+          end
+        end
+      end
+    end
+    table.insert(targets, targets[2])
+    for i = 1, 3 do
+      if i ~= 3 and suit_card_map[targets[i]] then
+        SMODS.change_base(targets[i], suit_card_map[targets[i]])
+        targets[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
+      if targets[i].base.value ~= others[i].base.value or suit_card_map[others[i]] then
+        SMODS.change_base(others[i], suit_card_map[others[i]], targets[i].base.value)
+        others[i]:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
+    end
+  end,
+
+  abn_artist_credits = { artist = "0kronix" },
+}
+
+ABN.Sigil {
+  key = "andrealphus",
+  pos = { x = 2, y = 3 },
+  abn_sigil_hand = "Spectrum Five",
+  abn_sigil_min = 5,
+
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card) and (not SMODS.has_no_suit(other_card) or SMODS.has_any_suit(other_card))
+  end,
+
+  abn_sigil_transform = function(self, card, hand)
+    local suit_map = {}
+    local card_map = {}
+    local count = 0
+    for i = #hand, 1, -1 do
+      if SMODS.has_any_suit(hand[i]) then
+        card_map[table.remove(hand, i)] = true
+        count = count + 1
+      elseif not suit_map[hand[i].base.suit] then
+        suit_map[hand[i].base.suit] = true
+        card_map[table.remove(hand, i)] = true
+        count = count + 1
+      end
+      if count >= 5 then break end
+    end
+    local suit_pool = {}
+    for suit in pairs(SMODS.Suits) do
+      if not suit_map[suit] and suit ~= "abn_suitless" and suit ~= "abn_Vortex" then
+        table.insert(suit_pool, suit)
+      end
+    end
+    for _, c in ipairs(G.play.cards) do
+      local suit = nil
+      if not card_map[c] then
+        if count < 5 then
+          count = count + 1
+          suit = table.remove(suit_pool, pseudorandom(self.key.."_suit", 1, #suit_pool))
+        else
+          c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        end
+      end
+      if suit or c.base.value ~= hand[1].base.value then
+        SMODS.change_base(c, suit, hand[1].base.value)
+        c:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
+    end
+  end,
+
+  abn_artist_credits = { artist = "0kronix" },
+}
+
+ABN.Sigil {
+  key = "dantalion",
+  pos = { x = 3, y = 3 },
+  abn_sigil_hand = "abn_Empty Throne",
+  abn_sigil_min = 5,
+
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
+  end,
+
+  abn_sigil_transform = function(self, card, hand)
+    local suitless_suit_pool = {"abn_suitless", "abn_Vortex"}
+    local straight = {table.remove(hand, 1)}
+    local added = true
+    while added do
+      added = false
+      local next_map = {}
+      local starting_straight = #straight == 1
+      if not SMODS.Ranks[straight[#straight].base.value].straight_edge or starting_straight then
+        for _, r in ipairs(SMODS.Ranks[straight[#straight].base.value].next) do
+          next_map[r] = true
+        end
+      end
+      local prev_map = {}
+      if not SMODS.Ranks[straight[1].base.value].straight_edge or starting_straight then
+        for r, data in pairs(SMODS.Ranks) do
+          for _, r2 in ipairs(data.next) do
+            if r2 == straight[1].base.value then
+              prev_map[r] = true
+              break
+            end
+          end
+        end
+      end
+      local found_next, found_prev = false, false
+      for i = #hand, 1, -1 do
+        local r = hand[i].base.value
+        if next_map[r] and not found_next then
+          found_next = true
+          added = true
+          table.insert(straight, table.remove(hand, i))
+        elseif prev_map[r] and not found_prev then
+          found_prev = true
+          added = true
+          table.insert(straight, 1, table.remove(hand, i))
+        end
+        if (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
+      end
+    end
+    local rank_transforms = {}
+    while #straight < 5 do
+      local next_rank = rank_transforms[straight[#straight]] or straight[#straight].base.value
+      local next_list = SMODS.Ranks[next_rank].straight_edge and #straight > 1 and {} or SMODS.Ranks[next_rank].next
+      local prev_rank = rank_transforms[straight[1]] or straight[1].base.value
+      local prev_list = {}
+      if not SMODS.Ranks[prev_rank].straight_edge then
+        for r, data in pairs(SMODS.Ranks) do
+          for _, r2 in ipairs(data.next) do
+            if r2 == prev_rank then
+              table.insert(prev_list, r)
+              break
+            end
+          end
+        end
+      end
+      if #next_list == 0 and #prev_list == 0 then return true end
+      if #next_list > 0 then
+        table.insert(straight, table.remove(hand, 1))
+        rank_transforms[straight[#straight]] = pseudorandom_element(next_list, self.key.."_next")
+      end
+      if #prev_list > 0 and #straight < 5 then
+        table.insert(straight, 1, table.remove(hand, 1))
+        rank_transforms[straight[1]] = pseudorandom_element(prev_list, self.key.."_prev")
+      end
+    end
+    for _, c in ipairs(G.play.cards) do
+      if c ~= straight[1] and c ~= straight[2] and c ~= straight[3] and c ~= straight[4] and c ~= straight[5] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      else
+        local suit = not SMODS.has_no_suit(c) and pseudorandom_element(suitless_suit_pool, self.key.."_suit")
+        if rank_transforms[c] or suit then
+          SMODS.change_base(c, suit, rank_transforms[c])
+          c:juice_up(0.3, 0.3)
+          play_sound('card1', 1)
+        end
+      end
+    end
+  end
 }
 
 SMODS.Consumable {
   key = "baphomet",
   set = "Spectral",
-  config = { extra = { cards = 1 } },
   pos = { x = 4, y = 3 },
   soul_pos = { x = 5, y = 3 },
   atlas = "AbandoniaSigils",
   cost = 4,
-  discovered = false,
 
   can_use = function(self, card)
-    return #G.consumeables.cards < G.consumeables.config.card_limit + 1
+    return self.area == G.consumeables or #G.consumeables.cards < G.consumeables.config.card_limit + 1
   end,
 
   use = function(self, card, area, copier)
-    G.GAME.abn.used_sigils[card.config.center.key] = true
-    -- 1. Find the highest play count
-    local max_plays = 0
-    for k, v in pairs(G.GAME.hands) do
-      if v.visible and v.played > max_plays then
-        max_plays = v.played
-      end
-    end
+    local target_sigil = ABN.PokerHandToSigil[ABN.most_played_hand()]
+	target_sigil = target_sigil and target_sigil.key
 
-    -- 2. Collect all hands that share that play count (or all hands if max is 0)
-    local eligible_hands = {}
-    for k, v in pairs(G.GAME.hands) do
-      if v.visible and (v.played == max_plays or max_plays == 0) then
-        table.insert(eligible_hands, k)
-      end
-    end
-
-    -- 3. Pick a random hand from the eligible ones
-    local chosen_hand = pseudorandom_element(eligible_hands, pseudoseed('baphomet_hand_pick'))
-
-    -- SIGIL MAPPING
-    local sigil_mapping = {
-      ["High Card"] = "c_abn_bael",
-      ["Pair"] = "c_abn_botis",
-      ["Three of a Kind"] = "c_abn_morax",
-      ["Two Pair"] = "c_abn_vinea",
-      ["Straight"] = "c_abn_furfur",
-      ["Flush"] = "c_abn_bifrons",
-      ["Full House"] = "c_abn_crocell",
-      ["Four of a Kind"] = "c_abn_bune",
-      ["Straight Flush"] = "c_abn_belial",
-      ["Five of a Kind"] = "c_abn_astaroth",
-      ["Flush House"] = "c_abn_asmodeus",
-      ["Flush Five"] = "c_abn_camio"
-    }
-
-    local target_sigil = sigil_mapping[chosen_hand]
-    local amount = self.config.extra.cards or 1
-
-    for i = 1, amount do
-      if #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
-        G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
-        G.E_MANAGER:add_event(Event({
-          trigger = 'before',
-          func = function()
-            local _sigil = target_sigil
-
-            -- Fallback for unmapped hands or empty hands
-            if not _sigil then
-              local pool = {}
-              for _, v in pairs(sigil_mapping) do table.insert(pool, v) end
-              _sigil = pseudorandom_element(pool, pseudoseed('baphomet_fallback'))
-            end
-
-            local new_card = create_card('sigils', G.consumeables, nil, nil, nil, nil, _sigil, nil)
-            new_card:add_to_deck()
-            G.consumeables:emplace(new_card)
-            G.GAME.consumeable_buffer = G.GAME.consumeable_buffer - 1
-            return true
-          end
-        }))
-      end
+    if #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+      G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+      G.E_MANAGER:add_event(Event({
+        trigger = 'before',
+        func = function()
+          -- Fallback for hands with no associated sigil
+          SMODS.add_card(target_sigil and {key = target_sigil} or {set = "sigils"})
+          G.GAME.consumeable_buffer = G.GAME.consumeable_buffer - 1
+          return true
+        end
+      }))
     end
   end,
-
-  abn_artist_credits = { artist = "Robnnuy" },
 }

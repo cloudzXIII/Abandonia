@@ -430,3 +430,72 @@ SMODS.Consumable {
     artist = "Feli"
   },
 }
+
+SMODS.Consumable {
+  key = "super_earth",
+  set = "Planet",
+  cost = 4,
+  atlas = "AbandoniaPlanets",
+  pos = { x = 1, y = 6 },
+  config = { hand_type = "abn_Mansion", softlock = true },
+  loc_vars = function(self, info_queue, card)
+    return {
+      vars = {
+        G.GAME.hands[card.ability.hand_type].level,
+        localize(card.ability.hand_type, 'poker_hands'),
+        G.GAME.hands[card.ability.hand_type].l_mult,
+        G.GAME.hands[card.ability.hand_type].l_chips,
+        colours = { (G.GAME.hands[card.ability.hand_type].level == 1 and G.C.UI.TEXT_DARK or G.C.HAND_LEVELS[math.min(7, G.GAME.hands[card.ability.hand_type].level)]) }
+      }
+    }
+  end,
+  abn_artist_credits = {
+    artist = "TriangleSnack"
+  },
+}
+
+SMODS.Consumable {
+  key = "strontia",
+  set = "Planet",
+  cost = 4,
+  atlas = "AbandoniaPlanets",
+  pos = { x = 0, y = 8 },
+  config = { hand_type = "abn_Skeet Straight", softlock = true },
+  loc_vars = function(self, info_queue, card)
+    return {
+      vars = {
+        G.GAME.hands[card.ability.hand_type].level,
+        localize(card.ability.hand_type, 'poker_hands'),
+        G.GAME.hands[card.ability.hand_type].l_mult,
+        G.GAME.hands[card.ability.hand_type].l_chips,
+        colours = { (G.GAME.hands[card.ability.hand_type].level == 1 and G.C.UI.TEXT_DARK or G.C.HAND_LEVELS[math.min(7, G.GAME.hands[card.ability.hand_type].level)]) }
+      }
+    }
+  end,
+  abn_artist_credits = {
+    artist = "Baggute"
+  },
+}
+
+SMODS.Consumable {
+  key = "sakaar",
+  set = "Planet",
+  cost = 4,
+  atlas = "AbandoniaPlanets",
+  pos = { x = 1, y = 8 },
+  config = { hand_type = "abn_Skeet Spectrum", softlock = true },
+  loc_vars = function(self, info_queue, card)
+    return {
+      vars = {
+        G.GAME.hands[card.ability.hand_type].level,
+        localize(card.ability.hand_type, 'poker_hands'),
+        G.GAME.hands[card.ability.hand_type].l_mult,
+        G.GAME.hands[card.ability.hand_type].l_chips,
+        colours = { (G.GAME.hands[card.ability.hand_type].level == 1 and G.C.UI.TEXT_DARK or G.C.HAND_LEVELS[math.min(7, G.GAME.hands[card.ability.hand_type].level)]) }
+      }
+    }
+  end,
+  abn_artist_credits = {
+    artist = "Baggute"
+  },
+}

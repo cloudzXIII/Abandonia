@@ -122,7 +122,7 @@ SMODS.Rank {
   end,
 }
 
-if not SMODS.find_mod("cutout") then
+if not next(SMODS.find_mod("cutout")) then
   SMODS.Rank:take_ownership('Ace',
     {
       next = { 'abn_11', '2' },

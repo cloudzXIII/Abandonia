@@ -813,7 +813,7 @@ local function joker_edition_at_cost_of_cards(self, card, edition, list, card_ef
   }))
 
   -- Cutout Only
-  if cutout_edition and SMODS.find_mod("cutout") then
+  if cutout_edition and next(SMODS.find_mod("cutout")) then
     G.E_MANAGER:add_event(Event({
       trigger = 'after',
       delay = 0.4,
@@ -856,7 +856,7 @@ SMODS.Consumable {
   
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_reversal
-    if SMODS.find_mod("cutout") then
+    if next(SMODS.find_mod("cutout")) then
       info_queue[#info_queue + 1] = G.P_CENTERS.e_cutout_inverted
     end
     return { vars = { card.ability.extra.rank_increase } }
@@ -890,7 +890,7 @@ SMODS.Consumable {
 
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_pearlescent
-    if SMODS.find_mod("cutout") then
+    if next(SMODS.find_mod("cutout")) then
       info_queue[#info_queue + 1] = G.P_CENTERS.e_cutout_distortion
     end
     return { vars = { card.ability.extra.rank_decrease } }
@@ -922,7 +922,7 @@ SMODS.Consumable {
   
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_collodion
-    if SMODS.find_mod("cutout") then
+    if next(SMODS.find_mod("cutout")) then
       info_queue[#info_queue + 1] = G.P_CENTERS.e_cutout_abstract
     end
   end,
@@ -959,7 +959,7 @@ SMODS.Consumable {
   
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_bit_rot
-    if SMODS.find_mod("cutout") then
+    if next(SMODS.find_mod("cutout")) then
       info_queue[#info_queue + 1] = G.P_CENTERS.e_cutout_energy
     end
   end,

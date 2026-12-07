@@ -320,8 +320,8 @@ return {
           "{C:chips}+#4#{} chips",
         },
       },
-      c_abn_proxima_c = {
-        name = "Proxima C",
+      c_abn_colu = {
+        name = "Colu",
         text = {
           "({V:1}lvl.#1#{}) Level up",
           "{C:attention}#2#",
@@ -329,8 +329,35 @@ return {
           "{C:chips}+#4#{} chips",
         },
       },
-      c_abn_proxima_b = {
-        name = "Proxima B",
+      c_abn_byrak = {
+        name = "Byrak",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{C:mult}+#3#{} Mult and",
+          "{C:chips}+#4#{} chips",
+        },
+      },
+      c_abn_super_earth = {
+        name = "Super Earth",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{C:mult}+#3#{} Mult and",
+          "{C:chips}+#4#{} chips",
+        },
+      },
+      c_abn_strontia = {
+        name = "Strontia",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{C:mult}+#3#{} Mult and",
+          "{C:chips}+#4#{} chips",
+        },
+      },
+      c_abn_sakaar = {
+        name = "Sakaar",
         text = {
           "({V:1}lvl.#1#{}) Level up",
           "{C:attention}#2#",
