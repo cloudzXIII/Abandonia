@@ -1,17 +1,22 @@
+--#region Placeholder
 SMODS.Atlas({
   key = "placeholder",
   path = "placeholder/placeholderJ.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Undiscovered
 SMODS.Atlas({
   key = "AbandoniaUndiscovered",
   path = "undiscovered.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Stickers
 SMODS.Atlas({
   key = "AbandoniaStickers",
   path = "stickers.png",
@@ -25,7 +30,7 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
-
+--#endregion
 
 --#region Suits
 SMODS.Atlas({
@@ -75,13 +80,16 @@ SMODS.Atlas {
 }
 --#endregion
 
+--#region Seals
 SMODS.Atlas({
   key = "AbandoniaSeals",
   path = "seals.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Tags
 SMODS.Atlas({
   key = "AbandoniaHazardTags",
   path = "hazard_tags.png",
@@ -109,7 +117,9 @@ SMODS.Atlas({
   px = 34,
   py = 34,
 })
+--#endregion
 
+--#region Blinds
 SMODS.Atlas({
   key = 'AbandoniaBlinds',
   path = 'blinds/blinds.png',
@@ -154,15 +164,31 @@ SMODS.Atlas({
 })
 
 SMODS.Atlas({
+  key = "abn_hidden_blind",
+  path = "blinds/hidden_blind.png",
+  px = 34,
+  py = 34,
+})
+--#endregion
+
+SMODS.Atlas({
   key = 'Newestia',
   path = 'newestia.png',
   px = 390,
   py = 58,
 })
 
+--#region Spectrals
 SMODS.Atlas({
   key = "AbandoniaSpectrals",
   path = "spectrals.png",
+  px = 71,
+  py = 95,
+})
+
+SMODS.Atlas({
+  key = "AbandoniaCharnelSpectrals",
+  path = "spectrals_charnel.png",
   px = 71,
   py = 95,
 })
@@ -175,35 +201,36 @@ SMODS.Atlas({
   atlas_table = 'ANIMATION_ATLAS',
   frames = 4,
 })
+--#endregion
 
+--#region Planets
 SMODS.Atlas({
   key = "AbandoniaPlanets",
   path = "planets.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Tarots
 SMODS.Atlas({
   key = "AbandoniaTarots",
   path = "tarots.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
-SMODS.Atlas({
-  key = "AbandoniaPeriodic",
-  path = "element.png",
-  px = 71,
-  py = 95,
-})
-
+--#region Enhancements
 SMODS.Atlas({
   key = "AbandoniaEnhancements",
   path = "enhancements.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Vouchers
 SMODS.Atlas({
   key = "AbandoniaVouchers",
   path = "vouchers.png",
@@ -224,14 +251,27 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Periodic
+SMODS.Atlas({
+  key = "AbandoniaPeriodic",
+  path = "element.png",
+  px = 71,
+  py = 95,
+})
+--#endregion
+
+--#region Calamity
 SMODS.Atlas({
   key = "AbandoniaCalamity",
   path = "calamity.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Sigils
 SMODS.Atlas({
   key = "AbandoniaSigils",
   path = "sigils.png",
@@ -240,28 +280,51 @@ SMODS.Atlas({
 })
 
 SMODS.Atlas({
+  key = "SigilBoosters",
+  path = "sigil_packs.png",
+  px = 71,
+  py = 95,
+})
+--#endregion
+
+--#region Nightshifts
+SMODS.Atlas({
   key = "AbandoniaNightshift",
   path = "nightshift.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Calligraphy
 SMODS.Atlas({
   key = "AbandoniaCalligraphy",
   path = "calligraphy.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Glyphs
 SMODS.Atlas({
   key = "AbandoniaGlyphs",
   path = "glyph.png",
   px = 71,
   py = 95,
 })
+
 SMODS.Atlas({
   key = "AbandoniaGlyphPack",
   path = "glyph_packs.png",
+  px = 71,
+  py = 95,
+})
+--#endregion
+
+--#region Artistry
+SMODS.Atlas({
+  key = "AbandoniaArtistry",
+  path = "aseprite.png",
   px = 71,
   py = 95,
 })
@@ -272,10 +335,21 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Algebraic
 SMODS.Atlas({
   key = "AbandoniaAlgebraicPack",
   path = "math packs.png",
+  px = 71,
+  py = 95,
+})
+--#endregion
+
+--#region Crepuscular
+SMODS.Atlas({
+  key = "AbandoniaCrepuscular",
+  path = "crepuscular.png",
   px = 71,
   py = 95,
 })
@@ -286,6 +360,15 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+--#endregion
+
+--#region RAM
+SMODS.Atlas({
+  key = "AbandoniaRam",
+  path = "RAM.png",
+  px = 71,
+  py = 95,
+})
 
 SMODS.Atlas({
   key = "AbandoniaRAMPack",
@@ -293,7 +376,9 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Crimson
 SMODS.Atlas({
   key = "AbandoniaCrimson",
   path = "crimson_cards.png",
@@ -307,6 +392,15 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+--#endregion
+
+--#region Mercantile
+SMODS.Atlas({
+  key = "AbandoniaMercantile",
+  path = "mercantile.png",
+  px = 71,
+  py = 95,
+})
 
 SMODS.Atlas({
   key = "AbandoniaMercantilePack",
@@ -314,7 +408,9 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Calligraphy
 SMODS.Atlas({
   key = "AbandoniaAncientCalligraphy",
   path = "ancient_calligraphy.png",
@@ -335,14 +431,18 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Kiddy Packs
 SMODS.Atlas({
   key = "ABNKiddyPack",
   path = "kiddy_packs.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Astro
 SMODS.Atlas({
   key = "AbandoniaAstro",
   path = "astro.png",
@@ -350,6 +450,15 @@ SMODS.Atlas({
   py = 95,
 })
 
+SMODS.Atlas({
+  key = "AstroBoosters",
+  path = "astro_packs.png",
+  px = 71,
+  py = 95,
+})
+--#endregion
+
+--#region Atomic
 SMODS.Atlas({
   key = "AbandoniaAtomic",
   path = "atomic.png",
@@ -363,7 +472,9 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Weather Report
 SMODS.Atlas({
   key = "AbandoniaWeatherReport",
   path = "weather_report.png",
@@ -372,12 +483,23 @@ SMODS.Atlas({
 })
 
 SMODS.Atlas({
+  key = "AbandoniaWeatherPack",
+  path = "weather_packs.png",
+  px = 71,
+  py = 95,
+})
+--#endregion
+
+--#region Solid State
+SMODS.Atlas({
   key = "AbandoniaSolidState",
   path = "solid_state.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Continent
 SMODS.Atlas({
   key = "AbandoniaContinents",
   path = "continents.png",
@@ -386,22 +508,26 @@ SMODS.Atlas({
 })
 
 SMODS.Atlas({
-  key = "AbandoniaProgramPack",
-  path = "program_packs.png",
-  px = 71,
-  py = 95,
-})
-
-SMODS.Atlas({
   key = "AbandoniaContinentPack",
   path = "continent_packs.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Program
 SMODS.Atlas({
-  key = "AbandoniaWeatherPack",
-  path = "weather_packs.png",
+  key = "AbandoniaProgramPack",
+  path = "program_packs.png",
+  px = 71,
+  py = 95,
+})
+--#endregion
+
+--#region Lexica
+SMODS.Atlas({
+  key = "AbandoniaLetters",
+  path = "letters.png",
   px = 71,
   py = 95,
 })
@@ -412,7 +538,9 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Paradox
 SMODS.Atlas({
   key = "AbandoniaParadox",
   path = "paradox.png",
@@ -426,38 +554,30 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Stakes
 SMODS.Atlas({
   key = "AbandoniaStakes",
   path = "stakes.png",
   px = 29,
   py = 29,
 })
+--#endregion
 
+--#region Decks
 SMODS.Atlas({
   key = "AbandoniaDecks",
   path = "decks.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Illusion
 SMODS.Atlas({
-  key = "abn_hidden_blind",
-  path = "blinds/hidden_blind.png",
-  px = 34,
-  py = 34,
-})
-
-SMODS.Atlas({
-  key = "AstroBoosters",
-  path = "astro_packs.png",
-  px = 71,
-  py = 95,
-})
-
-SMODS.Atlas({
-  key = "SigilBoosters",
-  path = "sigil_packs.png",
+  key = "AbandoniaIllusions",
+  path = "Illusions.png",
   px = 71,
   py = 95,
 })
@@ -468,99 +588,97 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+--#endregion
 
-SMODS.Atlas({
-  key = "ParadoxBoosters",
-  path = "paradox packs.png",
-  px = 71,
-  py = 95,
-})
-
-
+--#region Crossmod
 SMODS.Atlas({
   key = "AbandoniaCrossmod",
   path = "jokers/crossmod.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Team
 SMODS.Atlas({
   key = "AbandoniaTeamJokers",
   path = "jokers/teamjokers.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
--- hmmm
-SMODS.Atlas({
-  key = "AbandoniaLetters",
-  path = "letters.png",
-  px = 71,
-  py = 95,
-})
-
+--#region Ruinous Power
 SMODS.Atlas({
   key = "AbandoniaRuin",
   path = "Ruenous.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
-SMODS.Atlas({
-  key = "AbandoniaArtistry",
-  path = "aseprite.png",
-  px = 71,
-  py = 95,
-})
-
+--#region Algebraic
 SMODS.Atlas({
   key = "AbandoniaMath",
   path = "math cards.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Stamps
 SMODS.Atlas({
   key = "AbandoniaStamps",
   path = "stamps.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
-SMODS.Atlas({
-  key = "AbandoniaIllusions",
-  path = "Illusions.png",
-  px = 71,
-  py = 95,
-})
-
-SMODS.Atlas({
-  key = "AbandoniaRam",
-  path = "RAM.png",
-  px = 71,
-  py = 95,
-})
-
-SMODS.Atlas({
-  key = "AbandoniaCrepuscular",
-  path = "crepuscular.png",
-  px = 71,
-  py = 95,
-})
-
+--#region Cassettes
 SMODS.Atlas({
   key = "AbandoniaCassettes",
   path = "cassettes.png",
   px = 71,
   py = 95,
 })
+--#endregion
 
+--#region Auras
 SMODS.Atlas({
-  key = "AbandoniaMercantile",
-  path = "mercantile.png",
+  key = "AbandoniaAura",
+  path = "auras.png",
   px = 71,
   py = 95,
 })
+--#endregion
+
+--#region Paperclips
+SMODS.Atlas({
+  key = "AbandoniaPaperclips",
+  path = "paperclips.png",
+  px = 71,
+  py = 95,
+})
+--#endregion
+
+--#region Tonality
+SMODS.Atlas({
+  key = "AbandoniaTonality",
+  path = "musical.png",
+  px = 71,
+  py = 95,
+})
+--#endregion
+
+--#region Flies
+SMODS.Atlas({
+  key = "AbandoniaFlies",
+  path = "flies.png",
+  px = 71,
+  py = 95,
+})
+--#endregion
 
 --#region Jokers
 for i = 1, 28 do
@@ -594,28 +712,6 @@ SMODS.Atlas({
 })
 
 SMODS.Atlas({
-  key = "AbandoniaAura",
-  path = "auras.png",
-  px = 71,
-  py = 95,
-})
-
-SMODS.Atlas({
-  key = "AbandoniaPaperclips",
-  path = "paperclips.png",
-  px = 71,
-  py = 95,
-})
-
-SMODS.Atlas({
-  key = "AbandoniaTonality",
-  path = "musical.png",
-  px = 71,
-  py = 95,
-})
---#endregion
-
-SMODS.Atlas({
   key = "ABNJokerCracked",
   path = "jokers/cracked.png",
   px = 71,
@@ -627,13 +723,6 @@ SMODS.Atlas({
   path = "jokers/joker_popup.png",
   px = 144,
   py = 86,
-})
-
-SMODS.Atlas({
-  key = "AbandoniaFlies",
-  path = "flies.png",
-  px = 71,
-  py = 95,
 })
 
 SMODS.Atlas({
@@ -657,7 +746,6 @@ SMODS.Atlas({
   py = 96,
 })
 
--- Animated Jokers (Popup Joker and Malware Joker)
 SMODS.Atlas {
   key = "popup_joker_atlas",
   path = "jokers/popup_joker.png",
@@ -697,6 +785,7 @@ SMODS.Atlas {
   fps = 2,
   atlas_table = 'ANIMATION_ATLAS'
 }
+--#endregion
 
 --[[ - this atlas is too big i think? doesn't load properly. ~Eric
 SMODS.Atlas {

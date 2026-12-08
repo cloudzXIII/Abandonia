@@ -290,7 +290,7 @@ ABN.create_boosters_for_set {
 }
 
 ABN.create_boosters_for_set {
-  atlas = "ParadoxBoosters",
+  atlas = "AbandoniaParadoxPack",
   set = "paradox",
   special_colour = G.C.GREEN,
   draw_hand = true,

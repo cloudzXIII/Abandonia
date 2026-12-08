@@ -339,8 +339,8 @@ SMODS.Consumable { --This effect will be given to a different consumable
 SMODS.Consumable {
   key = 'whitehole',
   set = 'Spectral',
-  atlas = "AbandoniaSpectrals",
-  pos = { x = 5, y = 2 },
+  atlas = "AbandoniaCharnelSpectrals",
+  pos = { x = 6, y = 1 },
   hidden = true,
   soul_set = 'Planet',
 
