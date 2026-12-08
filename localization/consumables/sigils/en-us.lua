@@ -365,6 +365,58 @@ return {
           },
         }
       },
+	  c_abn_gamigin = {
+        name = "Gamigin",
+        text = {
+          {
+            "Next eligible hand is",
+            "transformed into",
+            "{C:attention}Twilight Distillation{}",
+          },
+          {
+            "{C:attention}Twilight Distillation{} gains {C:attention}1{} level",
+          },
+        }
+      },
+	  c_abn_barbatos = {
+        name = "Barbatos",
+        text = {
+          {
+            "Next eligible hand is",
+            "transformed into",
+            "{C:attention}Haunted Mansion{}",
+          },
+          {
+            "{C:attention}Haunted Mansion{} gains {C:attention}1{} level",
+          },
+        }
+      },
+	  c_abn_savnok = {
+        name = "Savnok",
+        text = {
+          {
+            "Next eligible hand is",
+            "transformed into",
+            "{C:attention}Emperium Spectrum{}",
+          },
+          {
+            "{C:attention}Emperium Spectrum{} gains {C:attention}1{} level",
+          },
+        }
+      },
+	  c_abn_haagenti = {
+        name = "Haagenti",
+        text = {
+          {
+            "Next eligible hand is",
+            "transformed into",
+            "{C:attention}Divider Conquered{}",
+          },
+          {
+            "{C:attention}Divider Conquered{} gains {C:attention}1{} level",
+          },
+        }
+      },
     },
   },
 }

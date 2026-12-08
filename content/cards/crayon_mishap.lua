@@ -34,7 +34,7 @@ SMODS.Joker {
   end,
 
   calculate = function(self, card, context)
-    if context.before and not context.blueprint and next(context.poker_hands["abn_SpecFlush"]) then
+    if context.before and not context.blueprint and next(context.poker_hands["abn_Specflush"]) then
       card.ability.extra.chips = card.ability.extra.chips + card.ability.extra.chips_add
       card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_add
       return {

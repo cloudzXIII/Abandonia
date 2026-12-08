@@ -238,7 +238,7 @@ ABN.Sigil {
   abn_sigil_transform = function(self, card, hand)
     local straight = {table.remove(hand, 1)}
     local added = true
-    while added do
+    while added and #straight < self.abn_sigil_min do
       added = false
       local next_map = {}
       local starting_straight = #straight == 1
@@ -270,11 +270,11 @@ ABN.Sigil {
           added = true
           table.insert(straight, 1, table.remove(hand, i))
         end
-        if (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
+        if #straight >= self.abn_sigil_min or (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
       end
     end
     local rank_transforms = {}
-    while #straight < 5 do
+    while #straight < self.abn_sigil_min do
       local next_rank = rank_transforms[straight[#straight]] or straight[#straight].base.value
       local next_list = SMODS.Ranks[next_rank].straight_edge and #straight > 1 and {} or SMODS.Ranks[next_rank].next
       local prev_rank = rank_transforms[straight[1]] or straight[1].base.value
@@ -394,7 +394,7 @@ ABN.Sigil {
   abn_sigil_transform = function(self, card, hand)
     local straight = {table.remove(hand, 1)}
     local added = true
-    while added do
+    while added and #straight < self.abn_sigil_min do
       added = false
       local next_map = {}
       local starting_straight = #straight == 1
@@ -426,11 +426,11 @@ ABN.Sigil {
           added = true
           table.insert(straight, 1, table.remove(hand, i))
         end
-        if (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
+        if #straight >= self.abn_sigil_min or (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
       end
     end
     local rank_transforms = {}
-    while #straight < 5 do
+    while #straight < self.abn_sigil_min do
       local next_rank = rank_transforms[straight[#straight]] or straight[#straight].base.value
       local next_list = SMODS.Ranks[next_rank].straight_edge and #straight > 1 and {} or SMODS.Ranks[next_rank].next
       local prev_rank = rank_transforms[straight[1]] or straight[1].base.value
@@ -1173,7 +1173,7 @@ ABN.Sigil {
   abn_sigil_transform = function(self, card, hand)
     local straight = {table.remove(hand, 1)}
     local added = true
-    while added do
+    while added and #straight < self.abn_sigil_min do
       added = false
       local next_map = {}
       local starting_straight = #straight == 1
@@ -1205,11 +1205,11 @@ ABN.Sigil {
           added = true
           table.insert(straight, 1, table.remove(hand, i))
         end
-        if (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
+        if #straight >= self.abn_sigil_min or (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
       end
     end
     local rank_transforms = {}
-    while #straight < 5 do
+    while #straight < self.abn_sigil_min do
       local next_rank = rank_transforms[straight[#straight]] or straight[#straight].base.value
       local next_list = SMODS.Ranks[next_rank].straight_edge and #straight > 1 and {} or SMODS.Ranks[next_rank].next
       local prev_rank = rank_transforms[straight[1]] or straight[1].base.value
@@ -1398,7 +1398,7 @@ ABN.Sigil {
     local suitless_suit_pool = {"abn_suitless", "abn_Vortex"}
     local straight = {table.remove(hand, 1)}
     local added = true
-    while added do
+    while added and #straight < self.abn_sigil_min do
       added = false
       local next_map = {}
       local starting_straight = #straight == 1
@@ -1430,11 +1430,11 @@ ABN.Sigil {
           added = true
           table.insert(straight, 1, table.remove(hand, i))
         end
-        if (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
+        if #straight >= self.abn_sigil_min or (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
       end
     end
     local rank_transforms = {}
-    while #straight < 5 do
+    while #straight < self.abn_sigil_min do
       local next_rank = rank_transforms[straight[#straight]] or straight[#straight].base.value
       local next_list = SMODS.Ranks[next_rank].straight_edge and #straight > 1 and {} or SMODS.Ranks[next_rank].next
       local prev_rank = rank_transforms[straight[1]] or straight[1].base.value
@@ -1471,7 +1471,9 @@ ABN.Sigil {
         end
       end
     end
-  end
+  end,
+
+  abn_artist_credits = { artist = "0kronix" },
 }
 
 SMODS.Consumable {
