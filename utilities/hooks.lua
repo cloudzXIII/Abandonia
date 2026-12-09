@@ -598,15 +598,29 @@ function create_UIBox_blind_choice(type, run_info)
 	return t
 end
 
---Enable cards with specific enhancements to retain their ranks and suits while specific jokers are owned.
+-- Enable cards with specific enhancements to retain their ranks and suits while specific jokers/vouchers are owned.
+
 local property_ref = SMODS.has_playing_card_property
+ABN.property_ref = property_ref
+
+ABN.antiquity_active = function()
+  return G.GAME and G.GAME.used_vouchers and G.GAME.used_vouchers.v_abn_antiquity_suits and true or false
+end
+
+ABN.is_rankless = function(card)
+  if not (card and card.config and card.config.center) then return false end
+  return ABN.property_ref(card, "no_rank") and true or false
+end
+
 function SMODS.has_playing_card_property(card, key)
 	if card and card.config and card.config.center and (key == "replace_base_card" or key == "should_hide_front" or key == "no_suit" or key == "no_rank") then
-		if SMODS.has_enhancement(card, "m_stone") and (next(SMODS.find_card('j_abn_streetart_joker')) or next(SMODS.find_card('j_abn_stone_calendar'))) then
+		if SMODS.has_enhancement(card, "m_stone") and (next(SMODS.find_card('j_abn_streetart_joker')) or next(SMODS.find_card('j_abn_stone_calendar')) or next(SMODS.find_card('v_abn_ace_relic'))) then
 			return false
 		elseif SMODS.has_enhancement(card, "m_abn_polkadot") and next(SMODS.find_card('j_abn_gagman_joker')) then
 			return false
 		elseif SMODS.has_enhancement(card, "m_abn_petroleum") and next(SMODS.find_card('j_abn_stone_calendar')) then
+			return false
+		elseif ABN.antiquity_active() and ABN.is_rankless(card) then
 			return false
 		end
 	end
@@ -615,7 +629,12 @@ end
 
 local generate_old_ui = generate_card_ui
 function generate_card_ui(_c, full_UI_table, specific_vars, card_type, badges, hide_desc, main_start, main_end, card)
-	if card and card.config and card.config.center and ((SMODS.has_enhancement(card, "m_stone") and (next(SMODS.find_card('j_abn_streetart_joker')) or next(SMODS.find_card('j_abn_stone_calendar')))) or (SMODS.has_enhancement(card, "m_abn_polkadot") and next(SMODS.find_card('j_abn_gagman_joker'))) or (SMODS.has_enhancement(card, "m_abn_petroleum") and next(SMODS.find_card('j_abn_stone_calendar')))) then
+	local use_retained_key = card and card.config and card.config.center and (
+		(SMODS.has_enhancement(card, "m_stone") and (next(SMODS.find_card('j_abn_streetart_joker')) or next(SMODS.find_card('j_abn_stone_calendar'))))
+		or (SMODS.has_enhancement(card, "m_abn_polkadot") and next(SMODS.find_card('j_abn_gagman_joker')))
+		or (SMODS.has_enhancement(card, "m_abn_petroleum") and next(SMODS.find_card('j_abn_stone_calendar')))
+	)
+	if use_retained_key or (card and card.config and card.config.center and ABN.antiquity_active() and ABN.is_rankless(card)) then
 		if _c.key == "m_abn_polkadot" then
 			specific_vars.bonus_chips = nil
 		end
@@ -627,8 +646,10 @@ function generate_card_ui(_c, full_UI_table, specific_vars, card_type, badges, h
 				elseif key == "key" then
 					if original_c.key == "m_stone" then
 						return "m_abn_stone_retained"
-					else
+					elseif use_retained_key then
 						return original_c.key.."_retained"
+					else
+						return original_c.key
 					end
 				elseif key == "replace_base_card" or key == "should_hide_front" or key == "no_suit" or key == "no_rank" then
 					return false
