@@ -175,6 +175,28 @@ return {
           "Rescore Test",
         }
       },
+	  e_abn_pastel = {
+		name = "Pastel",
+		text = {
+			"{C:chips}+#1#{} Chips",
+			"{X:chips,C:white}X#2#{} Chips",
+		},
+	  },
+	  e_abn_pastel_joker = {
+		name = "Pastel",
+		text = {
+			"{C:chips}+#1#{} Chips",
+			"{X:chips,C:white}X#2#{} Chips",
+		},
+	  },
+	  e_abn_pastel_playing_card = {
+		name = "Pastel",
+		text = {
+			"Scores this card's {C:chips}Chips{} plus {C:chips}+#3#{} Chips",
+			"while in {C:attention}Deck{} and {C:attention}Discards{}",
+		},
+	  },
+	  
     },
   },
   misc = {
@@ -201,6 +223,7 @@ return {
       abn_glitter = "Glitter",
       abn_thermal = "Thermal",
       abn_xray = "X-Ray",
+	  abn_pastel = "Pastel",
     }
   }
 }
