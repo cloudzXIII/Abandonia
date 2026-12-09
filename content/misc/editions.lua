@@ -828,9 +828,8 @@ SMODS.Shader({key = 'bunnet_xray', path = 'bunnet_xray.fs'})
 SMODS.Edition {
     key = 'xray',
     shader = 'bunnet_xray',
-    in_shop = true,
-    weight = 0.5,
-    extra_cost = 7,
+    in_shop = false,
+    extra_cost = 3,
 	config = {chips_gain = 15, mult_gain = 6, chips = 0, mult = 0, xchips = 1.3, xmult = 1.3},
     loc_vars = function(self, info_queue, card)
         info_queue[#info_queue+1] = {key = "abn_flipped_card", set = "Other"}
