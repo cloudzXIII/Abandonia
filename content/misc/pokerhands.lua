@@ -515,7 +515,7 @@ SMODS.PokerHand {
     end
 
     if #suitless_cards >= 1 then
-      return { SMODS.merge_lists(parts.abn_spectrum, suitless_cards) }
+      return { hand }
     end
     return {}
   end
@@ -538,24 +538,37 @@ SMODS.PokerHand {
   },
   evaluate = function(parts, hand)
     if #hand < 6 then return {} end
-    local light_cards = {}
-    local dark_cards = {}
-    local suitless_cards = {}
+    local light, dark, sl, wild, sl_wild = {}, {}, {}, {}, {}
 
     for _, card in ipairs(hand) do
-      if SMODS.has_no_suit(card) then
-        table.insert(suitless_cards, card)
+      if SMODS.has_any_suit(card) and SMODS.has_no_suit(card) then
+        table.insert(sl_wild, card)
+      elseif SMODS.has_any_suit(card) then
+        table.insert(wild, card)
+      elseif SMODS.has_no_suit(card) then
+        table.insert(sl, card)
       elseif ABN.is_light(card) then
-        table.insert(light_cards, card)
-      elseif ABN.is_dark(card) then
-        table.insert(dark_cards, card)
+        table.insert(light, card)
+      else
+        table.insert(dark, card)
       end
     end
 
-    if #light_cards >= 2 and #dark_cards >= 2 and #suitless_cards >= 2 then
-      return { SMODS.merge_lists(suitless_cards, light_cards, dark_cards) }
+    while #sl < 2 do
+      if #sl_wild == 0 then return {} end
+      table.insert(sl, table.remove(sl_wild, #sl_wild))
     end
-    return {}
+
+    wild = SMODS.merge_lists({wild}, {sl_wild})
+
+    for _, cate in ipairs({dark, light}) do
+      while #cate < 2 do
+        if #wild == 0 then return {} end
+        table.insert(cate, table.remove(wild, #wild))
+      end
+    end
+
+    return { hand }
   end
 }
 
@@ -575,27 +588,38 @@ SMODS.PokerHand {
     { 'abn_SUI_T', true },
   },
   evaluate = function(parts, hand)
-    if #hand < 6 then return {} end
-    local light_cards = {}
-    local dark_cards = {}
-    local suitless_cards = {}
+    if not next(parts._straight) or #parts._straight[1] < 6 then return {} end
+    local light, dark, sl, wild, sl_wild = {}, {}, {}, {}, {}
 
-    for _, card in ipairs(hand) do
-      if SMODS.has_no_suit(card) then
-        table.insert(suitless_cards, card)
+    for _, card in ipairs(parts._straight[1]) do
+      if SMODS.has_any_suit(card) and SMODS.has_no_suit(card) then
+        table.insert(sl_wild, card)
+      elseif SMODS.has_any_suit(card) then
+        table.insert(wild, card)
+      elseif SMODS.has_no_suit(card) then
+        table.insert(sl, card)
       elseif ABN.is_light(card) then
-        table.insert(light_cards, card)
-      elseif ABN.is_dark(card) then
-        table.insert(dark_cards, card)
+        table.insert(light, card)
+      else
+        table.insert(dark, card)
       end
     end
 
-    if #light_cards < 2 or #dark_cards < 2 or #suitless_cards < 2 then
-      return {}
+    while #sl < 2 do
+      if #sl_wild == 0 then return {} end
+      table.insert(sl, table.remove(sl_wild, #sl_wild))
     end
 
-    return get_straight(SMODS.merge_lists(suitless_cards, light_cards, dark_cards), SMODS.four_fingers('straight'),
-      SMODS.shortcut(), SMODS.wrap_around_straight())
+    wild = SMODS.merge_lists({wild}, {sl_wild})
+
+    for _, cate in ipairs({dark, light}) do
+      while #cate < 2 do
+        if #wild == 0 then return {} end
+        table.insert(cate, table.remove(wild, #wild))
+      end
+    end
+
+    return parts._straight
   end,
 }
 
@@ -652,7 +676,7 @@ SMODS.PokerHand {
     end
 
     if pair_cards then
-      return { SMODS.merge_lists(four_cards, pair_cards) }
+      return { SMODS.merge_lists(parts._4, parts._2) }
     end
 
     return {}
@@ -786,13 +810,6 @@ SMODS.PokerHand {
 
 SMODS.PokerHand {
   key = 'Emperium Spectrum',
-  loc_txt = {
-    name = 'Emperium Spectrum',
-    description = {
-      "6 cards of distinct suits",
-      "consisting of 14, 13, 12, 11, Ace, and King"
-    }
-  },
   visible = false,
   chips = 400,
   mult = 200,
@@ -1029,7 +1046,7 @@ SMODS.PokerHand {
         for _, three in ipairs(threes) do
             for _, two in ipairs(twos) do
                 if three[1]:get_id() ~= two[1]:get_id() then
-                    return { SMODS.merge_lists(three, two) }
+                    return { SMODS.merge_lists(threes, twos) }
                 end
             end
         end
@@ -1072,7 +1089,7 @@ SMODS.PokerHand {
         end
 
         return {
-            SMODS.merge_lists(straight[1], flush[1])
+            SMODS.merge_lists(straight, flush)
         }
     end
 }

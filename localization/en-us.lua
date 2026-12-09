@@ -1411,7 +1411,7 @@ return {
         "and only ranks 10 through Ace",
       },
       ['abn_Emperium Spectrum'] = {
-        "14, 13, 12, 11, Ace and King",
+        "14, 13, 12, 11, Ace, and King",
         "all with different suits",
       },
 

@@ -172,7 +172,14 @@ return {
       e_abn_xray = {
         name = "X-Ray",
         text = {
-          "Rescore Test",
+          "While {C:attention}Face-Up{}:",
+          "{C:chips}+#1#{} Chips, {C:mult}+#2#{} Mult per",
+          "{C:attention}Joker{} trigger this {C:attention}round",
+          "{C:inactive}(Currently: {C:chips}+#3#{C:inactive} Chips, {C:mult}+#4#{C:inactive} Mult}",
+		  "{C:white}.",
+          "While {C:attention}Face-Down{}:",
+          "{X:chips,C:white}X#5#{} Chips, {X:mult,C:white}X#6#{} Mult",
+          "{C:attention}Rescore{} other {C:attention}Flipped{} cards"
         }
       },
 	  e_abn_pastel = {

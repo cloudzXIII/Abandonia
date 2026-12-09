@@ -831,17 +831,56 @@ SMODS.Edition {
     in_shop = true,
     weight = 0.5,
     extra_cost = 7,
+	config = {chips_gain = 15, mult_gain = 6, chips = 0, mult = 0, xchips = 1.3, xmult = 1.3},
+    loc_vars = function(self, info_queue, card)
+        info_queue[#info_queue+1] = {key = "abn_flipped_card", set = "Other"}
+		local cae = card and card.edition or self.config
+        return { vars = { cae.chips_gain, cae.mult_gain, cae.chips, cae.mult, cae.xchips, cae.xmult } }
+    end,
     calculate = function(self, card, context)
-        if (context.pre_joker or (context.main_scoring and context.cardarea == G.play)) and not G.abn_rescore_cards then
-			local rescore_cards = {}
-			for _, c in ipairs(context.scoring_hand) do
-				if c ~= card then
-					table.insert(rescore_cards, c)
+        if card.facing == "back" then
+		    if context.post_joker or (context.main_scoring and context.cardarea == G.play) then
+				if not G.abn_rescoring_cards then
+					local rescore_cards = {}
+					for _, c in ipairs(context.scoring_hand) do
+						if c ~= card then
+							table.insert(rescore_cards, c)
+						end
+					end
+					if #rescore_cards > 0 then
+						G.abn_rescore_cards = G.abn_rescore_cards or {}
+						table.insert(G.abn_rescore_cards, rescore_cards)
+					end
 				end
+				return {xmult = card.edition.xmult, xchips = card.edition.xchips}
 			end
-			if #rescore_cards > 0 then
-				G.abn_rescore_cards = G.abn_rescore_cards or {}
-				table.insert(G.abn_rescore_cards, rescore_cards)
+		else
+			if context.post_trigger and context.other_card.config.center.set == "Joker" then
+				SMODS.scale_card(card, {
+					ref_table = card.edition,
+					ref_value = "chips",
+					scalar_value = "chips_gain",
+					no_message = true
+				})
+				SMODS.scale_card(card, {
+					ref_table = card.edition,
+					ref_value = "mult",
+					scalar_value = "mult_gain",
+				})
+			elseif context.final_scoring_step then
+				return {chips = card.edition.chips, mult = card.edition.mult}
+			elseif context.end_of_round and context.main_eval then
+				SMODS.reset_card(card, {
+					ref_table = card.edition,
+					ref_value = "chips",
+					reset_value = 0,
+					no_message = true
+				})
+				SMODS.reset_card(card, {
+					ref_table = card.edition,
+					ref_value = "mult",
+					reset_value = 0,
+				})
 			end
 		end
 	end,

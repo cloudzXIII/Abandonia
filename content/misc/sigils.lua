@@ -1476,6 +1476,347 @@ ABN.Sigil {
   abn_artist_credits = { artist = "0kronix" },
 }
 
+ABN.Sigil {
+  key = "gamigin",
+  pos = { x = 4, y = 3 },
+  abn_sigil_hand = "abn_Twilight Distillation",
+  abn_sigil_min = 6,
+
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
+  end,
+
+  abn_sigil_transform = function(self, card, hand)
+    local straight = {table.remove(hand, 1)}
+    local added = true
+    while added and #straight < self.abn_sigil_min do
+      added = false
+      local next_map = {}
+      local starting_straight = #straight == 1
+      if not SMODS.Ranks[straight[#straight].base.value].straight_edge or starting_straight then
+        for _, r in ipairs(SMODS.Ranks[straight[#straight].base.value].next) do
+          next_map[r] = true
+        end
+      end
+      local prev_map = {}
+      if not SMODS.Ranks[straight[1].base.value].straight_edge or starting_straight then
+        for r, data in pairs(SMODS.Ranks) do
+          for _, r2 in ipairs(data.next) do
+            if r2 == straight[1].base.value then
+              prev_map[r] = true
+              break
+            end
+          end
+        end
+      end
+      local found_next, found_prev = false, false
+      for i = #hand, 1, -1 do
+        local r = hand[i].base.value
+        if next_map[r] and not found_next then
+          found_next = true
+          added = true
+          table.insert(straight, table.remove(hand, i))
+        elseif prev_map[r] and not found_prev then
+          found_prev = true
+          added = true
+          table.insert(straight, 1, table.remove(hand, i))
+        end
+        if #straight >= self.abn_sigil_min or (found_next and found_prev) or (starting_straight and (found_next or found_prev)) then break end
+      end
+    end
+    local rank_transforms = {}
+    while #straight < self.abn_sigil_min do
+      local next_rank = rank_transforms[straight[#straight]] or straight[#straight].base.value
+      local next_list = SMODS.Ranks[next_rank].straight_edge and #straight > 1 and {} or SMODS.Ranks[next_rank].next
+      local prev_rank = rank_transforms[straight[1]] or straight[1].base.value
+      local prev_list = {}
+      if not SMODS.Ranks[prev_rank].straight_edge then
+        for r, data in pairs(SMODS.Ranks) do
+          for _, r2 in ipairs(data.next) do
+            if r2 == prev_rank then
+              table.insert(prev_list, r)
+              break
+            end
+          end
+        end
+      end
+      if #next_list == 0 and #prev_list == 0 then return true end
+      if #next_list > 0 then
+        table.insert(straight, table.remove(hand, 1))
+        rank_transforms[straight[#straight]] = pseudorandom_element(next_list, self.key.."_next")
+      end
+      if #prev_list > 0 and #straight < 5 then
+        table.insert(straight, 1, table.remove(hand, 1))
+        rank_transforms[straight[1]] = pseudorandom_element(prev_list, self.key.."_prev")
+      end
+    end
+    local suit_transforms = {}
+    local light, dark, sl, wild, sl_wild, excess = {}, {}, {}, {}, {}, {}
+    for _, c in ipairs(straight) do
+      local tbl = nil
+      if SMODS.has_any_suit(c) and SMODS.has_no_suit(c) then tbl = sl_wild
+      elseif SMODS.has_any_suit(c) then tbl = wild
+      elseif SMODS.has_no_suit(c) then tbl = sl
+      elseif ABN.is_light(c) then tbl = light
+      else tbl = dark
+      end
+      if tbl == sl_wild or tbl == wild or #tbl < 2 then
+        table.insert(tbl, c)
+      else
+        table.insert(excess, c)
+      end
+    end
+    while #sl < 2 and #sl_wild > 0 do table.insert(sl, table.remove(sl_wild, #sl_wild)) end
+    wild = SMODS.merge_lists({wild}, {sl_wild})
+    for _, cate in ipairs({dark, light}) do
+      while #cate < 2 and #wild > 0 do table.insert(cate, table.remove(wild, #wild)) end
+    end
+    excess = SMODS.merge_lists({excess}, {wilds})
+    for _, cate in ipairs({sl, dark, light}) do
+      while #cate < 2 and #excess > 0 do
+        table.insert(cate, table.remove(excess, #excess))
+        if cate == sl then
+          suit_transforms[cate[#cate]] = pseudorandom_element({"abn_suitless", "abn_Vortex"}, self.key.."_suit")
+        else
+          local pool = {}
+          for suit, data in pairs(SMODS.Suits) do
+            if ((cate == dark and data.shade == "dark") or (cate == light and data.shade == "light")) and suit ~= "abn_suitless" and suit ~= "abn_Vortex" then
+              table.insert(pool, suit)
+            end
+          end
+          suit_transforms[cate[#cate]] = pseudorandom_element(pool, self.key.."_suit")
+        end
+      end
+    end
+    for _, c in ipairs(G.play.cards) do
+      if c ~= straight[1] and c ~= straight[2] and c ~= straight[3] and c ~= straight[4] and c ~= straight[5] and c ~= straight[6] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      elseif rank_transforms[c] or suit_transforms[c] then
+        SMODS.change_base(c, suit_transforms[c], rank_transforms[c])
+        c:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
+    end
+  end,
+
+  abn_artist_credits = { artist = "0kronix" },
+}
+
+ABN.Sigil {
+  key = "barbatos",
+  pos = { x = 5, y = 3 },
+  abn_sigil_hand = "abn_Haunted Mansion",
+  abn_sigil_min = 6,
+
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card)
+  end,
+
+  abn_sigil_transform = function(self, card, hand)
+    local targets = {}
+	local sl_chances = {1, 1}
+    for _, c in ipairs(hand) do
+      if not targets[1] then
+        targets[1] = c
+        if SMODS.has_no_suit(c) then sl_chances[1] = sl_chances[1] + 1 end
+      elseif targets[1].base.value ~= c.base.value then
+        targets[2] = c
+        if SMODS.has_no_suit(c) then sl_chances[2] = sl_chances[2] + 1 end
+        break
+      end
+    end
+    if #targets < 2 then return true end
+    local others = {}
+    for _, c in ipairs(hand) do
+      if c ~= targets[1] and c ~= targets[2] then
+        table.insert(others, c)
+        if SMODS.has_no_suit(c) then
+          local i = #others <= 2 and 1 or 2
+          sl_chances[i] = sl_chances[i] + 1
+        end
+        if #others >= 4 then break end
+      end
+    end
+    if #others < 4 then return true end
+    for _, c in ipairs(G.play.cards) do
+      if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] and c ~= others[4] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    local suitless_trio = pseudorandom(self.key.."_which_trio", 1, sl_chances[1] + sl_chances[2]) <= sl_chances[1] and 1 or 2
+    local suit_pool = {}
+    for suit, data in pairs(SMODS.Suits) do
+      if suit ~= "abn_suitless" and suit ~= "abn_Vortex" then
+        table.insert(suit_pool, suit)
+      end
+    end
+    for t = 1, 2 do
+      for o = 1+2*(t-1), t*2 do
+        local suit = nil
+        if suitless_trio == t and not SMODS.has_no_suit(targets[t]) then
+          suit = pseudorandom_element({"abn_suitless", "abn_Vortex"}, self.key.."_suit")
+        elseif suitless_trio ~= t and SMODS.has_no_suit(targets[t]) then
+          suit = pseudorandom_element(suit_pool, self.key.."_suit")
+        end
+        if suit then
+          SMODS.change_base(targets[t], suit)
+          targets[t]:juice_up(0.3, 0.3)
+          play_sound('card1', 1)
+        end
+        suit = nil
+        if suitless_trio == t and not SMODS.has_no_suit(others[o]) then
+          suit = pseudorandom_element({"abn_suitless", "abn_Vortex"}, self.key.."_suit")
+        elseif suitless_trio ~= t and SMODS.has_no_suit(others[o]) then
+          suit = pseudorandom_element(suit_pool, self.key.."_suit")
+        end
+        if targets[t].base.value ~= others[o].base.value or suit then
+          SMODS.change_base(others[o], suit, targets[t].base.value)
+          others[o]:juice_up(0.3, 0.3)
+          play_sound('card1', 1)
+        end
+      end
+    end
+  end,
+
+  abn_artist_credits = { artist = "0kronix" },
+}
+
+ABN.Sigil {
+  key = "savnok",
+  pos = { x = 6, y = 3 },
+  abn_sigil_hand = "abn_Emperium Spectrum",
+  abn_sigil_min = 6,
+
+  abn_sigil_filter = function(self, card, other_card)
+    return not SMODS.has_no_rank(other_card) and (not SMODS.has_no_suit(other_card) or SMODS.has_any_suit(other_card))
+  end,
+
+  abn_sigil_transform = function(self, card, hand)
+    local needed_ranks = { King = true, Ace = true, abn_11 = true, abn_12 = true, abn_13 = true, abn_14 = true }
+    local rank_map = {}
+    local suit_map = {}
+    local card_map = {}
+    local suit_changes = {}
+    local targets = {}
+    local others = {}
+    for _, c in ipairs(hand) do
+      local rank = tostring(c.base.value)
+      if needed_ranks[rank] and not rank_map[rank] then
+        rank_map[rank] = c
+        card_map[c] = rank
+      else
+        table.insert(others, c)
+      end
+      if not SMODS.has_any_suit(c) then
+        if suit_map[c.base.suit] then
+          suit_changes[c] = true
+        else
+          suit_map[c.base.suit] = true
+        end
+      end
+    end
+    for rank in pairs(needed_ranks) do
+      if not rank_map[rank] then
+        rank_map[rank] = table.remove(others, 1)
+        card_map[rank_map[rank]] = rank
+      end
+      table.insert(targets, rank_map[rank])
+    end
+    for _, c in ipairs(G.play.cards) do
+      if not card_map[c] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      end
+    end
+    local suit_pool = {}
+    for suit in pairs(SMODS.Suits) do
+      if suit ~= "abn_suitless" and suit ~= "abn_Vortex" and not suit_map[suit] then
+        table.insert(suit_pool, suit)
+      end
+    end
+    for i, c in ipairs(targets) do
+      local csuit, crank = nil, nil
+      if c.base.value ~= card_map[c] then
+        crank = card_map[c]
+      end
+      if suit_changes[c] then
+        csuit = table.remove(suit_pool, pseudorandom(self.key.."_suit", 1, #suit_pool))
+      end
+      if csuit or crank then
+        SMODS.change_base(c, csuit, crank)
+        c:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
+    end
+  end,
+
+  abn_artist_credits = { artist = "0kronix" },
+}
+
+ABN.Sigil {
+  key = "haagenti",
+  pos = { x = 7, y = 3 },
+  abn_sigil_hand = "abn_Divider Conquered",
+  abn_sigil_min = 6,
+
+  abn_sigil_transform = function(self, card, hand)
+    local keep_cards = {}
+    local suit_transforms = {}
+    local light, dark, sl, wild, sl_wild, excess = {}, {}, {}, {}, {}, {}
+    for _, c in ipairs(hand) do
+      local tbl = nil
+      if SMODS.has_any_suit(c) and SMODS.has_no_suit(c) then tbl = sl_wild
+      elseif SMODS.has_any_suit(c) then tbl = wild
+      elseif SMODS.has_no_suit(c) then tbl = sl
+      elseif ABN.is_light(c) then tbl = light
+      else tbl = dark
+      end
+      if tbl == sl_wild or tbl == wild or #tbl < 2 then
+        table.insert(tbl, c)
+        table.insert(keep_cards, c)
+      else
+        table.insert(excess, c)
+      end
+    end
+    while #sl < 2 and #sl_wild > 0 do table.insert(sl, table.remove(sl_wild, #sl_wild)) end
+    wild = SMODS.merge_lists({wild}, {sl_wild})
+    for _, cate in ipairs({dark, light}) do
+      while #cate < 2 and #wild > 0 do
+        table.insert(cate, table.remove(wild, #wild))
+        table.insert(keep_cards, cate[#cate])
+      end
+    end
+    excess = SMODS.merge_lists({excess}, {wilds})
+    for _, cate in ipairs({sl, dark, light}) do
+      while #cate < 2 and #excess > 0 do
+        table.insert(cate, table.remove(excess, #excess))
+        table.insert(keep_cards, cate[#cate])
+        if cate == sl then
+          suit_transforms[cate[#cate]] = pseudorandom_element({"abn_suitless", "abn_Vortex"}, self.key.."_suit")
+        else
+          local pool = {}
+          for suit, data in pairs(SMODS.Suits) do
+            if ((cate == dark and data.shade == "dark") or (cate == light and data.shade == "light")) and suit ~= "abn_suitless" and suit ~= "abn_Vortex" then
+              table.insert(pool, suit)
+            end
+          end
+          suit_transforms[cate[#cate]] = pseudorandom_element(pool, self.key.."_suit")
+        end
+      end
+    end
+    for _, c in ipairs(G.play.cards) do
+      if c ~= keep_cards[1] and c ~= keep_cards[2] and c ~= keep_cards[3] and c ~= keep_cards[4] and c ~= keep_cards[5] and c ~= keep_cards[6] then
+        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+      elseif suit_transforms[c] then
+        SMODS.change_base(c, suit_transforms[c])
+        c:juice_up(0.3, 0.3)
+        play_sound('card1', 1)
+      end
+    end
+  end,
+
+  abn_artist_credits = { artist = "0kronix" },
+}
+
 SMODS.Consumable {
   key = "baphomet",
   set = "Spectral",

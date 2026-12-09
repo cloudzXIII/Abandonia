@@ -461,35 +461,42 @@ ABN.calculate = function(self, context)
   end
 
   -- G.abn_rescore_cards should be a list of lists of cards to be rescored.
-  -- Each card can only be rescored once per hand played, to prevent endless looping.
+  -- Rescoring cannot occur during rescoring, to prevent infinite looping.
   if context.final_scoring_step and G.abn_rescore_cards then
-    G.abn_rescore_cards = SMODS.merge_lists(G.abn_rescore_cards)
-    if #G.abn_rescore_cards == 0 then
-      G.abn_rescore_cards = nil
-    else
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          play_sound('timpani')
-          return true
-        end
-      }))
-      play_area_status_text(localize("k_abn_repeat_ex"), false, 1.2)
+    G.abn_rescoring_cards = true
+    local rescore_cards = {}
+	for i, rescore in ipairs(G.abn_rescore_cards) do
+	  rescore_cards[i] = {}
+	  for n, c in ipairs(rescore) do
+		rescore_cards[i][n] = c
+	  end
+	end
+	for _, rescore in ipairs(rescore_cards) do
+	  if #rescore > 0 then
+		G.E_MANAGER:add_event(Event({
+          func = function()
+            play_sound('timpani')
+            return true
+          end
+        }))
+        play_area_status_text(localize("k_abn_repeat_ex"), false, 1.2)
 
-      SMODS.calculate_main_scoring({
-        cardarea = G.play,
-	    scoring_hand = G.abn_rescore_cards,
-        full_hand = context.full_hand,
-        scoring_name = context.scoring_name,
-        poker_hands = context.poker_hands
-      }, G.abn_rescore_cards)
-
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          G.abn_rescore_cards = nil
-          return true
-        end
-      }))
-    end
+        SMODS.calculate_main_scoring({
+          cardarea = G.play,
+	      scoring_hand = rescore,
+          full_hand = context.full_hand,
+          scoring_name = context.scoring_name,
+          poker_hands = context.poker_hands
+        }, rescore)
+	  end
+	end
+    G.E_MANAGER:add_event(Event({
+      func = function()
+        G.abn_rescoring_cards = nil
+        G.abn_rescore_cards = nil
+        return true
+      end
+    }))
   end
 end
 
