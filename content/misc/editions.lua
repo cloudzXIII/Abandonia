@@ -852,3 +852,53 @@ SMODS.Edition {
         artist = "Cassknows"
     },
 }
+
+
+if ((SMODS.Mods["cutout"] or {}).can_load) then
+SMODS.Shader({key = 'pastel', path = 'pastel.fs'})
+
+SMODS.Edition {
+    key = 'pastel',
+    shader = 'pastel',
+    in_shop = true,
+    weight = 1.2,
+    extra_cost = 5,
+    config = { chips = 100, x_chips = 1.3, deck_chips = 60 },
+    loc_vars = function(self, info_queue, card)
+        local config_source = card and card.edition or self.config
+        local ret = { vars = { config_source.chips, config_source.x_chips, config_source.deck_chips } }
+        if card and card.playing_card then
+            ret.key = self.key .. "_playing_card"
+        elseif card and card.ability and card.ability.set == "Joker" then
+            ret.key = self.key .. "_joker"
+        end
+        return ret
+    end,
+	
+	in_pool = function(self)
+        return G.GAME.abn_newestia
+    end,
+	
+    calculate = function(self, card, context)
+        if card.ability and card.ability.set == "Joker" then
+            if context.pre_joker then
+                return {
+                    chips = card.edition.chips,
+                    x_chips = card.edition.x_chips
+                }
+            end
+            return
+        end
+
+        if card.playing_card and card.area ~= G.hand and card.area ~= G.play and context.main_scoring then
+            return {
+                chips = card:get_chip_bonus() + card.edition.deck_chips,
+                card = card
+            }
+        end
+    end,
+    abn_artist_credits = {
+        artist = "Cassknows"
+    },
+}
+end

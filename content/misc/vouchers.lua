@@ -2312,3 +2312,41 @@ SMODS.Voucher {
     abn_roll_pending_blind_editions()
   end,
 }
+
+SMODS.Voucher {
+  key = "ace_relic",
+  atlas = "AbandoniaVouchers",
+  pos = { x = 5, y = 5 },
+  cost = 10,
+  config = { extra = {} },
+
+  abn_artist_credits = {
+    artist = "NiceCream"
+  },
+}
+
+SMODS.Voucher {
+  key = "antiquity_suits",
+  atlas = "AbandoniaVouchers",
+  pos = { x = 6, y = 5 },
+  cost = 10,
+  requires = { "v_abn_ace_relic" },
+  config = { extra = { chips = 10, mult = 4 } },
+
+  loc_vars = function(self, info_queue, card)
+    return { vars = { card.ability.extra.chips, card.ability.extra.mult } }
+  end,
+
+  calculate = function(self, card, context)
+    if context.individual and context.cardarea == G.play and context.other_card and ABN.is_rankless(context.other_card) then
+      return {
+        chips = card.ability.extra.chips,
+        mult = card.ability.extra.mult,
+      }
+    end
+  end,
+
+  abn_artist_credits = {
+    artist = "NiceCream"
+  },
+}

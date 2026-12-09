@@ -515,7 +515,7 @@ SMODS.PokerHand {
     end
 
     if #suitless_cards >= 1 then
-      return { hand }
+      return { SMODS.merge_lists(parts.abn_spectrum, suitless_cards) }
     end
     return {}
   end
@@ -538,37 +538,24 @@ SMODS.PokerHand {
   },
   evaluate = function(parts, hand)
     if #hand < 6 then return {} end
-    local light, dark, sl, wild, sl_wild = {}, {}, {}, {}, {}
+    local light_cards = {}
+    local dark_cards = {}
+    local suitless_cards = {}
 
     for _, card in ipairs(hand) do
-      if SMODS.has_any_suit(card) and SMODS.has_no_suit(card) then
-        table.insert(sl_wild, card)
-      elseif SMODS.has_any_suit(card) then
-        table.insert(wild, card)
-      elseif SMODS.has_no_suit(card) then
-        table.insert(sl, card)
+      if SMODS.has_no_suit(card) then
+        table.insert(suitless_cards, card)
       elseif ABN.is_light(card) then
-        table.insert(light, card)
+        table.insert(light_cards, card)
       elseif ABN.is_dark(card) then
-        table.insert(dark, card)
+        table.insert(dark_cards, card)
       end
     end
 
-    while #sl < 2 do
-      if #sl_wild == 0 then return {} end
-      table.insert(sl, table.remove(sl_wild, #sl_wild))
+    if #light_cards >= 2 and #dark_cards >= 2 and #suitless_cards >= 2 then
+      return { SMODS.merge_lists(suitless_cards, light_cards, dark_cards) }
     end
-
-    wild = SMODS.merge_lists({wild}, {sl_wild})
-
-    for _, cate in ipairs({dark, light}) do
-      while #cate < 2 do
-        if #wild == 0 then return {} end
-        table.insert(cate, table.remove(wild, #wild))
-      end
-    end
-
-    return { hand }
+    return {}
   end
 }
 
@@ -588,38 +575,27 @@ SMODS.PokerHand {
     { 'abn_SUI_T', true },
   },
   evaluate = function(parts, hand)
-    if not next(parts._straight) or #parts._straight[1] < 6 then return {} end
-    local light, dark, sl, wild, sl_wild = {}, {}, {}, {}, {}
+    if #hand < 6 then return {} end
+    local light_cards = {}
+    local dark_cards = {}
+    local suitless_cards = {}
 
-    for _, card in ipairs(parts._straight[1]) do
-      if SMODS.has_any_suit(card) and SMODS.has_no_suit(card) then
-        table.insert(sl_wild, card)
-      elseif SMODS.has_any_suit(card) then
-        table.insert(wild, card)
-      elseif SMODS.has_no_suit(card) then
-        table.insert(sl, card)
+    for _, card in ipairs(hand) do
+      if SMODS.has_no_suit(card) then
+        table.insert(suitless_cards, card)
       elseif ABN.is_light(card) then
-        table.insert(light, card)
+        table.insert(light_cards, card)
       elseif ABN.is_dark(card) then
-        table.insert(dark, card)
+        table.insert(dark_cards, card)
       end
     end
 
-    while #sl < 2 do
-      if #sl_wild == 0 then return {} end
-      table.insert(sl, table.remove(sl_wild, #sl_wild))
+    if #light_cards < 2 or #dark_cards < 2 or #suitless_cards < 2 then
+      return {}
     end
 
-    wild = SMODS.merge_lists({wild}, {sl_wild})
-
-    for _, cate in ipairs({dark, light}) do
-      while #cate < 2 do
-        if #wild == 0 then return {} end
-        table.insert(cate, table.remove(wild, #wild))
-      end
-    end
-
-    return parts._straight
+    return get_straight(SMODS.merge_lists(suitless_cards, light_cards, dark_cards), SMODS.four_fingers('straight'),
+      SMODS.shortcut(), SMODS.wrap_around_straight())
   end,
 }
 
@@ -676,7 +652,7 @@ SMODS.PokerHand {
     end
 
     if pair_cards then
-      return { SMODS.merge_lists(parts._4, parts._2) }
+      return { SMODS.merge_lists(four_cards, pair_cards) }
     end
 
     return {}
@@ -962,11 +938,8 @@ local function get_null_cards(hand)
     local null_cards = {}
 
     for _, card in ipairs(hand) do
-        local enhancement = card.config.center.key
-
-        if (enhancement == 'm_stone'
-        or enhancement == 'm_abn_polkadot'
-        or enhancement == 'm_abn_petroleum')
+        -- rankless by nature, but currently retaining rank and suit
+        if ABN.is_rankless(card)
         and not SMODS.has_no_rank(card)
         and not SMODS.has_no_suit(card) then
             table.insert(null_cards, card)
@@ -1056,7 +1029,7 @@ SMODS.PokerHand {
         for _, three in ipairs(threes) do
             for _, two in ipairs(twos) do
                 if three[1]:get_id() ~= two[1]:get_id() then
-                    return { SMODS.merge_lists(threes, twos) }
+                    return { SMODS.merge_lists(three, two) }
                 end
             end
         end
@@ -1099,7 +1072,7 @@ SMODS.PokerHand {
         end
 
         return {
-            SMODS.merge_lists(straight, flush)
+            SMODS.merge_lists(straight[1], flush[1])
         }
     end
 }
