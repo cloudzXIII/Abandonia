@@ -490,6 +490,20 @@ return {
 		  "scoring card with a {C:diamonds}light suit",
         }
       },
+	  v_abn_ace_relic = {
+        name = "Ace Relic",
+        text = {
+          "{C:attention}Stone{} cards retain their",
+		  "{C:attention}suits{} and {C:attention}ranks{}"
+        }
+      },
+	  v_abn_antiquity_suits = {
+        name = "Antiquity Suits",
+        text = {
+          "All {C:attention}Rankless{} cards retain their {C:attention}suits{} and {C:attention}ranks{}",
+		  "and give {C:chips}+#1#{} Chips and {C:mult}+#2#{} Mult",
+        }
+      },
 	  --#endregion
     },
   },
