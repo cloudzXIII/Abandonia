@@ -1042,6 +1042,7 @@ return {
       k_abn_plus_atomic = "+1 Atomic",
       k_abn_plus_illusion = "+1 Illusion",
       k_plus_tag = "+1 Tag!",
+      k_plus_fossil = "+1 Fossil Card",
 
       -- Smth!
       k_abn_i_can_do_anything = "I CAN DO ANYTHING!", -- (deltarune reference)
