@@ -438,7 +438,7 @@ ABN.SolidState {
     return #hjokers == 1 and digitization_upgrades[ABN.get_rarity(hjokers[1])]
   end,
   use = function(self, card, area, copier)
-    local selected = ABN.highlighted_jokers()
+    local selected = ABN.highlighted_jokers()[1]
 
     local digitization_upgrades = {
       Common = "Uncommon",
