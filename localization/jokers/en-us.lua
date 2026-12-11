@@ -3223,11 +3223,11 @@ return {
       },
 
       j_abn_exciton_event = {
-        name = "Exciton Event",
+        name = "Extinction Event",
         text = {
-          "When a {C:planet}Planet{} card is used,",
-          "upgrade level of a random",
-          "{C:attention}poker hand{} by {C:attention}#3#{},",
+          "When a hand {C:planet}Planet{} card is",
+          "used, upgrade level of a",
+          "random {C:attention}poker hand{} by {C:attention}#3#{},",
           "{C:green}#1# in #2#{} chance to destroy",
           "{C:attention}75%{} of your {C:attention}full deck"
         }

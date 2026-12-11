@@ -27,12 +27,12 @@ SMODS.Joker({
 	calculate = function(self, card, context)
 		if context.individual and not context.repetition and context.cardarea == G.play then
 			local _card = context.other_card
-			if _card:get_id() % 2 == 0 then
+			if ABN.is_even(_card) then
 				_card:juice_up()
 				SMODS.change_base(_card, "abn_suitless")
 				permabonus(_card, "perma_bonus", card.ability.extra.pchips, G.C.CHIPS)
 				play_sound("generic1")
-			else
+			elseif ABN.is_odd(_card) then
 				_card:juice_up()
 				SMODS.change_base(_card, "abn_Vortex")
 				permabonus(_card, "perma_mult", card.ability.extra.pmult, G.C.MULT)

@@ -325,6 +325,12 @@ ABN.count_planet_ranks_played = function(hand)
   return total_level
 end
 
+ABN.planet_card_type = function(card)
+	if card.ability.set ~= "Planet" then return nil end
+	local attr = (card.config.center.attributes or {})[1]
+	return attr or "hand_planet"
+end
+
 -- get random poker hand
 ABN.poll_poker_hand = function(seed)
   seed = seed or "funny"
