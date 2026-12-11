@@ -735,6 +735,7 @@ SMODS.Sticker {
   badge_colour = HEX("eba61c"),
   
   apply = function(self, card, val)
+    card.ability[self.key] = val
     for _, _card in ipairs(G.playing_cards or {}) do
       if ABN.is_dark(_card, true) then
         SMODS.debuff_card(_card, val, "abn_daytime_sticker")
@@ -768,6 +769,7 @@ SMODS.Sticker {
   badge_colour = HEX("435b8c"),
   
   apply = function(self, card, val)
+    card.ability[self.key] = val
     for _, _card in ipairs(G.playing_cards or {}) do
       if ABN.is_light(_card, true) then
         SMODS.debuff_card(_card, val, "abn_nighttime_sticker")
@@ -1380,8 +1382,6 @@ SMODS.Sticker {
   
 }
 
-
-
 SMODS.Sticker {
   key = 'cactus',
   atlas = "AbandoniaStickers",
@@ -1395,8 +1395,55 @@ SMODS.Sticker {
   
   calculate = function(self, card, context)
     consumable_debuffing_sticker_calculate(card, context, "cactusdebuff", "artistry_cards", "calligraphy")
+  end
+}
+
+SMODS.Sticker {
+  key = 'gelato',
+  atlas = "AbandoniaStickers",
+  pos = { x = 2, y = 11 },
+  badge_colour = HEX("f6b3ff"),
+  
+  apply = function(self, card, val)
+    card.ability[self.key] = val
+    consumable_debuffing_sticker_apply(card, val, "gelatodebuff", "atomic", "algebraic")
   end,
   
+  calculate = function(self, card, context)
+    consumable_debuffing_sticker_calculate(card, context, "gelatodebuff", "atomic", "algebraic")
+  end
+}
+
+SMODS.Sticker {
+  key = 'technical_error',
+  atlas = "AbandoniaStickers",
+  pos = { x = 4, y = 4 },
+  badge_colour = HEX("f2994b"),
+  
+  apply = function(self, card, val)
+    card.ability[self.key] = val
+    consumable_debuffing_sticker_apply(card, val, "technicalerrordebuff", "ram", "periodic")
+  end,
+  
+  calculate = function(self, card, context)
+    consumable_debuffing_sticker_calculate(card, context, "technicalerrordebuff", "ram", "periodic")
+  end
+}
+
+SMODS.Sticker {
+  key = 'emoji',
+  atlas = "AbandoniaStickers",
+  pos = { x = 4, y = 3 },
+  badge_colour = HEX("47a3ff"),
+  
+  apply = function(self, card, val)
+    card.ability[self.key] = val
+    consumable_debuffing_sticker_apply(card, val, "emojidebuff", "tonality", "paradox")
+  end,
+  
+  calculate = function(self, card, context)
+    consumable_debuffing_sticker_calculate(card, context, "emojidebuff", "tonality", "paradox")
+  end
 }
 
 

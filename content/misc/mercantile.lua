@@ -136,32 +136,6 @@ SMODS.Consumable {
 }
 
 SMODS.Consumable {
-  key = "finance_leverage",
-  set = "mercantile",
-  config = {},
-  pos = { x = 3, y = 0 },
-  atlas = "AbandoniaMercantile",
-  cost = 4,
-  discovered = false,
-
-  loc_vars = function(self, info_queue, card)
-    return { vars = {} }
-  end,
-
-  can_use = function(self, card)
-    return true
-  end,
-
-  use = function(self, card, area, copier)
-    
-  end,
-
-  abn_artist_credits = {
-    artist = "Sustato",
-  },
-}
-
-SMODS.Consumable {
   key = "bargain",
   set = "mercantile",
   config = { extra = { odds = 2, percent = 25 } },

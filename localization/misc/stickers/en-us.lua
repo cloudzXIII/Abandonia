@@ -282,6 +282,30 @@ return {
           "{C:calligraphy}Calligraphy{} cards are {C:red}disabled",
         }
       },
+      abn_gelato = {
+        name = "Gelato",
+        text = {
+          "While this sticker is applied,",
+          "all {C:atomic}Atomic{} cards and",
+          "{C:algebraic}Algebraic{} cards are {C:red}disabled",
+        }
+      },
+      abn_technical_error = {
+        name = "Technical Error",
+        text = {
+          "While this sticker is applied,",
+          "all {C:ram}RAM{} cards and",
+          "{C:periodic}Periodic{} cards are {C:red}disabled",
+        }
+      },
+      abn_emoji = {
+        name = "Emoji",
+        text = {
+          "While this sticker is applied,",
+          "all {C:tonality}Tonality{} cards and",
+          "{C:paradox}Paradox{} cards are {C:red}disabled",
+        }
+      },
       abn_bomb = {
         name = "Bomb",
         text = {
@@ -454,6 +478,9 @@ return {
       abn_unholy_relic = "Unholy Relic",
       abn_platano = "Platano",
       abn_cactus = "Cactus",
+      abn_gelato = "Gelato",
+      abn_technical_error = "Technical Error",
+      abn_emoji = "Emoji",
     }
   }
 }
