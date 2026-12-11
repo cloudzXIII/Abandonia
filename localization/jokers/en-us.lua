@@ -259,11 +259,13 @@ return {
       },
 
       j_abn_ambigram = {
-        name = "Ambigram",
+        name = "Ambigram Joker",
         text = {
-          "Each played card gives",
-          "{C:mult}+#1#{} Mult when scored if",
-          "played hand is {C:attention}symmetrical{}",
+          "If full played hand is {C:attention}symmetrical{},",
+          "This joker gains {C:gold}+#1#{} Ascension",
+          "Power, and {C:mult}+Mult{} equal to the",
+          "{C:attention}ranks{} of each scoring card",
+          "{C:inactive}(Currently: {C:mult}+#2#{C:inactive} Mult and {C:gold}+#3#{C:inactive} Ascension Power)",
           "{C:inactive}(ex: {C:attention}4 3 5 3 4{C:inactive})",
         }
       },
@@ -1133,9 +1135,15 @@ return {
       j_abn_mult_to_chips = {
         name = 'Bonus Bradly',
         text = {
-          "When another Joker gives {C:mult}Mult{}, this",
-          "Joker gives this Mult as {C:chips}Chips{}",
-          --"{s:0.7,C:inactive}(Does not affect Jokers that give Mult after another Joker triggers){}"
+          {
+            "Whenever another {C:attention}Joker{} gives {C:mult}Mult{},",
+            "this Joker gives that {C:mult}Mult{} as {C:chips}Chips",
+          },
+          {
+            "If this {C:attention}Joker{} has the {C:attention}Bonus",
+            "enhancement, {C:chips}Chips{} provided by the",
+            "above effect is boosted by {C:chips}X#1#"
+          },
         }
       },
 

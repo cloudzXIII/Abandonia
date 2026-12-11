@@ -2,41 +2,58 @@ SMODS.Joker {
   key = 'ambigram',
 
   loc_vars = function(self, info_queue, card)
-    return { vars = { card.ability.extra.mult } }
+    return { vars = { card.ability.extra.asc_gain, card.ability.extra.mult, card.ability.extra.asc } }
   end,
 
   rarity = 3,
   atlas = 'ABNJokerSheet1',
   pos = { x = 5, y = 0 },
-  cost = 14,
+  cost = 6,
   discovered = false,
   blueprint_compat = true,
 
-  config = { extra = { mult = 8, symmetrical = false } },
+  config = { extra = { mult = 0, asc = 0, asc_gain = 0.25, mult_gain = 0 } },
 
   calculate = function(self, card, context)
-    if context.before then
+    if context.before and not context.blueprint then
       local ranks = {}
-      for i = 1, #context.full_hand do
-        table.insert(ranks, context.full_hand[i]:get_id())
+      local sum = 0
+      for _, c in ipairs(context.full_hand) do
+        if SMODS.has_no_rank(c) then
+          table.insert(ranks, false)
+        else
+          table.insert(ranks, c:get_id())
+        end
       end
-
-      local is_symmetrical = true
-      for i = 1, #ranks do
-        if ranks[i] ~= ranks[#ranks - i + 1] then
-          is_symmetrical = false
-          break
+      for _, c in ipairs(context.scoring_hand) do
+        if not SMODS.has_no_rank(c) then
+          sum = sum + c.base.nominal
         end
       end
 
-      card.ability.symmetrical = is_symmetrical
-    end
-    if context.individual and context.cardarea == G.play then
-      if card.ability.symmetrical then
-        return {
-          mult = card.ability.extra.mult
-        }
+      for i = 1, #ranks do
+        if ranks[i] ~= ranks[#ranks - i + 1] then
+          return
+        end
       end
+
+      card.ability.extra.mult_gain = sum
+      if sum > 0 then
+        SMODS.scale_card(card, {
+          ref_table = card.ability.extra,
+          ref_value = "mult",
+          scalar_value = "mult_gain",
+          no_message = true
+        })
+      end
+      SMODS.scale_card(card, {
+        ref_table = card.ability.extra,
+        ref_value = "asc",
+        scalar_value = "asc_gain"
+      })
+    end
+    if context.joker_main then
+      return {mult = card.ability.extra.mult, asc = card.ability.extra.asc}
     end
   end,
   abn_artist_credits = {

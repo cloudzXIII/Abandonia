@@ -240,6 +240,11 @@ ABN.calculate = function(self, context)
     end
   end
 
+  --Saturated Joker requires a Sword, Chalice, Coin, or Baton to be played before it can appear.
+  if context.individual and context.cardarea == G.play and (context.other_card:is_suit("abn_Sword") or context.other_card:is_suit("abn_Chalice") or context.other_card:is_suit("abn_Coin") or context.other_card:is_suit("abn_Baton")) then
+    G.GAME.abn_saturated_joker_suit_played = true
+  end
+
   --#region Various flags used by special spawning conditions of Newestia-only vouchers
   if G.GAME.abn_newestia then
 	if context.before and #context.scoring_hand >= 6 then
