@@ -203,7 +203,28 @@ return {
 			"while in {C:attention}Deck{} and {C:attention}Discards{}",
 		},
 	  },
-	  
+	  e_abn_spectrogram_playing_card = {
+		name = "Spectrogram",
+		text = {
+			"Always shuffles to the {C:attention}top{}",
+			"ignores play selection limit",
+			"{C:mult}+#1#{} Mult per different suit in played hand",
+		},
+	  },
+	  e_abn_spectrogram_joker = {
+		name = "Spectrogram",
+		text = {
+			"Gives {C:white,X:mult}#2#X{} the {C:chips}Chips{}",
+			"of each played card as {C:mult}Mult{}",		
+		},
+	  },
+	  e_abn_spectrogram = {
+		name = "Spectrogram",
+		text = {
+			"Gives {C:white,X:mult}#2#X{} the {C:chips}Chips{}",
+			"of each played card as {C:mult}Mult{}",		
+		},
+	  },
     },
   },
   misc = {
@@ -231,6 +252,7 @@ return {
       abn_thermal = "Thermal",
       abn_xray = "X-Ray",
 	  abn_pastel = "Pastel",
+	  abn_spectrogram = "Spectrogram",
     }
   }
 }
