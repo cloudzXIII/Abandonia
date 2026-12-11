@@ -650,7 +650,7 @@ local function fragment_card(card, effect, context)
 	if not c and not m then return end
 	local ret_num_cache = {}
 	for k, v in pairs(effect) do
-		if (c and ABN.chips_to_mult[k]) or (m and ABN.mult_to_chips[k]) then
+		if (c and ABN.xchips[k]) or (m and ABN.mult_to_chips[k]) then
 			ret_num_cache[k] = tostring(v):gsub("%.", "%%.")
 			effect[k] = v * (100 + card.edition.pchips) / 100
 		end
@@ -940,3 +940,64 @@ SMODS.Edition {
     },
 }
 end
+
+
+SMODS.Shader({key = 'spectrogram', path = 'spectrogram.fs'})
+
+function ABN.is_spectrogram(card)
+    return card and card.edition and card.edition.key == "e_abn_spectrogram" or false
+end
+
+SMODS.Edition {
+    key = 'spectrogram',
+    shader = 'spectrogram',
+    in_shop = true,
+    weight = 1,
+    extra_cost = 5,
+    config = { mult = 20, xchips = 3 },
+    loc_vars = function(self, info_queue, card)
+        local config_source = card and card.edition or self.config
+        local ret = { vars = { config_source.mult, config_source.xchips } }
+        if card and card.playing_card then
+            ret.key = self.key .. "_playing_card"
+        elseif card and card.ability and card.ability.set == "Joker" then
+            ret.key = self.key .. "_joker"
+        end
+        return ret
+    end,
+    calculate = function(self, card, context)
+        if card.ability and card.ability.set == "Joker" then
+            if context.pre_joker then
+                for _, played_card in ipairs(context.full_hand or {}) do
+                    local card_chips = played_card:get_chip_bonus()
+                    if card_chips > 0 then
+                        SMODS.calculate_effect({
+                            mult = card_chips * card.edition.xchips
+                        }, played_card, true)
+                    end
+                end
+            end
+            return
+        end
+
+        if card.playing_card and context.main_scoring and context.cardarea == G.play then
+            local suit_count = 0
+            for suit_key in pairs(SMODS.Suits) do
+                for _, played_card in ipairs(context.full_hand or {}) do
+                    if played_card:is_suit(suit_key) then
+                        suit_count = suit_count + 1
+                        break
+                    end
+                end
+            end
+            if suit_count > 0 then
+                return {
+                    mult = suit_count * card.edition.mult
+                }
+            end
+        end
+    end,
+    abn_artist_credits = {
+        artist = "Cassknows"
+    },
+}
