@@ -107,6 +107,15 @@ if self == G.deck then
             end
         end
     end
+
+    -- Spectrogram edition: always shuffles to the top (runs last so it stays on top)
+    for i = #self.cards, 1, -1 do
+        local card = self.cards[i]
+        if card.edition and card.edition.key == "e_abn_spectrogram" then
+            table.remove(self.cards, i)
+            table.insert(self.cards, card)
+        end
+    end
 end
 '''
 match_indent = true
