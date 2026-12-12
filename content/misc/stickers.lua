@@ -54,6 +54,8 @@ SMODS.Sticker {
   pos = { x = 0, y = 0 },
   badge_colour = HEX("daa54e"),
   sets = { Joker = true },
+  rate = 0.09,
+
   loc_vars = function(self, info_queue, card)
 	if card.ability.abn_fragile then
 		return {key = self.key.."_fragile"}
@@ -1084,10 +1086,8 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 3, y = 8 },
   badge_colour = HEX("86e631"),
-  loc_vars = function(self, info_queue, card)
-  end,
-  config = {
-  },
+  rate = 0.2,
+
   apply = function(self, card, val)
     card.ability[self.key] = val
     consumable_debuffing_sticker_apply(card, val, "spectraldebuff", "Spectral")
@@ -1105,6 +1105,7 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 3, y = 11 },
   badge_colour = HEX("6462EC"),
+  rate = 0.2,
   
   apply = function(self, card, val)
     card.ability[self.key] = val
@@ -1121,6 +1122,7 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 1, y = 11 },
   badge_colour = HEX("DB8B93"),
+  rate = 0.2,
   
   apply = function(self, card, val)
     card.ability[self.key] = val
@@ -1138,6 +1140,7 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 3, y = 4 },
   badge_colour = HEX("34C9EA"),
+  rate = 0.2,
   
   apply = function(self, card, val)
     card.ability[self.key] = val
@@ -1155,6 +1158,7 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 1, y = 10 },
   badge_colour = HEX("C59873"),
+  rate = 0.2,
   
   apply = function(self, card, val)
     card.ability[self.key] = val
@@ -1202,13 +1206,7 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 3, y = 9 },
   badge_colour = HEX("E09C60"),
-  loc_vars = function(self, info_queue, card)
-  end,
-  config = {
-  },
-  apply = function(self, card, val)
-    card.ability[self.key] = val
-  end,
+  rate = 0.1,
   
   calculate = function(self, card, context)
     if context.after and context.main_eval and not context.game_over and not context.blueprint then
@@ -1225,6 +1223,8 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 1, y = 9 },
   badge_colour = HEX("F71D1D"),
+  rate = 0.08,
+
   loc_vars = function(self, info_queue, card)
     return { vars = {self.config.extra.xmult}}
   end,
@@ -1290,9 +1290,7 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 2, y = 9 },
   badge_colour = HEX("A62222"),
-  apply = function(self, card, val)
-    card.ability[self.key] = val
-  end,
+  rate = 0.13,
   
   calculate = function(self, card, context)
     if context.after then
@@ -1315,6 +1313,8 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 3, y = 10 },
   badge_colour = HEX("97DB54"),
+  rate = 0.05,
+
   loc_vars = function(self, info_queue, card)
     local n, d = SMODS.get_probability_vars(card,self.config.extra.n,self.config.extra.d,"abn_platano",pseudoseed("abn_platano"))
     return { vars = {self.config.extra.emult, n, d}}
@@ -1353,6 +1353,7 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 4, y = 10 },
   badge_colour = HEX("5E5E5E"),
+  rate = 0.2,
   
   apply = function(self, card, val)
     card.ability[self.key] = val
@@ -1370,6 +1371,7 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 0, y = 9 },
   badge_colour = HEX("4B3B3B"),
+  rate = 0.2,
   
   apply = function(self, card, val)
     card.ability[self.key] = val
@@ -1387,6 +1389,7 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 0, y = 11 },
   badge_colour = HEX("FFEAA6"),
+  rate = 0.2,
   
   apply = function(self, card, val)
     card.ability[self.key] = val
@@ -1403,6 +1406,7 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 2, y = 11 },
   badge_colour = HEX("f6b3ff"),
+  rate = 0.2,
   
   apply = function(self, card, val)
     card.ability[self.key] = val
@@ -1419,6 +1423,7 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 4, y = 4 },
   badge_colour = HEX("f2994b"),
+  rate = 0.2,
   
   apply = function(self, card, val)
     card.ability[self.key] = val
@@ -1435,6 +1440,7 @@ SMODS.Sticker {
   atlas = "AbandoniaStickers",
   pos = { x = 4, y = 3 },
   badge_colour = HEX("47a3ff"),
+  rate = 0.2,
   
   apply = function(self, card, val)
     card.ability[self.key] = val
