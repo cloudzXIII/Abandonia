@@ -504,6 +504,20 @@ return {
 		  "and give {C:chips}+#1#{} Chips and {C:mult}+#2#{} Mult",
         }
       },
+	  v_abn_ether_lightning = {
+        name = "Ether Lightning",
+        text = {
+          "Increase the {C:green}probability{} of {C:attention}success{}",
+		  "in {C:astro_cards}Astro{} cards by {C:attention}+#1#{}",
+        }
+      },
+	  v_abn_ether_storm = {
+        name = "Ether Storm",
+        text = {
+          "The first used {C:astro_cards}Astro{} card",
+		  "each round always {C:attention}success{}",
+        }
+      },
 	  --#endregion
     },
   },
