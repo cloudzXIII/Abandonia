@@ -612,3 +612,15 @@ ABN.create_boosters_for_set {
   draw_hand = true,
   artist = "Okronix",
 }
+
+ABN.create_boosters_for_set {
+  atlas = "AbandoniaPeriodicBoosters",
+  set = "periodic",
+  special_colour = G.C.WHITE,
+  draw_hand = false,
+  artist = "Dogg-Fly",
+
+  normal_weight = 0.3,
+  jumbo_weight = 0.3,
+  mega_weight = 0.07,
+}

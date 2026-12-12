@@ -616,6 +616,27 @@ return {
           "be used immediately",
         },
       },
+      p_abn_periodic_normal = {
+        name = "Periodic Pack",
+        text = {
+          "Choose {C:attention}#1#{} of up to",
+          "{C:attention}#2# {C:periodic}Periodic{} cards",
+        },
+      },
+      p_abn_periodic_jumbo = {
+        name = "Jumbo Periodic Pack",
+        text = {
+          "Choose {C:attention}#1#{} of up to",
+          "{C:attention}#2# {C:periodic}Periodic{} cards",
+        },
+      },
+      p_abn_periodic_mega = {
+        name = "Mega Periodic Pack",
+        text = {
+          "Choose {C:attention}#1#{} of up to",
+          "{C:attention}#2# {C:periodic}Periodic{} cards",
+        },
+      },
     }
   },
   misc = {
@@ -639,6 +660,7 @@ return {
       k_abn_crepuscular_pack = "Crepuscular Pack",
       k_abn_algebraic_pack = "Algebraic Pack",
       k_abn_mercantile_pack = "Mercantile Pack",
+      k_abn_periodic_pack = "Periodic Pack",
       -- kiddy pack thingys
       k_standard_kiddy = "Kiddy Standard Pack",
       k_arcana_kiddy = "Kiddy Arcana Pack",
