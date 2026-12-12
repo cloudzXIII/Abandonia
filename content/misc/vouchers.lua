@@ -2350,3 +2350,56 @@ SMODS.Voucher {
     artist = "NiceCream"
   },
 }
+
+SMODS.Voucher {
+  key = "ether_lightning",
+  atlas = "AbandoniaVouchers",
+  pos = { x = 0, y = 6 },
+  cost = 10,
+  config = { extra = { chance_bonus = 2 } },
+
+  loc_vars = function(self, info_queue, card)
+    return { vars = { card.ability.extra.chance_bonus } }
+  end,
+
+  calculate = function(self, card, context)
+    if context.mod_probability and context.trigger_obj and context.trigger_obj.ability and context.trigger_obj.ability.set == "astro_cards" then
+      return { numerator = context.numerator + card.ability.extra.chance_bonus }
+    end
+  end,
+
+  abn_artist_credits = {
+    artist = "Omicra"
+  },
+}
+
+SMODS.Voucher {
+  key = "ether_storm",
+  atlas = "AbandoniaVouchers",
+  pos = { x = 1, y = 6 },
+  cost = 10,
+  requires = { "v_abn_ether_lightning" },
+  config = { extra = {} },
+
+  redeem = function(self, card)
+    G.GAME.abn_ether_storm_used = false
+  end,
+
+  calculate = function(self, card, context)
+    if context.setting_blind then
+      G.GAME.abn_ether_storm_used = false
+    end
+
+    if context.mod_probability and not G.GAME.abn_ether_storm_used and context.trigger_obj and context.trigger_obj.ability and context.trigger_obj.ability.set == "astro_cards" then
+      return { numerator = context.denominator }
+    end
+
+    if context.using_consumeable and context.consumeable and context.consumeable.ability and context.consumeable.ability.set == "astro_cards" then
+      G.GAME.abn_ether_storm_used = true
+    end
+  end,
+
+  abn_artist_credits = {
+    artist = "Omicra"
+  },
+}
