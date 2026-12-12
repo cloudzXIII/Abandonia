@@ -12,9 +12,15 @@ return {
       c_abn_buky = {
         name = "Buky",
         text = {
-          "Converts the {C:attention}rightmost{}",
-          "card in hand into a",
-          "{C:attention}Gold{} {C:attention}Ace{} of {V:1}#1#{}"
+          {
+            "Converts the {C:attention}rightmost",
+            "card in hand into a",
+            "{C:attention}Bubble 14{} of {V:1}#1#"
+          },
+          {
+            "If {C:dark_edition}Cut-Out{} is active, also converts {C:attention}leftmost",
+            "card in hand into a {C:attention}Gold Duke"
+          }
         }
       },
       c_abn_vede = {

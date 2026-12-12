@@ -181,13 +181,14 @@ ABN.CalligraphyCard {
     }
   end,
 
-  config = { extra = { suit_conv = "abn_Coin", mod_conv = "m_abn_bubble", rank = "Ace" } },
+  config = { extra = { suit_conv = "abn_Coin", mod_conv = "m_abn_bubble", rank = "abn_14" } },
   can_use = function(self, card)
     return G.hand and #G.hand.cards > 0 and G.GAME.blind and not G.GAME.blind.in_blind or G.hand and #G.hand.cards > 0 and next(SMODS.find_card("v_abn_ink_and_quill"))
   end,
 
   use = function(self, card, area, copier)
     local rightmost = G.hand.cards[#G.hand.cards]
+    local leftmost = next(SMODS.find_mod("cutout")) and #G.hand.cards > 1 and G.hand.cards[1]
     G.E_MANAGER:add_event(Event({
       trigger = 'after',
       delay = 0.4,
@@ -204,6 +205,10 @@ ABN.CalligraphyCard {
         rightmost:flip()
         play_sound('card1', 1)
         rightmost:juice_up(0.3, 0.3)
+        if leftmost then
+          leftmost:flip()
+          leftmost:juice_up(0.3, 0.3)
+        end
         return true
       end
     }))
@@ -211,6 +216,10 @@ ABN.CalligraphyCard {
       func = function()
         SMODS.change_base(rightmost, card.ability.extra.suit_conv, card.ability.extra.rank)
         rightmost:set_ability(card.ability.extra.mod_conv)
+        if leftmost then
+          SMODS.change_base(leftmost, nil, "cutout_Duke")
+          leftmost:set_ability("m_gold")
+        end
         return true
       end
     }))
@@ -221,6 +230,10 @@ ABN.CalligraphyCard {
         rightmost:flip()
         play_sound('tarot2', 1, 0.6)
         rightmost:juice_up(0.3, 0.3)
+        if leftmost then
+          leftmost:flip()
+          leftmost:juice_up(0.3, 0.3)
+        end
         return true
       end
     }))

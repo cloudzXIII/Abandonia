@@ -213,7 +213,6 @@ SMODS.Sticker {
         end
       end
     end
-    card.states.drag.can = not val
   end,
   calculate = function(self, card, context)
     if context.pre_joker or (context.main_scoring and context.cardarea == G.play) then
@@ -222,10 +221,10 @@ SMODS.Sticker {
   end
 }
 
---card.states.drag.can does not automatically save between runs, so it needs to be restored manually
-local old_start_run = Game.start_run
-function Game:start_run(args)
-	old_start_run(self, args)
+--card.states.drag.can may end up reset for any number of reason, so it very forcibly has to be kept false.
+local original_game_update = Game.update
+function Game:update(dt)
+    original_game_update(self, dt)
 
 	ABN.all_jokers(function(joker)
 		if joker.ability.abn_weight then
