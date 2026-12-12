@@ -25,11 +25,6 @@ SMODS.Joker {
   },
 
   calculate = function(self, card, context)
-    if context.buying_self and not context.blueprint then
-        for i,v in ipairs(G.jokers.cards) do
-            v:set_eternal(true)
-        end
-    end
     if context.joker_main and G.GAME.current_round.hands_left == 0 then
         return {
             x_mult=card.ability.extra.x_mult*ABN.get_unique_played_poker_hands()
@@ -37,6 +32,13 @@ SMODS.Joker {
     end
   end,
 
+  add_to_deck = function(self, card, from_debuff)
+    if not card.ability.abn_from_purchase then return end
+    card.ability.abn_from_purchase = nil
+    for i,v in ipairs(G.jokers.cards) do
+      v:set_eternal(true)
+    end
+  end,
 
   abn_artist_credits = {
     artist = "Comkyel",

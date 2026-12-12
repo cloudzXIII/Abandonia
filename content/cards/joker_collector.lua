@@ -41,8 +41,12 @@ SMODS.Joker {
 
 local SMODS_calculate_context_ref = SMODS.calculate_context
 function SMODS.calculate_context(context, return_table)
+  G.GAME.abn_jokers_collected = G.GAME.abn_jokers_collected or {}
   if context.buying_card and context.card.ability.set == "Joker" then
-    G.GAME.abn_jokers_purchased = (G.GAME.abn_jokers_purchased or 0) + 1
+    if not G.GAME.abn_jokers_collected[context.card.config.center.key] then
+      G.GAME.abn_jokers_collected[context.card.config.center.key] = true
+      G.GAME.abn_jokers_purchased = (G.GAME.abn_jokers_purchased or 0) + 1
+    end
   end
   return SMODS_calculate_context_ref(context, return_table)
 end

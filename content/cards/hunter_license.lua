@@ -20,6 +20,8 @@ SMODS.Joker {
 
 
   add_to_deck = function(self, card)
+    if not card.ability.abn_from_purchase then return end
+    card.ability.abn_from_purchase = nil
     ease_dollars(card.ability.extra.dollars)
     card.sell_cost = 0
   end,

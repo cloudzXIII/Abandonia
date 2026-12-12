@@ -32,11 +32,6 @@ SMODS.Joker {
         }
     end 
 	if context.blueprint then return end
-    if context.buying_self then
-        for i,v in ipairs(G.jokers.cards) do
-            v:set_eternal(true)
-        end
-    end
     if context.after and G.GAME.current_round.hands_played == 0 then
         for i,v in ipairs(G.consumeables.cards) do
             local consumable_key = v.config.center.key
@@ -58,6 +53,13 @@ SMODS.Joker {
     end
   end,
 
+  add_to_deck = function(self, card, from_debuff)
+    if not card.ability.abn_from_purchase then return end
+    card.ability.abn_from_purchase = nil
+    for i,v in ipairs(G.jokers.cards) do
+      v:set_eternal(true)
+    end
+  end,
 
   abn_artist_credits = {
     artist = "Comkyel",

@@ -95,8 +95,8 @@ SMODS.Joker {
     end
   end,
   add_to_deck = function(self, card, from_debuff)
-    if card.ability.extra.activated then return end
-    card.ability.extra.activated = true
+    if not card.ability.abn_from_purchase then return end
+    card.ability.abn_from_purchase = nil
     for i = 1, #G.jokers.cards do
       local v = G.jokers.cards[i]
       if not v.ability.abn_perma_flipped then

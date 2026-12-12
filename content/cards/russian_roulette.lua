@@ -73,24 +73,6 @@ SMODS.Joker {
         local numerator, denominator = SMODS.get_probability_vars(card, 1, card.ability.extra.odds)
         return { vars = { numerator, denominator, card.ability.extra.dollars } }
     end,
-    
-    update = function(self, card)
-        if card.area == G.jokers and G.STATE == G.STATES.SHOP then
-            if G.shop_booster and G.shop_booster.cards then
-                for _, shop_card in ipairs(G.shop_booster.cards) do
-                    shop_card.cost = 1
-                end
-            end
-
-            if G.shop_jokers and G.shop_jokers.cards then
-                for _, shop_card in ipairs(G.shop_jokers.cards) do
-                    if shop_card.config and shop_card.config.center and shop_card.config.center.set == 'Joker' then
-                        shop_card.cost = 1
-                    end
-                end
-            end
-        end
-    end,
 	
 	calculate = function(self, card, context)
         if context.open_booster then
@@ -98,6 +80,8 @@ SMODS.Joker {
                 message = "Click...",
 				sound = "abn_click",
             }
+        elseif context.modify_shop_card and context.card.ability.set == "Joker" then
+			card:set_cost()
         end
     end,
 
@@ -105,3 +89,11 @@ SMODS.Joker {
         artist = "Cubegetsreal",
     },
 }
+
+local old_card_cost = Card.set_cost
+function Card:set_cost()
+	old_card_cost(self)
+	if next(SMODS.find_card("j_abn_russian_roulette")) then
+		self.cost = 1
+	end
+end

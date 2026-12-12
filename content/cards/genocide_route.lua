@@ -68,10 +68,11 @@ SMODS.Joker {
   end,
 
   add_to_deck = function(self, card, from_debuff)
-    if not from_debuff then
-      self:abn_purge_and_scale(card)
-    end
+    if not card.ability.abn_from_purchase then return end
+    card.ability.abn_from_purchase = nil
+    self:abn_purge_and_scale(card)
   end,
+
   calculate = function(self, card, context)
     if context.joker_main then
       return {

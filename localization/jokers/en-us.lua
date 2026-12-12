@@ -3076,7 +3076,7 @@ return {
         text = {
           {
             "All eligible {C:attention}Jokers{} become",
-            "{C:abn_eternal}Eternal{} upon purchase"
+            "{C:abn_eternal}Eternal{} upon purchasing this"
           },
           {
             "{X:mult,C:white}X#1#{} Mult on {C:attention}second hand{}",
@@ -4136,7 +4136,7 @@ return {
         text = {
           {
             "All eligible {C:attention}Jokers{} become",
-            "{C:abn_eternal}Eternal{} upon purchase"
+            "{C:abn_eternal}Eternal{} upon purchasing this"
           },
           {
 
@@ -5248,9 +5248,9 @@ return {
         name = "Joker Collector",
         text = {
           "This Joker gains {C:chips}+#1#{} Chips for",
-          "every unique Joker {C:attention}purchased{} this run,",
+          "every unique Joker {C:attention}obtained{} this run,",
           "Gives {C:white,X:mult}X#3#{} Mult if you have",
-          "purchased {C:attention}10{} or more Jokers ",
+          "obtained {C:attention}10{} or more unique Jokers ",
           "{C:inactive}(Currently {C:chips}+#2#{C:inactive} Chips)"
         }
       },
@@ -8393,8 +8393,8 @@ return {
             "{C:green}#1# in #2#{} chance to {C:mult}fail{}",
           },
           {
-            "All {C:attention}Jokers{} cost {C:money}$1{}, and",
-            "become {C:mult}Fragile{} upon purchase",
+            "All {C:attention}Jokers{} in shop slots cost {C:money}$1{},",
+            "and become {C:mult}Fragile{} upon purchase",
           },
           {
             "When a {C:green}probability{}",

@@ -306,6 +306,11 @@ ABN.calculate = function(self, context)
     --#endregion
   end
 
+  --Used for cards with "on purchase" effects.
+  if (context.modify_shop_card or context.modify_booster_card) and context.card and context.card.ability then
+    context.card.ability.abn_from_purchase = true
+  end
+
   --Number of vanilla jokers purchased throughout the run, for Jester of Jokers
   if context.buying_card and context.card.config.center.set == "Joker" and not context.card.config.center.original_mod then
 	G.GAME.abn_vanilla_jokers_bought = (G.GAME.abn_vanilla_jokers_bought or 0) + 1

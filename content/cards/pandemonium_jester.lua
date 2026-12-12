@@ -22,6 +22,8 @@ SMODS.Joker {
     end,
 
     add_to_deck = function(self, card, from_debuff)
+		if not card.ability.abn_from_purchase then return end
+		card.ability.abn_from_purchase = nil
         if G.jokers and G.jokers.cards then
             for _, j in ipairs(G.jokers.cards) do
                 j:add_sticker("abn_stk_oilfire", true)
