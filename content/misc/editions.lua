@@ -823,6 +823,8 @@ SMODS.Edition {
     },
 }
 
+if ((SMODS.Mods["cutout"] or {}).can_load) then
+
 SMODS.Shader({key = 'bunnet_xray', path = 'bunnet_xray.fs'})
 
 SMODS.Edition {
@@ -891,8 +893,6 @@ SMODS.Edition {
     },
 }
 
-
-if ((SMODS.Mods["cutout"] or {}).can_load) then
 SMODS.Shader({key = 'pastel', path = 'pastel.fs'})
 
 SMODS.Edition {
@@ -939,7 +939,6 @@ SMODS.Edition {
         artist = "Cassknows"
     },
 }
-end
 
 
 SMODS.Shader({key = 'spectrogram', path = 'spectrogram.fs'})
@@ -955,6 +954,7 @@ SMODS.Edition {
     weight = 1,
     extra_cost = 5,
     config = { mult = 20, xchips = 3 },
+	
     loc_vars = function(self, info_queue, card)
         local config_source = card and card.edition or self.config
         local ret = { vars = { config_source.mult, config_source.xchips } }
@@ -965,6 +965,11 @@ SMODS.Edition {
         end
         return ret
     end,
+	
+	in_pool = function(self)
+        return G.GAME.abn_newestia
+    end,
+	
     calculate = function(self, card, context)
         if card.ability and card.ability.set == "Joker" then
             if context.pre_joker then
@@ -997,7 +1002,10 @@ SMODS.Edition {
             end
         end
     end,
+	
     abn_artist_credits = {
         artist = "Cassknows"
     },
 }
+
+end
