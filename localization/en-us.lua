@@ -646,6 +646,15 @@ return {
           "learn what it does"
         }
       },
+	  undiscovered_charnel = {
+        name = "Not Discovered",
+        text = {
+          "Purchase or use",
+          "this card in an",
+          "unseeded run to",
+          "learn what it does"
+        }
+      },
       --#endregion
 
       --#region Stake Stickers
@@ -1165,6 +1174,9 @@ return {
 	  
 	  b_tonality_cards = "Tonality Cards",
       k_tonality = "Tonality",
+	  
+	  b_charnel_cards = "Charnel Spectral Cards",
+      k_charnel = "Charnel Spectral",
     },
 
     v_dictionary = {
@@ -1202,6 +1214,7 @@ return {
       cassette = "Cassette",
 	  mercantile = "Mercantile",
 	  tonality = "Tonality",
+	  charnel = "Charnel Spectral",
     },
 
     ranks = {
