@@ -518,6 +518,19 @@ return {
 		  "each round always {C:attention}success{}",
         }
       },
+	  v_abn_sign_in_blood = {
+        name = "Sign in Blood",
+        text = {
+          "{C:charnel}Charnel Spectrals{} and {C:zenet}Zenet Spectrals{}",
+		  "can appear in packs",
+        }
+      },
+	  v_abn_outergod_sign = {
+        name = "Outergod Sign",
+        text = {
+          "Powers beyond mortal comprehension fill your mind",
+        }
+      },
 	  --#endregion
     },
   },
