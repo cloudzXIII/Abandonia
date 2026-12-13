@@ -87,6 +87,21 @@ return {
 			"All cards held in hand gain {C:attention}Tile{} {C:dark_edition}Enhancement{} and {C:abn_duality_seal}Duality Seal{}",
         },
       },
+	  c_abn_white_hole = {
+        name = "White Hole",
+        text = {
+			"{C:attention}Level up{} all hands {C:attention}equal{} to the number of currently owned Jokers",
+			"Give {C:dark_edition}Vintage edition{} and {C:attention}Papermache{} {C:dark_edition}Enhancement{} to all Jokers",
+			"All cards in hand gain {C:attention}Hot Iron{} {C:dark_edition}Enhancement{} and {C:abn_orange_seal}Orange Seal{}",
+        },
+      },
+	  c_abn_cross = {
+        name = "Cross",
+        text = {
+			"Give all Jokers {C:attention}Bramble{} {C:dark_edition}Enhancement{}",
+			"All cards in hand gain {C:attention}Tea Tag{} {C:dark_edition}Enhancement{} and {C:dark_edition}Gloss edition{}",
+        },
+      },
     },
   }
 }
