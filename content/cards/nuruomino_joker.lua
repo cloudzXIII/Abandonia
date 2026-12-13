@@ -10,7 +10,7 @@ SMODS.Joker {
   config = { extra = { chips = 10, triggered = 0 } },
 
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
     return { vars = { card.ability.extra.chips } }
   end,
 

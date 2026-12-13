@@ -11,7 +11,7 @@ SMODS.Joker {
   config = { extra = { type = "Two Pair" } },
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_chthonian
-    info_queue[#info_queue + 1] = { key = "abn_light_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
     return { vars = { localize(card.ability.extra.type, 'poker_hands') }, }
   end,
 

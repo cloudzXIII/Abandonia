@@ -5,7 +5,7 @@ SMODS.Joker {
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = { key = "abn_flipped_card", set = "Other" }
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_chthonian
-    info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
     return {
       vars = {
       }

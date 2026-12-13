@@ -16,7 +16,7 @@ SMODS.Joker {
   pools = { ["Plagued"] = true, },
 
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = { key = "abn_light_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
     return {
       vars = {
         card.ability.extra.echips,

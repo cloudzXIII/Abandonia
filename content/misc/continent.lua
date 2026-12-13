@@ -96,7 +96,7 @@ ABN.ContinentCard {
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = { key = "abn_daytime", set = "Other", vars = {} }
 
-    info_queue[#info_queue + 1] = { key = "abn_light_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
     local cae = card.ability.extra
     return { vars = { cae.chips } }
   end,
@@ -144,7 +144,7 @@ ABN.ContinentCard {
   config = { extra = { chips = 10 } },
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = { key = "abn_nighttime", set = "Other", vars = {} }
-    info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
     local cae = card.ability.extra
     return { vars = { cae.chips } }
   end,

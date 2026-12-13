@@ -16,10 +16,10 @@ SMODS.Joker {
   },
 
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = { key = "abn_light_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
     info_queue[#info_queue + 1] = G.P_CENTERS.m_aij_fervent
     info_queue[#info_queue + 1] = G.P_CENTERS.e_aij_silver
-    info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
     info_queue[#info_queue + 1] = G.P_CENTERS.m_aij_charged
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_chthonian
     return {

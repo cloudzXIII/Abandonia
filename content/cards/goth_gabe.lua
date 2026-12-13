@@ -2,7 +2,7 @@ SMODS.Joker {
   key = 'goth_gabe',
 
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
     return { vars = { card.ability.extra.x_mult, card.ability.extra.x_mult_gain } }
   end,
 

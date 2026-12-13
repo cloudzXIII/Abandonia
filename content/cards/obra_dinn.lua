@@ -25,8 +25,8 @@ SMODS.Joker {
     config = { extra = { dark_mult = 0, light_mult = 0 } },
 
     loc_vars = function(self, info_queue, card)
-		info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
-		info_queue[#info_queue + 1] = { key = "abn_light_suit", set = "Other" }
+		info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
+		info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
         local dark_destroyed = G.GAME.dark_cards_destroyed_count or 0
         local light_destroyed = G.GAME.light_cards_destroyed_count or 0
         return {

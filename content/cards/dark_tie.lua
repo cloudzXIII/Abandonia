@@ -3,7 +3,7 @@ SMODS.Joker {
   key = 'dark_tie',
 
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
     local cae = card.ability.extra
     return { vars = { cae.mult, cae.mult_gain, localize(cae.type, 'poker_hands'), cae.mollars, cae.dollars, cae.dollars_gain } }
   end,

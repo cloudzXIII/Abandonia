@@ -10,7 +10,7 @@ SMODS.Joker {
   config = { extra = { mult_mod = 1, mult = 0, xmult = 1, } },
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_mult
-    info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
     return { vars = { card.ability.extra.xmult, card.ability.extra.mult_mod, card.ability.extra.mult } }
   end,
 

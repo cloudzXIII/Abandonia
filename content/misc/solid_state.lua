@@ -593,8 +593,8 @@ ABN.SolidState {
   pos = { x = 1, y = 2 },
 
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = { key = "abn_light_suit", set = "Other" }
-    info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_bright
     return { vars = {} }
   end,
@@ -655,8 +655,8 @@ ABN.SolidState {
   pos = { x = 0, y = 2 },
 
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = { key = "abn_light_suit", set = "Other" }
-    info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_opaque
     return { vars = {} }
   end,

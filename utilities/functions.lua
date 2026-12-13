@@ -1235,3 +1235,49 @@ function ABN.area_has_space(cardarea, args)
 	end
 	return limit - cards >= (margin or 1)
 end
+
+function ABN.suit_shade_tooltip(shade)
+	assert(shade == "light" or shade == "dark")
+	local suits, suit_map = {}, {}
+	if G.GAME and G.playing_cards and #G.playing_cards > 0 then
+		for _, card in ipairs(G.playing_cards) do
+			if not SMODS.has_no_suit(card) and SMODS.Suits[card.base.suit].shade == shade then
+				suit_map[card.base.suit] = true
+			end
+		end
+	end
+	if not next(suit_map) then
+		if shade == "light" then
+			suit_map.Hearts = true
+			suit_map.Diamonds = true
+		else
+			suit_map.Clubs = true
+			suit_map.Spades = true
+		end
+	end
+	for suit in pairs(suit_map) do
+		table.insert(suits, suit)
+	end
+	local lines = #suits <= 3 and 1 or math.ceil(math.sqrt(#suits))
+	local suits_per_line = math.ceil(#suits / lines)
+	local nodes = {}
+	local scale = 0.3
+	local suits_in_current_line = 0
+	for i, suit in ipairs(suits) do
+		local node = nodes[#nodes]
+		if not node or suits_in_current_line >= suits_per_line then
+			node = {n = G.UIT.R, config = {align = "cm"}, nodes = {}}
+			table.insert(nodes, node)
+			suits_in_current_line = 0
+		end
+		table.insert(node.nodes, {n = G.UIT.T, config = {text = localize(suit, "suits_plural"), colour = G.C.SUITS[suit], scale = scale}})
+		suits_in_current_line = suits_in_current_line + 1
+		if i < #suits then
+			table.insert(node.nodes, {n = G.UIT.T, config = {text = ',', colour = G.C.UI.TEXT_DARK, scale = scale}})
+			if suits_in_current_line < suits_per_line then
+				table.insert(node.nodes, {n = G.UIT.T, config = {text = ' ', scale = scale}})
+			end
+		end
+	end
+	return {set = "Other", key = "abn_"..shade.."_suit", vars = {elements = {{n = G.UIT.C, config = {align = "cm"}, nodes = nodes}}}}
+end

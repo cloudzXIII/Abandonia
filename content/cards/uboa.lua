@@ -11,7 +11,7 @@ SMODS.Joker { -- this kinda gives me ghaster...
   },
   loc_vars = function(self, info_queue, card)
     local cae = card.ability.extra
-    info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
     return { vars = { cae.x_mult, cae.x_mult_gain } }
   end,
 

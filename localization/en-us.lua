@@ -183,28 +183,12 @@ return {
           "{C:gold}+#1#{} Asc. Power",
         }
       },
-      abn_dark_suit = {
-        name = "Dark Suit",
-        text = {
---Spades, Clubs, Penumbras,
---Bows, Anchors, Arrows, Moons,
---Stars, Chalices, Swords,
---Acorns, Bells, Megido,
-          "{C:spades}Spades{}, {C:clubs}Clubs{},",
-          "{C:abn_penumbra}Penumbras{}, {C:abn_bow}Bows{}",
-        }
-      },
-      abn_light_suit = {
-        name = "Light Suit",
-        text = {
---Hearts, Diamonds, Snows,
---Ties, Shields, Roses, Talons,
---Crowns, Coins, Batons,
---Florettes, Leaves, Musica,
-          "{C:hearts}Hearts{}, {C:diamonds}Diamonds{},",
-          "{C:abn_snow}Snows{}, {C:abn_tie}Ties{}",
-        }
-      },
+
+      --In order to use the light/dark suit tooltips, add one or both of the following:
+      -- info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
+      -- info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
+      abn_dark_suit = {name = "Dark Suit", text = {"{element:1}"}},
+      abn_light_suit = {name = "Light Suit", text = {"{element:1}"}},
 
       abn_cardmodifier_info = {
         name = "Card Modifier",

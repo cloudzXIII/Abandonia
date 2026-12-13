@@ -194,20 +194,10 @@ return {
           "{C:gold}+#1#{} Вознесилы",
         }
       },
-      abn_dark_suit = {
-        name = "Темная масть",
-        text = {
-          "{C:spades}Пики{}, {C:clubs}Трефы{},",
-          "{C:abn_penumbra}Полутени{}, {C:abn_bow}Бабочки{}",
-        }
-      },
-      abn_light_suit = {
-        name = "Светлая масть",
-        text = {
-          "{C:hearts}Черви{}, {C:diamonds}Бубны{},",
-          "{C:abn_snow}Снежинки{}, {C:abn_tie}Галстуки{}",
-        }
-      },
+
+      abn_dark_suit = {name = "Темная масть", text = {"{element:1}"}},
+      abn_light_suit = {name = "Светлая масть", text = {"{element:1}"}},
+
       abn_cardmodifier_info = {
         name = "Модификатор карт",
         text = {

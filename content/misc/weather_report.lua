@@ -424,7 +424,7 @@ ABN.WeatherReport {
   pos = { x = 0, y = 2 },
   config = { extra = { hands = 1 } },
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = { key = "abn_light_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
     local cae = card.ability.extra
     return { vars = { cae.hands } }
   end,
@@ -515,7 +515,7 @@ ABN.WeatherReport {
   key = "frigid",
   pos = { x = 2, y = 2 },
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = { key = "abn_light_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
     return {
       vars = {
 
@@ -578,7 +578,7 @@ ABN.WeatherReport {
   key = "blizzard_weather",
   pos = { x = 4, y = 2 },
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
     return {
       vars = {
 
@@ -809,7 +809,7 @@ ABN.WeatherReport {
   pos = { x = 4, y = 3 },
   config = { extra = { hands = 1 } },
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = { key = "abn_dark_suit", set = "Other" }
+    info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
     local cae = card.ability.extra
     return { vars = { cae.hands } }
   end,

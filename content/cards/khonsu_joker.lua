@@ -8,11 +8,11 @@ SMODS.Joker{
 	blueprint_compat = false,
 	config = {extra = {hand = "Pair",}},
 	loc_vars = function(self, info_queue, joker)
-		info_queue[#info_queue + 1] = {key = "abn_light_suit", set = "Other"}
+		info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
 		if not joker.edition or joker.edition.key ~= "e_abn_bright" then
 			info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_bright
 		end
-		info_queue[#info_queue + 1] = {key = "abn_dark_suit", set = "Other"}
+		info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
 		if not joker.edition or joker.edition.key ~= "e_abn_opaque" then
 			info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_opaque
 		end

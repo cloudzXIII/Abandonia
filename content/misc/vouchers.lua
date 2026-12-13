@@ -1751,8 +1751,8 @@ SMODS.Voucher {
 	config = {extra = {return_ante = -1, dark_amp = 1, dark_mayhem = 2, light_asc = 1, light_mayhem = 2}},
 	loc_vars = function(self, info_queue, voucher)
 		info_queue[#info_queue + 1] = {key = "abn_jimbo_only", set = "Other"}
-		info_queue[#info_queue + 1] = {key = "abn_dark_suit", set = "Other"}
-		info_queue[#info_queue + 1] = {key = "abn_light_suit", set = "Other"}
+		info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("dark")
+		info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
 		local vae = voucher.ability.extra
 		return { vars = { get_return_ante(voucher), vae.dark_amp, vae.dark_mayhem, vae.light_asc, vae.light_mayhem } }
 	end,

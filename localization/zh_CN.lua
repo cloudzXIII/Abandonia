@@ -177,20 +177,9 @@ return {
     },
     Other = {
       --#endregion
-      abn_dark_suit = {
-        name = "暗色花色",
-        text = {
-          "{C:spades}黑桃{}、{C:clubs}梅花{}",
-          "{C:abn_penumbra}半影{}、{C:abn_bow}弓{}",
-        }
-      },
-      abn_light_suit = {
-        name = "光明花色",
-        text = {
-          "{C:hearts}红桃{}、{C:diamonds}方块{}",
-          "{C:abn_snow}雪{}、{C:abn_tie}和{}",
-        }
-      },
+      abn_dark_suit = {name = "暗色花色", text = {"{element:1}"}},
+      abn_light_suit = {name = "光明花色", text = {"{element:1}"}},
+
       abn_cardmodifier_info = {
         name = "牌面修饰",
         text = {
