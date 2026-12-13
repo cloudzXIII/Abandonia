@@ -650,7 +650,7 @@ local function fragment_card(card, effect, context)
 	if not c and not m then return end
 	local ret_num_cache = {}
 	for k, v in pairs(effect) do
-		if (c and ABN.xchips[k]) or (m and ABN.mult_to_chips[k]) then
+		if (c and ABN.chips_to_mult[k]) or (m and ABN.mult_to_chips[k]) then
 			ret_num_cache[k] = tostring(v):gsub("%.", "%%.")
 			effect[k] = v * (100 + card.edition.pchips) / 100
 		end

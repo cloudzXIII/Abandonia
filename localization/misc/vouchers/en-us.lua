@@ -485,7 +485,7 @@ return {
           "{C:attention}Blinds{} may have {C:dark_edition}Editions{} which",
 		  "offer many detrimental effects,",
 		  "{C:abn_amperage}+#2#{} Amperage and {C:abn_mayhem_dark}+#3#{} Mayhem per",
-		  "scoring card with a {C:dark_suit}dark suit{},",
+		  "scoring card with a {C:spades}dark suit{},",
 		  "{C:gold}+#4#{} Ascension Power and {C:abn_mayhem_dark}+#5#{} Mayhem per",
 		  "scoring card with a {C:diamonds}light suit",
         }

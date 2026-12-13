@@ -1,7 +1,7 @@
 -- HOOKS
 local card_flip_ref = Card.flip
 function Card:flip(bypass_perma_flipped)
-  if not self.ability.abn_perma_flipped or bypass_perma_flipped then
+  if not self.ability.abn_perma_flipped or bypass_perma_flipped or self.facing == "front" then
     card_flip_ref(self)
   end
 end
