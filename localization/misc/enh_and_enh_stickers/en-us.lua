@@ -549,6 +549,20 @@ return {
 		  "{C:inactive}(Currently {C:chips}+#3# {C:inactive}Chips{} {C:gold}+#4#{} {C:inactive}Ascension)",
         },
       },
+	  abn_stk_papermache = {
+        name = "Papermache",
+        text = {
+          "Unscoring {C:attention}Odd{} cards give {C:white,X:chips}X#1#{} Chips",
+		  "Scoring {C:attention}Even{} cards give {C:white,X:mult}X#2#{} Mult",
+        },
+      },
+	  abn_stk_bramble = {
+        name = "Bramble",
+        text = {
+          "If this is on a {C:attention}vanilla{} Joker hands can't be {C:mult}debuffed{}",
+		  "If this is on a {C:attention}modded{} Joker {C:attention}level up{} played hand",
+        },
+      },
       --#endregion
     }
   },
@@ -584,6 +598,8 @@ return {
       abn_stk_zen = "Zen",
       abn_stk_plank = "Plank",
 	  abn_stk_discontinued = "Discontinued",
+	  abn_stk_papermache = "Papermache",
+	  abn_stk_bramble = "Bramble",
     }
   }
 }
