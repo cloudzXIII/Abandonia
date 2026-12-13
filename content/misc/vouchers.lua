@@ -1,6 +1,7 @@
 SMODS.Voucher({ -- Overstock Maximum
 	key = "overstock_maximum",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 0,
 		y = 0,
@@ -10,7 +11,7 @@ SMODS.Voucher({ -- Overstock Maximum
 			inc = 1,
 		},
 	},
-	cost = 10,
+	
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
 		return { vars = { cae.inc } }
@@ -29,6 +30,7 @@ SMODS.Voucher({ -- Overstock Maximum
 SMODS.Voucher({ -- Tarot Master
 	key = "tarot_master",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 1,
 		y = 0,
@@ -36,7 +38,7 @@ SMODS.Voucher({ -- Tarot Master
 	config = {
 		extra = {},
 	},
-	cost = 10,
+	
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
 	end,
@@ -54,6 +56,7 @@ SMODS.Voucher({ -- Tarot Master
 SMODS.Voucher({
 	key = "planet_master",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 2,
 		y = 0,
@@ -61,7 +64,7 @@ SMODS.Voucher({
 	config = {
 		extra = {},
 	},
-	cost = 10,
+	
 	requires = { "v_planet_tycoon" },
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
@@ -79,6 +82,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "money_master",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 3,
 		y = 0,
@@ -88,7 +92,7 @@ SMODS.Voucher({
 			discount = 70,
 		},
 	},
-	cost = 10,
+	
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
 		return { vars = { cae.discount } }
@@ -107,6 +111,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "glow_master",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 4,
 		y = 0,
@@ -116,7 +121,7 @@ SMODS.Voucher({
 		},
 	},
 	requires = { "v_glow_up" },
-	cost = 10,
+	
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
 	end,
@@ -133,6 +138,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "food_master",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 5,
 		y = 0,
@@ -142,7 +148,7 @@ SMODS.Voucher({
 			lim = 1
 		},
 	},
-	cost = 10,
+	
 	requires = { "v_nacho_tong" },
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
@@ -160,6 +166,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "recycle_master",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 6,
 		y = 0,
@@ -169,7 +176,7 @@ SMODS.Voucher({
 			lim = 1
 		},
 	},
-	cost = 10,
+	
 	requires = { "v_recyclomancy" },
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
@@ -188,6 +195,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "negative_master",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 7,
 		y = 0,
@@ -198,7 +206,7 @@ SMODS.Voucher({
 		},
 	},
 	requires = { "v_antimatter" },
-	cost = 10,
+	
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
 		return { vars = { cae.lim } }
@@ -215,6 +223,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "reroll_master",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 0,
 		y = 1,
@@ -223,7 +232,7 @@ SMODS.Voucher({
 		extra = {
 		},
 	},
-	cost = 10,
+	
 	requires = { "v_reroll_glunt" },
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
@@ -242,6 +251,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "gold_tree",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 1,
 		y = 1,
@@ -251,7 +261,7 @@ SMODS.Voucher({
 			interest = 30
 		},
 	},
-	cost = 10,
+	
 	requires = { "v_money_tree" },
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
@@ -275,6 +285,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "cataclysm_globe",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 2,
 		y = 1,
@@ -284,7 +295,7 @@ SMODS.Voucher({
 			interest = 30
 		},
 	},
-	cost = 10,
+	
 	requires = { "v_omen_globe" },
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
@@ -303,6 +314,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "satellite",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 3,
 		y = 1,
@@ -312,7 +324,7 @@ SMODS.Voucher({
 			interest = 30
 		},
 	},
-	cost = 10,
+	
 	requires = { "v_observatory" },
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
@@ -339,6 +351,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "illusion_master",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 4,
 		y = 1,
@@ -348,7 +361,7 @@ SMODS.Voucher({
 		},
 	},
 	requires = { "v_illusion" },
-	cost = 10,
+	
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
 	end,
@@ -365,6 +378,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "forget_fossil",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 5,
 		y = 1,
@@ -375,7 +389,7 @@ SMODS.Voucher({
 		},
 	},
 	requires = { "v_petroglyph" },
-	cost = 10,
+	
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
 		return { vars = { cae.ante } }
@@ -393,6 +407,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "fan_edit",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 6,
 		y = 1,
@@ -403,7 +418,7 @@ SMODS.Voucher({
 		},
 	},
 	requires = { "v_retcon" },
-	cost = 10,
+	
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
 		return { vars = { cae.cost } }
@@ -421,6 +436,7 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "industrial_brush",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 7,
 		y = 1,
@@ -430,7 +446,7 @@ SMODS.Voucher({
 			inc = 2
 		},
 	},
-	cost = 10,
+	
 	requires = { "v_paltte" },
 	loc_vars = function(self, info_queue, card)
 		local cae = card.ability.extra
@@ -453,7 +469,7 @@ SMODS.Voucher({
 		x = 4,
 		y = 2,
 	},
-	cost = 10,
+	
 })
 
 SMODS.Voucher({
@@ -463,7 +479,7 @@ SMODS.Voucher({
 		x = 5,
 		y = 2,
 	},
-	cost = 10,
+	
     
     abn_artist_credits = {
         artist = "0kronix",
@@ -477,7 +493,7 @@ SMODS.Voucher({
 		x = 6,
 		y = 2,
 	},
-	cost = 10,
+	
 	requires = { "v_abn_ink_and_quill" },
     
     abn_artist_credits = {
@@ -488,11 +504,12 @@ SMODS.Voucher({
 SMODS.Voucher({
 	key = "magnet",
 	atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
 	pos = {
 		x = 1,
 		y = 3,
 	},
-	cost = 10,
+	
 })
 
 SMODS.Voucher({
@@ -502,7 +519,7 @@ SMODS.Voucher({
 		x = 2,
 		y = 3,
 	},
-	cost = 10,
+	
 	requires = { "v_abn_magnet" },
 })
 
@@ -513,7 +530,7 @@ SMODS.Voucher({
         x = 3,
         y = 3,
     },
-    cost = 10,
+    
 
     calculate = function(self, card, context)
         if context.setting_blind then
@@ -575,7 +592,7 @@ SMODS.Voucher({
         x = 4,
         y = 3,
     },
-    cost = 10,
+    
     requires = {"v_abn_pattern"},
 
     calculate = function(self, card, context)
@@ -646,11 +663,12 @@ SMODS.Voucher({
 SMODS.Voucher({
     key = "silver_spoon",
     atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
     pos = {
         x = 5,
         y = 3,
     },
-    cost = 10,
+    
     
     redeem = function(self, card)
         G.GAME.silver_spoon_used = false
@@ -692,7 +710,7 @@ SMODS.Voucher({
         x = 6,
         y = 3,
     },
-    cost = 10,
+    
     requires = { "v_abn_silver_spoon" },
     
     redeem = function(self, card)
@@ -729,7 +747,7 @@ SMODS.Voucher({
         x = 1,
         y = 5,
     },
-    cost = 10,
+    
     in_pool = function(self, args)
 		for _, area in ipairs(SMODS.get_card_areas("jokers")) do
 			for __, joker in ipairs(area.cards) do
@@ -750,7 +768,7 @@ SMODS.Voucher({
         x = 0,
         y = 3,
     },
-    cost = 10,
+    
     requires = { "v_abn_empower" },
 
     abn_artist_credits = {
@@ -811,7 +829,7 @@ SMODS.Voucher({
     key = "bios_utility",
     atlas = "NewestiaVouchers",
     pos = {x = 3, y = 0},
-    cost = 10,
+    
     requires = { "v_hieroglyph" },
 	config = {extra = {selection = 2, hand_size = 1, win_ante = 4}},
 	loc_vars = function(self, info_queue, voucher)
@@ -836,7 +854,7 @@ SMODS.Voucher({
     key = "thorn_field",
     atlas = "NewestiaVouchers",
     pos = {x = 7, y = 0},
-    cost = 10,
+    
     requires = { "v_grabber" },
 	config = {extra = {asc = 0.25, hand_min = 5, blind_size = 1.5, win_ante = 1}},
 	loc_vars = function(self, info_queue, voucher)
@@ -864,7 +882,7 @@ SMODS.Voucher({
     key = "out_of_stock",
     atlas = "NewestiaVouchers",
     pos = {x = 6, y = 0},
-    cost = 10,
+    
     requires = { "v_overstock" },
 	config = {extra = {add = 1}},
 	loc_vars = function(self, info_queue, voucher)
@@ -904,7 +922,7 @@ SMODS.Voucher({
     key = "counterfeit_chip",
     atlas = "NewestiaVouchers",
     pos = {x = 0, y = 0},
-    cost = 10,
+    
     requires = { "v_magic_trick" },
 	config = {extra = {blind_size = 1.3}},
 	loc_vars = function(self, info_queue, voucher)
@@ -933,7 +951,7 @@ SMODS.Voucher({
     key = "earth_mover",
     atlas = "NewestiaVouchers",
     pos = {x = 5, y = 0},
-    cost = 10,
+    
     requires = { "v_telescope" },
 	config = {extra = {xmult = 2, xchips = 2, win_ante = 1}},
 	loc_vars = function(self, info_queue, voucher)
@@ -970,7 +988,7 @@ SMODS.Voucher({
     key = "carbon_dating",
     atlas = "NewestiaVouchers",
     pos = {x = 2, y = 0},
-    cost = 10,
+    
     requires = { "v_crystal_ball" },
 	config = {extra = {draw_bonus = 1}},
 	loc_vars = function(self, info_queue, voucher)
@@ -1001,7 +1019,7 @@ SMODS.Voucher({
     key = "carnival_coupon",
     atlas = "NewestiaVouchers",
     pos = {x = 4, y = 0},
-    cost = 10,
+    
     requires = { "v_blank" },
 	config = {extra = {joker_slots = 2, win_ante = 1}},
 	loc_vars = function(self, info_queue, voucher)
@@ -1028,11 +1046,12 @@ SMODS.Voucher({
 SMODS.Voucher({
     key = "masterworks",
     atlas = "AbandoniaVouchers",
+	abn_rarity = 2,
     pos = {
         x = 0,
         y = 4,
     },
-    cost = 10,
+    
     config = {
         extra = {
             set = "None",
@@ -1097,7 +1116,7 @@ SMODS.Voucher({
         x = 7,
         y = 3,
     },
-    cost = 10,
+    
     requires = { "v_abn_masterworks" },
     config = {
         extra = {
@@ -1154,7 +1173,7 @@ SMODS.Voucher({
         x = 2,
         y = 2,
     },
-    cost = 10,
+    
 
 	redeem = function(self, card)
 		G.GAME.abn_underhands_unlocked = true
@@ -2025,6 +2044,7 @@ end
 SMODS.Voucher {
     key = 'perpetuity',
     atlas = 'AbandoniaVouchers',
+	abn_rarity = 2,
     pos = { x = 3, y = 4 },
 
     config = {
@@ -2069,6 +2089,7 @@ SMODS.Voucher {
 SMODS.Voucher {
     key = 'recursion',
     atlas = 'AbandoniaVouchers',
+	abn_rarity = 2,
     pos = { x = 4, y = 4 },
 
     requires = { 'v_abn_perpetuity' },
@@ -2113,7 +2134,7 @@ SMODS.Voucher {
   key = "broken_abacus",
   atlas = "AbandoniaVouchers",
   pos = { x = 5, y = 4 },
-  cost = 10,
+  
   config = { extra = { extra_choices = 1, odds = 4, mayhem = 1 } },
 
   abn_artist_credits = {
@@ -2153,8 +2174,9 @@ SMODS.Voucher {
 SMODS.Voucher {
   key = "calculation_error",
   atlas = "AbandoniaVouchers",
+  abn_rarity = 3,
   pos = { x = 6, y = 4 },
-  cost = 10,
+  
   requires = { "v_abn_broken_abacus" },
   config = { extra = { odds = 6, mayhem = 1 } },
 
@@ -2274,8 +2296,9 @@ end
 SMODS.Voucher {
   key = "portable_generator",
   atlas = "AbandoniaVouchers",
+  abn_rarity = 3,
   pos = { x = 7, y = 4 },
-  cost = 10,
+  
   config = { extra = { odds = 3 } },
 
   abn_artist_credits = {
@@ -2299,7 +2322,7 @@ SMODS.Voucher {
   key = "industrial_generator",
   atlas = "AbandoniaVouchers",
   pos = { x = 0, y = 5 },
-  cost = 10,
+  
   requires = { "v_abn_portable_generator" },
   config = { extra = {} },
 
@@ -2314,22 +2337,32 @@ SMODS.Voucher {
 }
 
 SMODS.Voucher {
-  key = "ace_relic",
-  atlas = "AbandoniaVouchers",
-  pos = { x = 5, y = 5 },
-  cost = 10,
-  config = { extra = {} },
+    key = "ace_relic",
+    atlas = "AbandoniaVouchers",
+    abn_rarity = 2,
+    pos = { x = 5, y = 5 },
 
-  abn_artist_credits = {
-    artist = "NiceCream"
-  },
+    config = { extra = {} },
+
+    in_pool = function(self, args)
+        for _, card in ipairs(G.playing_cards or {}) do
+            if SMODS.has_enhancement(card, "m_stone") then
+                return true
+            end
+        end
+        return false
+    end,
+
+    abn_artist_credits = {
+        artist = "NiceCream"
+    },
 }
 
 SMODS.Voucher {
   key = "antiquity_suits",
   atlas = "AbandoniaVouchers",
   pos = { x = 6, y = 5 },
-  cost = 10,
+  
   requires = { "v_abn_ace_relic" },
   config = { extra = { chips = 10, mult = 4 } },
 
@@ -2355,7 +2388,7 @@ SMODS.Voucher {
   key = "ether_lightning",
   atlas = "AbandoniaVouchers",
   pos = { x = 0, y = 6 },
-  cost = 10,
+  
   config = { extra = { chance_bonus = 2 } },
 
   loc_vars = function(self, info_queue, card)
@@ -2377,7 +2410,7 @@ SMODS.Voucher {
   key = "ether_storm",
   atlas = "AbandoniaVouchers",
   pos = { x = 1, y = 6 },
-  cost = 10,
+  
   requires = { "v_abn_ether_lightning" },
   config = { extra = {} },
 
@@ -2407,8 +2440,9 @@ SMODS.Voucher {
 SMODS.Voucher {
   key = 'sign_in_blood',
   atlas = "AbandoniaVouchers",
+  abn_rarity = 2,
   pos = { x = 4, y = 5 },
-  cost = 10,
+  
 
   in_pool = function(self, args)
     for used_key, _ in pairs(G.GAME.consumeable_usage or {}) do
@@ -2429,7 +2463,7 @@ SMODS.Voucher({
     key = "outergod_sign",
     atlas = "AbandoniaVouchers",
     pos = { x = 7, y = 5 },
-    cost = 10,
+    
     requires = { "v_abn_sign_in_blood" },
 
     calculate = function(self, card, context)
