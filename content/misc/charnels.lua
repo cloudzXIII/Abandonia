@@ -19,7 +19,10 @@ SMODS.Consumable {
   pos = { x = 4, y = 0 },
   hidden = true,
   soul_set = 'Spectral',
-  soul_rate = 0.03,
+  soul_rate = 0.003,
+  in_pool = function(self, args)
+    return next(SMODS.find_card('v_abn_sign_in_blood')) ~= nil
+  end,
 
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_abn_fossil
@@ -128,7 +131,10 @@ SMODS.Consumable {
   pos = { x = 5, y = 0 },
   hidden = true,
   soul_set = 'Spectral',
-  soul_rate = 0.03,
+  soul_rate = 0.003,
+  in_pool = function(self, args)
+    return next(SMODS.find_card('v_abn_sign_in_blood')) ~= nil
+  end,
 
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_abn_mountain 
@@ -250,7 +256,10 @@ SMODS.Consumable {
   pos = { x = 6, y = 0 },
   hidden = true,
   soul_set = 'Spectral',
-  soul_rate = 0.03,
+  soul_rate = 0.003,
+  in_pool = function(self, args)
+    return next(SMODS.find_card('v_abn_sign_in_blood')) ~= nil
+  end,
 
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_bright
@@ -398,7 +407,10 @@ SMODS.Consumable {
   pos = { x = 7, y = 0 },
   hidden = true,
   soul_set = 'Spectral',
-  soul_rate = 0.03,
+  soul_rate = 0.003,
+  in_pool = function(self, args)
+    return next(SMODS.find_card('v_abn_sign_in_blood')) ~= nil
+  end,
 
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_abn_mercurial
@@ -497,7 +509,10 @@ SMODS.Consumable {
   pos = { x = 8, y = 0 },
   hidden = true,
   soul_set = 'Spectral',
-  soul_rate = 0.03,
+  soul_rate = 0.003,
+  in_pool = function(self, args)
+    return next(SMODS.find_card('v_abn_sign_in_blood')) ~= nil
+  end,
 
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_SEALS.abn_skyblue
@@ -598,7 +613,10 @@ SMODS.Consumable {
   pos = { x = 9, y = 0 }, 
   hidden = true,
   soul_set = 'Spectral',
-  soul_rate = 0.03,
+  soul_rate = 0.003,
+  in_pool = function(self, args)
+    return next(SMODS.find_card('v_abn_sign_in_blood')) ~= nil
+  end,
 
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_abn_kintsugi 
@@ -699,7 +717,10 @@ SMODS.Consumable {
   pos = { x = 0, y = 0 },
   hidden = true,
   soul_set = 'Spectral',
-  soul_rate = 0.03,
+  soul_rate = 0.003,
+  in_pool = function(self, args)
+    return next(SMODS.find_card('v_abn_sign_in_blood')) ~= nil
+  end,
 
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_glass
@@ -777,7 +798,10 @@ SMODS.Consumable {
   pos = { x = 1, y = 0 },
   hidden = true,
   soul_set = 'Spectral',
-  soul_rate = 0.03,
+  soul_rate = 0.003,
+  in_pool = function(self, args)
+    return next(SMODS.find_card('v_abn_sign_in_blood')) ~= nil
+  end,
 
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = { key = "abn_flipped_card", set = "Other" }
@@ -861,7 +885,10 @@ SMODS.Consumable {
   pos = { x = 2, y = 0 },
   hidden = true,
   soul_set = 'Spectral',
-  soul_rate = 0.03,
+  soul_rate = 0.003,
+  in_pool = function(self, args)
+    return next(SMODS.find_card('v_abn_sign_in_blood')) ~= nil
+  end,
 
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_abn_infra
@@ -963,7 +990,10 @@ SMODS.Consumable {
   pos = { x = 3, y = 0 },
   hidden = true,
   soul_set = 'Spectral',
-  soul_rate = 0.03,
+  soul_rate = 0.003,
+  in_pool = function(self, args)
+    return next(SMODS.find_card('v_abn_sign_in_blood')) ~= nil
+  end,
 
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_SEALS.abn_duality
@@ -1052,5 +1082,245 @@ SMODS.Consumable {
   
   abn_artist_credits = {
     artist = "LittleSamu",
+  },
+}
+
+SMODS.Consumable {
+  key = 'white_hole',
+  set = 'charnel',
+  atlas = "AbandoniaCharnelSpectrals",
+  pos = { x = 6, y = 1 },
+  hidden = true,
+  soul_set = 'Spectral',
+  soul_rate = 0.003,
+  in_pool = function(self, args)
+    return next(SMODS.find_card('v_abn_sign_in_blood')) ~= nil
+  end,
+
+  loc_vars = function(self, info_queue, card)
+    local jokers = G.jokers and #G.jokers.cards or 0
+    info_queue[#info_queue + 1] = G.P_CENTERS.m_abn_hot_iron
+    info_queue[#info_queue + 1] = G.P_SEALS.abn_orange
+    info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_vintage
+    info_queue[#info_queue + 1] = { key = 'abn_stk_papermache', set = 'Other', vars = { 1.5, 1.5 } }
+    return { vars = { jokers } }
+  end,
+
+  can_use = function(self, card)
+    return true
+  end,
+
+  use = function(self, card, area, copier)
+    local levels = G.jokers and #G.jokers.cards or 0
+    local targets = {}
+    for _, playing_card in ipairs(G.hand.cards) do
+      targets[#targets + 1] = playing_card
+    end
+
+    if levels > 0 then
+      update_hand_text({ sound = 'button', volume = 0.7, pitch = 0.8, delay = 0.3 },
+        { handname = localize('k_all_hands'), chips = '...', mult = '...', level = '' })
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.2,
+        func = function()
+          play_sound('tarot1')
+          card:juice_up(0.8, 0.5)
+          G.TAROT_INTERRUPT_PULSE = true
+          return true
+        end
+      }))
+      update_hand_text({ delay = 0 }, { mult = '+', StatusText = true })
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.9,
+        func = function()
+          play_sound('tarot1')
+          card:juice_up(0.8, 0.5)
+          return true
+        end
+      }))
+      update_hand_text({ delay = 0 }, { chips = '+', StatusText = true })
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.9,
+        func = function()
+          play_sound('tarot1')
+          card:juice_up(0.8, 0.5)
+          G.TAROT_INTERRUPT_PULSE = nil
+          return true
+        end
+      }))
+      update_hand_text({ sound = 'button', volume = 0.7, pitch = 0.9, delay = 0 }, { level = '+' .. levels })
+      delay(1.3)
+      for hand_key, _ in pairs(G.GAME.hands) do
+        level_up_hand(card, hand_key, true, levels)
+      end
+      update_hand_text({ sound = 'button', volume = 0.7, pitch = 1.1, delay = 0 },
+        { mult = 0, chips = 0, handname = '', level = '' })
+    end
+
+    for i, target in ipairs(targets) do
+      local percent = 1.15 - (i - 0.999) / (#targets - 0.998) * 0.3
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.15,
+        func = function()
+          target:flip()
+          play_sound('card1', percent)
+          target:juice_up(0.3, 0.3)
+          return true
+        end
+      }))
+    end
+    delay(0.2)
+
+    for _, target in ipairs(targets) do
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.1,
+        func = function()
+          target:set_ability(G.P_CENTERS.m_abn_hot_iron, nil, true)
+          target:set_seal('abn_orange', nil, true)
+          return true
+        end
+      }))
+    end
+
+    for i, target in ipairs(targets) do
+      local percent = 0.85 + (i - 0.999) / (#targets - 0.998) * 0.3
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.15,
+        func = function()
+          target:flip()
+          play_sound('tarot2', percent, 0.6)
+          target:juice_up(0.3, 0.3)
+          return true
+        end
+      }))
+    end
+    delay(0.3)
+
+    for _, joker in ipairs(G.jokers.cards) do
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.2,
+        func = function()
+          joker:set_edition('e_abn_vintage', true, true)
+          joker:add_sticker("abn_stk_papermache", true)
+          play_sound('card1')
+          joker:juice_up(0.5, 0.5)
+          return true
+        end
+      }))
+    end
+    delay(0.5)
+  end,
+  
+  abn_artist_credits = {
+    artist = "LittleSamu",
+  },
+}
+
+SMODS.Consumable {
+  key = 'cross',
+  set = 'charnel',
+  atlas = "AbandoniaCharnelSpectrals",
+  pos = { x = 0, y = 1 },
+  hidden = true,
+  soul_set = 'Spectral',
+  soul_rate = 0.003,
+  in_pool = function(self, args)
+    return next(SMODS.find_card('v_abn_sign_in_blood')) ~= nil
+  end,
+
+  loc_vars = function(self, info_queue, card)
+    info_queue[#info_queue + 1] = G.P_CENTERS.m_abn_teatag
+    info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_gloss
+    info_queue[#info_queue + 1] = { key = 'abn_stk_bramble', set = 'Other' }
+    return { vars = {} }
+  end,
+
+  can_use = function(self, card)
+    if G.jokers and #G.jokers.cards > 0 then return true end
+    return G.hand and G.hand.cards and #G.hand.cards > 0
+  end,
+
+  use = function(self, card, area, copier)
+    local targets = {}
+    for _, playing_card in ipairs(G.hand.cards) do
+      targets[#targets + 1] = playing_card
+    end
+
+    G.E_MANAGER:add_event(Event({
+      trigger = 'after',
+      delay = 0.4,
+      func = function()
+        play_sound('tarot1')
+        card:juice_up(0.3, 0.5)
+        return true
+      end
+    }))
+
+    for i, target in ipairs(targets) do
+      local percent = 1.15 - (i - 0.999) / (#targets - 0.998) * 0.3
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.15,
+        func = function()
+          target:flip()
+          play_sound('card1', percent)
+          target:juice_up(0.3, 0.3)
+          return true
+        end
+      }))
+    end
+    delay(0.2)
+
+    for _, target in ipairs(targets) do
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.1,
+        func = function()
+          target:set_ability(G.P_CENTERS.m_abn_teatag, nil, true)
+          target:set_edition('e_abn_gloss', true, true)
+          return true
+        end
+      }))
+    end
+
+    for i, target in ipairs(targets) do
+      local percent = 0.85 + (i - 0.999) / (#targets - 0.998) * 0.3
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.15,
+        func = function()
+          target:flip()
+          play_sound('tarot2', percent, 0.6)
+          target:juice_up(0.3, 0.3)
+          return true
+        end
+      }))
+    end
+    delay(0.3)
+
+    for _, joker in ipairs(G.jokers.cards) do
+      G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.2,
+        func = function()
+          joker:add_sticker("abn_stk_bramble", true)
+          play_sound('card1')
+          joker:juice_up(0.5, 0.5)
+          return true
+        end
+      }))
+    end
+    delay(0.5)
+  end,
+
+  abn_artist_credits = {
+    artist = "Baggute",
   },
 }

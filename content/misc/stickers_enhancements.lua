@@ -1237,6 +1237,59 @@ ABN.EnhSticker {
   end,
 }
 
+ABN.EnhSticker {
+  key = 'stk_papermache',
+  atlas = "AbandoniaStickers",
+  pos = { x = 3, y = 21 },
+  badge_colour = HEX("f4e7c9"),
+
+  loc_vars = function(self, info_queue, card)
+    return { vars = { self.config.extra.xchips, self.config.extra.xmult } }
+  end,
+  config = {
+    extra = {
+      xchips = 1.5,
+      xmult = 1.5,
+    }
+  },
+
+  calculate = function(self, card, context)
+    if context.individual and context.cardarea == G.play and ABN.is_even(context.other_card) then
+      return {
+        xmult = self.config.extra.xmult,
+        message_card = context.other_card,
+      }
+    end
+    if context.individual and context.cardarea == 'unscored' and ABN.is_odd(context.other_card) then
+      return {
+        xchips = self.config.extra.xchips,
+        message_card = context.other_card,
+      }
+    end
+  end,
+}
+
+ABN.EnhSticker {
+  key = 'stk_bramble',
+  atlas = "AbandoniaStickers",
+  pos = { x = 3, y = 22 },
+  badge_colour = HEX("be9b63"),
+
+  calculate = function(self, card, context)
+    local is_modded = card.config.center.mod ~= nil
+
+    if not is_modded then
+      if context.debuff_hand then
+        return { prevent_debuff = true }
+      end
+    else
+      if context.before and context.scoring_name then
+        SMODS.smart_level_up_hand(card, context.scoring_name, nil, 1)
+      end
+    end
+  end,
+}
+
 
 
 
@@ -1363,5 +1416,9 @@ ABN.enh_stickers_vars = {
   abn_stk_discontinued = SMODS.Stickers["abn_stk_discontinued"] and {
     SMODS.Stickers["abn_stk_discontinued"].config.extra.chips,
     SMODS.Stickers["abn_stk_discontinued"].config.extra.asc,
+  },
+  abn_stk_papermache = SMODS.Stickers["abn_stk_papermache"] and {
+	SMODS.Stickers["abn_stk_papermache"].config.extra.xchips,
+	SMODS.Stickers["abn_stk_papermache"].config.extra.xmult,
   },
 }

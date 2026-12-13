@@ -2403,3 +2403,102 @@ SMODS.Voucher {
     artist = "Omicra"
   },
 }
+
+SMODS.Voucher {
+  key = 'sign_in_blood',
+  atlas = "AbandoniaVouchers",
+  pos = { x = 4, y = 5 },
+  cost = 10,
+
+  in_pool = function(self, args)
+    for used_key, _ in pairs(G.GAME.consumeable_usage or {}) do
+      local center = G.P_CENTERS[used_key]
+      if center and center.set == 'Spectral' and not center.mod then
+        return true
+      end
+    end
+    return false
+  end,
+
+  abn_artist_credits = {
+    artist = "b3nch",
+  },
+}
+
+SMODS.Voucher({
+    key = "outergod_sign",
+    atlas = "AbandoniaVouchers",
+    pos = { x = 7, y = 5 },
+    cost = 10,
+    requires = { "v_abn_sign_in_blood" },
+
+    calculate = function(self, card, context)
+        if context.using_consumeable and context.consumeable
+            and context.consumeable.config and context.consumeable.config.center then
+
+            local spectral_to_create = {
+                c_sigil = "c_abn_paradox",
+                c_trance = "c_abn_hypnosis",
+                c_hex = "c_abn_exorcism",
+                c_ectoplasm = "c_abn_soul_shift",
+                c_familiar = "c_abn_conspire",
+                c_ouija = "c_abn_fateseal",
+                c_talisman = "c_abn_syncretism",
+                c_grim = "c_abn_adapt",
+                c_incantation = "c_abn_evoke",
+                c_ankh = "c_abn_wither",
+				c_black_hole = "c_abn_white_hole",
+				c_wraith = "c_abn_cross",
+            }
+
+            local used_key = context.consumeable.config.center.key
+            local create_key = spectral_to_create[used_key]
+
+            if create_key then
+                if pseudorandom("outergod_sign") < G.GAME.probabilities.normal / 7 then
+                    if #G.consumeables.cards + G.GAME.consumeable_buffer
+                        < G.consumeables.config.card_limit then
+
+                        G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+
+                        G.E_MANAGER:add_event(Event({
+                            trigger = "after",
+                            delay = 0.4,
+                            func = function()
+                                local new_card = create_card(
+                                    "Spectral",
+                                    G.consumeables,
+                                    nil,
+                                    nil,
+                                    nil,
+                                    nil,
+                                    create_key,
+                                    "outergod_sign"
+                                )
+
+                                new_card:add_to_deck()
+                                G.consumeables:emplace(new_card)
+
+                                G.GAME.consumeable_buffer = G.GAME.consumeable_buffer - 1
+                                return true
+                            end
+                        }))
+                    end
+                else
+                    card_eval_status_text(
+                        context.consumeable,
+                        "extra",
+                        nil,
+                        nil,
+                        nil,
+                        { message = localize('k_nope_ex'), colour = G.C.SECONDARY_SET.Tarot }
+                    )
+                end
+            end
+        end
+    end,
+
+    abn_artist_credits = {
+        artist = "b3nch",
+    },
+})
