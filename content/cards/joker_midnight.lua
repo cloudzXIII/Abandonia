@@ -2,25 +2,19 @@ SMODS.Joker {
   key = 'joker_midnight',
 
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_sunscourge
-
+    if not card.edition or card.edition.key ~= card.ability.extra.edition then
+      info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.extra.edition]
+    end
     info_queue[#info_queue + 1] = ABN.suit_shade_tooltip("light")
     local tally = 0
-    if G.playing_cards then
-      for _, c in ipairs(G.playing_cards) do
-        if c.edition and c.edition.key == "e_abn_sunscourge" then tally = tally + 1 end
-      end
-    end
-    if G.jokers and G.jokers.cards then
-      for _, c in ipairs(G.jokers.cards) do
-        if c.edition and c.edition.key == "e_abn_sunscourge" then tally = tally + 1 end
-      end
+    for _, c in ipairs(G.playing_cards or {}) do
+      if c.edition and c.edition.key == card.ability.extra.edition then tally = tally + 1 end
     end
     return {
       vars = {
-        card.ability.extra.mult,
-        card.ability.extra.mult * tally,
-        localize({ type = 'name_text', key = "e_abn_sunscourge", set = "Edition" })
+        card.ability.extra.asc,
+        card.ability.extra.asc * tally,
+        localize({ type = 'name_text', key = card.ability.extra.edition, set = "Edition" })
       }
     }
   end,
@@ -34,30 +28,27 @@ SMODS.Joker {
 
   config = {
     extra = {
-      mult = 10
+      asc = 0.05,
+      edition = "e_abn_sunscourge"
     },
   },
   calculate = function(self, card, context)
-    if context.debuff_card and ABN.is_light(context.debuff_card) then
+    if context.debuff_card and ABN.is_light(context.debuff_card, true) and not context.blueprint then
       return { debuff = true }
     end
-    if context.setting_blind then
-      local joker = G.jokers.cards[1]
-      if not joker.edition then
-        card:juice_up()
-        joker:set_edition("e_abn_sunscourge", true)
+    if context.first_hand_drawn and context.hand_drawn[1] and not context.blueprint then
+      if not context.hand_drawn[1].edition then
+        context.hand_drawn[1]:juice_up()
+        context.hand_drawn[1]:set_edition(card.ability.extra.edition, true)
       end
     end
     if context.joker_main then
       local tally = 0
       for _, c in ipairs(G.playing_cards) do
-        if c.edition and c.edition.key == "e_abn_sunscourge" then tally = tally + 1 end
-      end
-      for _, c in ipairs(G.jokers.cards) do
-        if c.edition and c.edition.key == "e_abn_sunscourge" then tally = tally + 1 end
+        if c.edition and c.edition.key == card.ability.extra.edition then tally = tally + 1 end
       end
       return {
-        mult = card.ability.extra.mult * tally
+        asc = card.ability.extra.asc * tally
       }
     end
   end,

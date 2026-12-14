@@ -2,8 +2,14 @@ SMODS.Joker {
   key = 'maxwell_joker',
 
   loc_vars = function(self, info_queue, card)
-    info_queue[#info_queue + 1] = G.P_CENTERS.e_foil
-    return { vars = { card.ability.extra.x_chips, localize({ type = 'name_text', key = "e_foil", set = "Edition" }) } }
+    if not card.edition or card.edition.key ~= card.ability.extra.edition then
+      info_queue[#info_queue + 1] = G.P_CENTERS[card.ability.extra.edition]
+    end
+    return { vars = {
+      card.ability.extra.xmult,
+      localize({ type = 'name_text', key = card.ability.extra.edition, set = "Edition" }),
+      card.ability.extra.asc
+    }}
   end,
 
   rarity = 3,
@@ -13,34 +19,30 @@ SMODS.Joker {
   discovered = false,
   blueprint_compat = true,
 
-  config = { extra = { x_chips = 2 } },
+  config = { extra = { xmult = 3.5, asc = 0.25, edition = "e_foil" } },
 
   calculate = function(self, card, context)
-    if context.other_joker and context.other_joker.edition and context.other_joker.edition.polychrome == true and card ~= context.other_joker
-    then
-      G.E_MANAGER:add_event(Event({
-        func = function()
-          context.other_joker:juice_up(0.5, 0.5)
-          return true
-        end,
-      }))
+    if context.other_joker and context.other_joker.edition and context.other_joker.edition.key == card.ability.extra.edition and card ~= context.other_joker then
       return {
-        x_chips = card.ability.extra.x_chips
+        asc = card.edition and card.edition.key == card.ability.extra.edition and card.ability.extra.asc,
+        xmult = card.ability.extra.xmult,
+        message_card = context.other_joker
       }
     end
-    if context.individual and context.cardarea == G.play then
-      if context.other_card.edition and context.other_card.edition.key == "e_foil" then
-        return {
-          x_chips = card.ability.extra.x_chips
-        }
-      end
+    if context.individual and context.cardarea == G.play and context.other_card.edition and context.other_card.edition.key == card.ability.extra.edition then
+      return {
+        asc = card.edition and card.edition.key == card.ability.extra.edition and card.ability.extra.asc,
+        xmult = card.ability.extra.xmult,
+        message_card = context.other_card
+      }
     end
   end,
   in_pool = function(self, args)
-    for _, joker in ipairs(G.jokers and G.jokers.cards or {}) do
-      if joker.edition and joker.edition.key == "e_foil" then
-        return true
-      end
+    if ABN.all_jokers(function(joker)
+      if joker.edition and joker.edition.key == self.config.extra.edition then return end
+    end) then return true end
+    for _, card in ipairs(G.playing_cards or {}) do
+      if card.edition and card.edition.key == self.config.extra.edition then return true end
     end
     return false
   end,

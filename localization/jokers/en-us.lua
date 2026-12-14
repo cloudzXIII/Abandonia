@@ -5362,17 +5362,16 @@ return {
         name = "Joker by Midnight",
         text = {
           {
-            "Debuff all {C:diamonds}Light Suits{}"
-          },
-          { "When {C:attention}Blind{} is selected,",
-            "add {C:dark_edition}#3#{} to",
-            "leftmost Joker"
+            "Debuff all {C:diamonds}Light Suits"
           },
           {
-            "Gives {C:mult}+#1#{} Mult for",
-            "each {C:dark_edition}#3#{} Joker or",
-            "card in your {C:attention}full deck{}",
-            "{C:inactive}(Currently {C:mult}+#2#{C:inactive} Mult)",
+            "When {C:attention}Blind{} is selected, add",
+            "{C:dark_edition}#3#{} to the {C:attention}first{} drawn card",
+          },
+          {
+            "Gives {C:gold}+#1#{} Ascension Power for each",
+            "{C:dark_edition}#3#{} card in your {C:attention}full deck",
+            "{C:inactive}(Currently {C:gold}+#2#{C:inactive} Ascension Power)",
           }
         }
       },
@@ -6361,8 +6360,16 @@ return {
       j_abn_maxwell_joker = {
         name = "Maxwell Joker",
         text = {
-          "{C:dark_edition}#2#{} cards and",
-          "Jokers give {X:chips,C:white}X#1#{} Chips"
+          {
+            "Other {C:dark_edition}#2#{} playing cards",
+            "and jokers give {X:mult,C:white}X#1#{} Mult"
+          },
+          {
+            "If this joker is {C:dark_edition}#2#{},",
+            "other {C:dark_edition}#2#{} playing cards",
+            "and jokers also give",
+            "{C:gold}+#3#{} Ascension Power"
+          },
         }
       },
 
@@ -10361,8 +10368,16 @@ return {
       j_abn_xenon_joker = {
         name = "Xenon Joker",
         text = {
-          "{C:dark_edition}#2#{} cards",
-          "and Jokers give {X:mult,C:white}X#1#{} Mult"
+          {
+            "Other {C:dark_edition}#2#{} playing cards",
+            "and jokers give {X:chips,C:white}X#1#{} Chips"
+          },
+          {
+            "If this joker is {C:dark_edition}#2#{},",
+            "other {C:dark_edition}#2#{} playing cards",
+            "and jokers also give",
+            "{C:gold}+#3#{} Ascension Power"
+          },
         }
       },
 
