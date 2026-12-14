@@ -72,6 +72,39 @@ local function failure_sound()
     }))
 end
 
+local card_cost_ref = Card.set_cost_value
+function Card:set_cost_value()
+	card_cost_ref(self)
+	if G.GAME.abn_agonizing_vouchers and self.ability.set == "Voucher" then
+		self.cost = self.cost + 2 * G.GAME.abn_agonizing_vouchers
+	end
+	if G.GAME.modifiers.Revolting and self.ability.set == "Joker" and self.area == G.shop_jokers and not self.config.center.original_mod then
+		local mod_joker_count = ABN.count_jokers(function(card)
+			return card.config.center.original_mod
+		end)
+		self.cost = self.cost + mod_joker_count * 2
+	end
+	if G.GAME.modifiers.Unendurable and self.ability.consumeable then
+		self.cost = self.cost + ABN.count_jokers() * 2
+	end
+	self.cost = (self.cost + (G.GAME.abn_honor_inflation or 0)) * (G.GAME.abn_baneful_inflation or 1)
+end
+
+local old_blind_amount = Spectrallib.get_blind_amount
+function Spectrallib.get_blind_amount(blind_proto, blind, base)
+	local amount = old_blind_amount(blind_proto, blind, base)
+
+	if G.GAME.modifiers.Vile and G.GAME.abn_newestia then
+		amount = amount * 3
+	end
+
+	if G.GAME.modifiers.Heinous and blind_proto.big then
+		amount = amount * 4
+	end
+
+	return amount
+end
+
 --- STAKES DEFINITIONS ---
 
 SMODS.Stake({
@@ -92,15 +125,6 @@ SMODS.Stake({
         end
 	end
 })
-
-local card_cost_ref = Card.set_cost_value
-function Card:set_cost_value()
-	card_cost_ref(self)
-	if G.GAME.modifiers.Unendurable and self.ability.consumeable then
-		self.cost = self.cost + ABN.count_jokers() * 2
-	end
-	self.cost = (self.cost + (G.GAME.abn_honor_inflation or 0)) * (G.GAME.abn_baneful_inflation or 1)
-end
 
 SMODS.Stake({
     key = "menacing",
@@ -478,6 +502,15 @@ SMODS.Stake({
         G.GAME.win_ante = math.max(G.GAME.win_ante, 21)
         G.GAME.modifiers.Agonizing = true
     end,
+
+	calculate = function(self, context)
+		if context.buying_card and context.card.ability.set == "Voucher" then
+			G.GAME.abn_agonizing_vouchers = (G.GAME.abn_agonizing_vouchers or 0) + 1
+			for _, c in ipairs(G.shop_vouchers.cards) do
+				c:set_cost()
+			end
+		end
+	end
 })
 
 SMODS.Stake({
@@ -496,6 +529,15 @@ SMODS.Stake({
     end,
 })
 
+local old_blind_disable = Blind.disable
+function Blind:disable()
+	if G.GAME.modifiers.Deplorable then
+		SMODS.calculate_effect({message = localize("k_nope_ex")}, self)
+	else
+		return old_blind_disable(self)
+	end
+end
+
 SMODS.Stake({
     key = "vile",
     applied_stakes = { "abn_deplorable" },
@@ -510,6 +552,14 @@ SMODS.Stake({
         G.GAME.win_ante = math.max(G.GAME.win_ante, 23)
         G.GAME.modifiers.Vile = true
     end,
+
+	calculate = function(self, context)
+		if context.setting_blind and G.GAME.abn_newestia then
+			G.GAME.blind.chips = G.GAME.blind.chips * 3
+    		G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+			G.GAME.blind:set_text()
+		end
+	end
 })
 
 SMODS.Stake({
@@ -542,6 +592,14 @@ SMODS.Stake({
         G.GAME.win_ante = math.max(G.GAME.win_ante, 25)
         G.GAME.modifiers.Heinous = true
     end,
+
+	calculate = function(self, context)
+		if context.setting_blind and G.GAME.blind.config.blind.big then
+			G.GAME.blind.chips = G.GAME.blind.chips * 4
+    		G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+			G.GAME.blind:set_text()
+		end
+	end
 })
 
 SMODS.Stake({
@@ -558,6 +616,17 @@ SMODS.Stake({
         G.GAME.win_ante = math.max(G.GAME.win_ante, 26)
         G.GAME.modifiers.Abhorent = true
     end,
+
+	calculate = function(self, context)
+		if context.pre_discard and G.GAME.current_round.discards_used <= 0 then
+			local mod_joker_count = ABN.count_jokers(function(card)
+				return card.config.center.original_mod
+			end)
+			if mod_joker_count > 0 then
+				return {dollars = -2 * mod_joker_count}
+			end
+		end
+	end
 })
 
 SMODS.Stake({
@@ -574,6 +643,17 @@ SMODS.Stake({
         G.GAME.win_ante = math.max(G.GAME.win_ante, 27)
         G.GAME.modifiers.Bloodcurdling = true
     end,
+
+	calculate = function(self, context)
+		if context.before and G.GAME.current_round.hands_played <= 0 then
+			local mod_joker_count = ABN.count_jokers(function(card)
+				return card.config.center.original_mod
+			end)
+			if mod_joker_count > 0 then
+				return {dollars = -2 * mod_joker_count}
+			end
+		end
+	end
 })
 
 SMODS.Stake({
@@ -590,6 +670,12 @@ SMODS.Stake({
         G.GAME.win_ante = math.max(G.GAME.win_ante, 28)
         G.GAME.modifiers.Repulsive = true
     end,
+
+	calculate = function(self, context)
+		if (context.card_added or context.modify_shop_card or context.modify_booster_card) and context.card.ability and context.card.ability.set == "Joker" and not context.card.config.center.original_mod then
+			context.card:add_sticker("abn_fragile", true)
+		end
+	end
 })
 
 SMODS.Stake({
@@ -606,4 +692,15 @@ SMODS.Stake({
         G.GAME.win_ante = math.max(G.GAME.win_ante, 29)
         G.GAME.modifiers.Hazard = true
     end,
+
+	calculate = function(self, context)
+		if context.after and SMODS.last_hand_oneshot then
+			G.E_MANAGER:add_event(Event({
+				func = function()
+					G.GAME.win_ante = G.GAME.win_ante + 1
+					return true
+				end
+			}))
+		end
+	end
 })
