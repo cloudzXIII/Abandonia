@@ -1016,14 +1016,7 @@ SMODS.Back {
         if context.end_of_round and context.main_eval and G.GAME.blind and G.GAME.blind.boss then
             G.E_MANAGER:add_event(Event({
                 func = function()
-                    local pool = {}
-                    for tag_key, tag_center in pairs(G.P_TAGS) do
-                        if tag_center.atlas == G.P_TAGS["tag_abn_common_malice"].atlas then
-                            table.insert(pool, tag_key)
-                        end
-                    end
-                    table.sort(pool)
-                    add_tag({key = pseudorandom_element(pool, 'abn_branded_deck')})
+                    add_tag({key = pseudorandom_element(ABN.MaliciousTagPool, 'abn_branded_deck')})
                     play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
                     return true
                 end
