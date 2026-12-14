@@ -1023,7 +1023,7 @@ SMODS.Back {
                         end
                     end
                     table.sort(pool)
-                    add_tag(Tag(pseudorandom_element(pool, pseudoseed('abn_branded_deck'))))
+                    add_tag({key = pseudorandom_element(pool, 'abn_branded_deck')})
                     play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
                     return true
                 end
@@ -1084,8 +1084,8 @@ SMODS.Back {
                     end
                     table.sort(malicious_pool)
                     table.sort(hazard_pool)
-                    add_tag(Tag(pseudorandom_element(malicious_pool, pseudoseed('abn_oxygen_bill_malicious'))))
-                    add_tag(Tag(pseudorandom_element(hazard_pool, pseudoseed('abn_oxygen_bill_hazard'))))
+					add_tag({key = pseudorandom_element(malicious_pool, 'abn_oxygen_bill_malicious')})
+					add_tag({key = pseudorandom_element(hazard_pool, 'abn_oxygen_bill_hazard')})
                     play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
                     return true
                 end
