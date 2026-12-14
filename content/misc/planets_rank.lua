@@ -120,10 +120,17 @@ for _, def in ipairs(ABN.rank_planets) do
 
     in_pool = function(self, args)
       local rate = G.GAME.abn and G.GAME.abn.rank_planet_rate or 0.7
-      if pseudorandom("seed") > rate then
-        return true
+      if pseudorandom("abn_rank_planet_spawnrate") <= rate then
+        return false
       end
+      for _, card in ipairs(G.playing_cards) do
+        if not SMODS.has_no_rank(card) and card.base.value == self.config.rank then
+          return true
+        end
+      end
+      return false
     end,
+
     dependencies = def.crossmod and {
       def.crossmod
     } or nil,
