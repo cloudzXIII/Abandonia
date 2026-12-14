@@ -1,10 +1,7 @@
 --#region Setup
 G.FUNCS.abn_hazard_tags = function(e)
-  if G.GAME.abn_hazard_tag_tab then
-    G.GAME.abn_hazard_tag_tab = false
-  else
-    G.GAME.abn_hazard_tag_tab = true
-  end
+  G.GAME.abn_hazard_tag_tab = not G.GAME.abn_hazard_tag_tab
+  G.GAME.abn_malicious_tag_tab = false
 end
 
 local abn_game_init_game_object_ref = Game.init_game_object
@@ -1523,7 +1520,7 @@ SMODS.Tag {
   config = { hazard = true, skip_bonus = 10 },
   
   loc_vars = function(self, info_queue, tag)
-	return { vars = {tag.config.skip_bonus, tag.config.skip_bonus * ((G.GAME.skips or 0) + 1) } }
+	return { vars = {tag.config.skip_bonus, tag.config.skip_bonus * (G.GAME.skips or 0) } }
   end,
   
   apply = function(self, tag, context)

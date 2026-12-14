@@ -1072,17 +1072,13 @@ SMODS.Back {
         if context.setting_blind and G.GAME.blind and G.GAME.blind.boss then
             G.E_MANAGER:add_event(Event({
                 func = function()
-                    local malicious_pool = {}
+                    local malicious_pool = ABN.MaliciousTagPool
                     local hazard_pool = {}
                     for tag_key, tag_center in pairs(G.P_TAGS) do
-                        if tag_center.atlas == G.P_TAGS["tag_abn_common_malice"].atlas then
-                            table.insert(malicious_pool, tag_key)
-                        end
                         if tag_center.config and tag_center.config.hazard then
                             table.insert(hazard_pool, tag_key)
                         end
                     end
-                    table.sort(malicious_pool)
                     table.sort(hazard_pool)
 					add_tag({key = pseudorandom_element(malicious_pool, 'abn_oxygen_bill_malicious')})
 					add_tag({key = pseudorandom_element(hazard_pool, 'abn_oxygen_bill_hazard')})

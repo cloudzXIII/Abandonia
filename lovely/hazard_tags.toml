@@ -16,13 +16,18 @@ payload = '''
 for i = #tag_tab, 1, -1 do
     local v = tag_tab[i]
     local is_hazard = v.config and v.config.hazard
+	local is_malicious = v.abn_malicious_tag
 
     if G.GAME.abn_hazard_tag_tab then
         if not is_hazard then
             table.remove(tag_tab, i)
         end
+    elseif G.GAME.abn_malicious_tag_tab then
+        if not is_malicious then
+            table.remove(tag_tab, i)
+        end
     else
-        if is_hazard then
+        if is_hazard or is_malicious then
             table.remove(tag_tab, i)
         end
     end
@@ -53,9 +58,14 @@ pattern = '''
 position = "after"
 payload = '''
 {n=G.UIT.R, config={align = "cm", r = 0.1, w = 0.2, minh = 0.9, hover = true, colour = HEX("8f3131"), button = "abn_hazard_tags", shadow = true, focus_args = {nav = 'wide', snap_to = true}}, nodes={
-{n=G.UIT.R, config={align = "cm", padding = 0, no_fill = true, maxw = 4.8}, nodes={
-{n=G.UIT.T, config={text = localize('abn_hazard_tags'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT}}
-}}
+	{n=G.UIT.R, config={align = "cm", padding = 0, no_fill = true, maxw = 4.8}, nodes={
+		{n=G.UIT.T, config={text = localize('abn_hazard_tags'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT}}
+	}}
+}},
+{n=G.UIT.R, config={align = "cm", r = 0.1, w = 0.2, minh = 0.9, hover = true, colour = HEX("8f3131"), button = "abn_malicious_tags", shadow = true, focus_args = {nav = 'wide', snap_to = true}}, nodes={
+	{n=G.UIT.R, config={align = "cm", padding = 0, no_fill = true, maxw = 4.8}, nodes={
+		{n=G.UIT.T, config={text = localize('abn_malicious_tags'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT}}
+	}}
 }},
 '''
 match_indent = true
@@ -71,6 +81,10 @@ payload = '''
 if G.GAME.previous_abn_hazard_tag_tab ~= G.GAME.abn_hazard_tag_tab then
     G.FUNCS.your_collection_tags_page({cycle_config = {current_option = 1}})
     G.GAME.previous_abn_hazard_tag_tab = G.GAME.abn_hazard_tag_tab
+end
+if G.GAME.previous_abn_malicious_tag_tab ~= G.GAME.abn_malicious_tag_tab then
+    G.FUNCS.your_collection_tags_page({cycle_config = {current_option = 1}})
+    G.GAME.previous_abn_malicious_tag_tab = G.GAME.abn_malicious_tag_tab
 end
 '''
 match_indent = true

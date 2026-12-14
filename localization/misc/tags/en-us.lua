@@ -573,6 +573,7 @@ return {
         text = {
           "{C:mult}Destroy{} all {C:attention}held{}",
 		  "{C:common}Common{} Jokers",
+          "{C:inactive}(Bypasses {C:917e69}Fragile{C:inactive})",
         },
       },
 	  tag_abn_uncommon_illness = {
@@ -580,6 +581,7 @@ return {
         text = {
           "{C:mult}Destroy{} all {C:attention}held{}",
 		  "{C:uncommon}Uncommon{} Jokers",
+          "{C:inactive}(Bypasses {C:917e69}Fragile{C:inactive})",
         },
       },
 	  tag_abn_rare_disease = {
@@ -587,6 +589,7 @@ return {
         text = {
           "{C:mult}Destroy{} all {C:attention}held{}",
 		  "{C:rare}Rare{} Jokers",
+          "{C:inactive}(Bypasses {C:917e69}Fragile{C:inactive})",
         },
       },
 	  tag_abn_foreign_exchange = {
@@ -642,9 +645,10 @@ return {
 	  tag_abn_foil_minus = {
 		name = "Foil Minus",
 		text = {
-			"{C:mult}Destroy{} all {C:attention}Jokers{} with",
-			"{C:dark_edition}Foil{}, {C:dark_edition}Gloss{}, or {C:dark_edition}Glitter{}",
-			"and {C:attention}2{} cards of the same {C:dark_edition}edition{} for every {C:mult}destroyed{} Joker",
+		  "{C:mult}Destroy{} all {C:attention}Jokers{} with",
+		  "{C:dark_edition}Foil{}, {C:dark_edition}Gloss{}, or {C:dark_edition}Glitter{}",
+		  "and {C:attention}2{} cards of the same {C:dark_edition}edition{} for every {C:mult}destroyed{} Joker",
+          "{C:inactive}(Bypasses {C:917e69}Fragile{C:inactive})",
 		},
 	  },
 	  tag_abn_holographic_minus = {
@@ -653,6 +657,7 @@ return {
 			"{C:mult}Destroy{} all {C:attention}Jokers{} with",
 			"{C:dark_edition}Holographic{}, {C:dark_edition}RGB{}, {C:dark_edition}Fractured{}, or {C:dark_edition}Pearlescent{}",
 			"and {C:attention}2{} cards of the same {C:dark_edition}edition{} for every {C:mult}destroyed{} Joker",
+        	"{C:inactive}(Bypasses {C:917e69}Fragile{C:inactive})",
 		},
 	  },
 	  tag_abn_polychrome_minus = {
@@ -661,6 +666,7 @@ return {
 			"{C:mult}Destroy{} all {C:attention}Jokers{} with",
 			"{C:dark_edition}Polychrome{}, {C:dark_edition}Ultraviolet{}, {C:dark_edition}Reel{}, {C:dark_edition}Bit Rot{}, or {C:dark_edition}Chromatic{}",
 			"and {C:attention}2{} cards of the same {C:dark_edition}edition{} for every {C:mult}destroyed{} Joker",
+        	"{C:inactive}(Bypasses {C:917e69}Fragile{C:inactive})",
 		},
 	  },
 	  tag_abn_negative_minus = {
@@ -669,6 +675,7 @@ return {
 			"{C:mult}Destroy{} all {C:attention}Jokers{} with",
 			"{C:dark_edition}Negative{}, {C:dark_edition}Vintage{}, {C:dark_edition}Abandoned{}, {C:dark_edition}Opaque{}, or {C:dark_edition}Bright{}",
 			"and {C:attention}2{} cards of the same {C:dark_edition}edition{} for every {C:mult}destroyed{} Joker",
+        	"{C:inactive}(Bypasses {C:917e69}Fragile{C:inactive})",
 		},
 	  },
 	  tag_abn_voucherless = {

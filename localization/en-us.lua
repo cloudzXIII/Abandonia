@@ -941,6 +941,7 @@ return {
       k_abn_plagued = "Plagued",
 
       abn_hazard_tags = "Hazard Tags",
+      abn_malicious_tags = "Malicious Tags",
       k_tag = "Tag",
 
       k_abn_odd = "Odd",

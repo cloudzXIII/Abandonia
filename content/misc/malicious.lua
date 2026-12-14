@@ -1,3 +1,18 @@
+--#region Setup
+G.FUNCS.abn_malicious_tags = function(e)
+  G.GAME.abn_malicious_tag_tab = not G.GAME.abn_malicious_tag_tab
+  G.GAME.abn_hazard_tag_tab = false
+end
+
+local abn_game_init_game_object_ref = Game.init_game_object
+function Game:init_game_object()
+  local t = abn_game_init_game_object_ref(self)
+  t.abn_malicious_tag_tab = false
+  t.previous_abn_malicious_tag_tab = false
+  return t
+end
+--#endregion
+
 local abn_create_sprite_ref = SMODS.create_sprite
 function SMODS.create_sprite(X, Y, W, H, atlas, pos, sprite_args)
   if type(pos) == "table" and pos.abn_atlas then
@@ -6,10 +21,26 @@ function SMODS.create_sprite(X, Y, W, H, atlas, pos, sprite_args)
   return abn_create_sprite_ref(X, Y, W, H, atlas, pos, sprite_args)
 end
 
-SMODS.Tag {
+ABN.MaliciousTags = {}
+ABN.MaliciousTagPool = {}
+ABN.MaliciousTag = SMODS.Tag:extend({
+	atlas = "abn_AbandoniaMaliciousTags",
+	abn_malicious_tag = true,
+
+	inject = function(self)
+		ABN.MaliciousTag.super.inject(self)
+		ABN.MaliciousTags[self.key] = self
+		table.insert(ABN.MaliciousTagPool, self.key)
+	end,
+
+	in_pool = function(self, args)
+		return false
+	end,
+})
+
+ABN.MaliciousTag {
   key = "common_malice",
   pos = { x = 0, y = 0 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -35,10 +66,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "uncommon_illness",
   pos = { x = 1, y = 0 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -64,10 +94,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "rare_disease",
   pos = { x = 2, y = 0 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -93,10 +122,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "foreign_exchange",
   pos = { x = 3, y = 0 },
-  atlas = "AbandoniaMaliciousTags",
   config = { dollars = -20 },
   loc_vars = function(self, info_queue, tag)
     return { vars = { math.abs(tag.config.dollars) } }
@@ -126,10 +154,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "nuclear_meltdown",
   pos = { x = 4, y = 0 },
-  atlas = "AbandoniaMaliciousTags",
   config = { xmult = 1.5 },
   loc_vars = function(self, info_queue, tag)
     return { vars = { tag.config.xmult } }
@@ -150,10 +177,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "debuffer",
   pos = { x = 0, y = 1 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -179,10 +205,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "divide",
   pos = { x = 1, y = 1 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -207,10 +232,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "bloody_eternity",
   pos = { x = 2, y = 1 },
-  atlas = "AbandoniaMaliciousTags",
   loc_vars = function(self, info_queue, center)
 	info_queue[#info_queue + 1] = { key = "eternal", set = "Other", vars = { 5 } }
 	info_queue[#info_queue + 1] = { key = "rental", set = "Other", vars = { 3 } }
@@ -240,10 +264,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "combustible",
   pos = { x = 3, y = 1 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -270,10 +293,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "binary",
   pos = { x = 0, y = 2 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -298,10 +320,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "foil_minus",
   pos = { x = 2, y = 2 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -348,10 +369,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "holographic_minus",
   pos = { x = 3, y = 2 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -399,10 +419,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "polychrome_minus",
   pos = { x = 4, y = 2 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -451,10 +470,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "negative_minus",
   pos = { x = 1, y = 2 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -504,10 +522,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "voucherless",
   pos = { x = 0, y = 3 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -533,10 +550,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "putrid",
   pos = { x = 1, y = 3 },
-  atlas = "AbandoniaMaliciousTags",
   loc_vars = function(self, info_queue, center)
 	info_queue[#info_queue + 1] = { key = "abn_platano", set = "Other", vars = { 2, 1, 4, } }
 	return {vars = {}}
@@ -562,10 +578,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "caution",
   pos = { x = 2, y = 3 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -604,10 +619,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "death",
   pos = { x = 3, y = 3 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'immediate' then
       local lock = tag.ID
@@ -635,10 +649,9 @@ SMODS.Tag {
   end
 }
 
-SMODS.Tag {
+ABN.MaliciousTag {
   key = "voltage",
   pos = { x = 4, y = 3 },
-  atlas = "AbandoniaMaliciousTags",
   apply = function(self, tag, context)
     if context.type == 'round_start_bonus' then
       tag:yep('-', G.C.RED, function()

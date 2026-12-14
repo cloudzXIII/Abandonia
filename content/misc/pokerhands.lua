@@ -649,8 +649,8 @@ SMODS.PokerHand {
 SMODS.PokerHand {
   key = 'Mansion',
   visible = false,
-  chips = 80,
-  mult = 6,
+  chips = 100,
+  mult = 10,
   l_chips = 40,
   l_mult = 3,
   example = {
