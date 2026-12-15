@@ -1016,7 +1016,14 @@ SMODS.Back {
         if context.end_of_round and context.main_eval and G.GAME.blind and G.GAME.blind.boss then
             G.E_MANAGER:add_event(Event({
                 func = function()
-                    add_tag({key = pseudorandom_element(ABN.MaliciousTagPool, 'abn_branded_deck')})
+                    local pool = {}
+                    for tag_key, tag_center in pairs(G.P_TAGS) do
+                        if tag_center.atlas == G.P_TAGS["tag_abn_common_malice"].atlas then
+                            table.insert(pool, tag_key)
+                        end
+                    end
+                    table.sort(pool)
+                    add_tag(Tag(pseudorandom_element(pool, pseudoseed('abn_branded_deck'))))
                     play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
                     return true
                 end
@@ -1065,19 +1072,207 @@ SMODS.Back {
         if context.setting_blind and G.GAME.blind and G.GAME.blind.boss then
             G.E_MANAGER:add_event(Event({
                 func = function()
+                    local malicious_pool = {}
                     local hazard_pool = {}
                     for tag_key, tag_center in pairs(G.P_TAGS) do
+                        if tag_center.atlas == G.P_TAGS["tag_abn_common_malice"].atlas then
+                            table.insert(malicious_pool, tag_key)
+                        end
                         if tag_center.config and tag_center.config.hazard then
                             table.insert(hazard_pool, tag_key)
                         end
                     end
+                    table.sort(malicious_pool)
                     table.sort(hazard_pool)
-					add_tag({key = pseudorandom_element(ABN.MaliciousTagPool, 'abn_oxygen_bill_malicious')})
-					add_tag({key = pseudorandom_element(hazard_pool, 'abn_oxygen_bill_hazard')})
+                    add_tag(Tag(pseudorandom_element(malicious_pool, pseudoseed('abn_oxygen_bill_malicious'))))
+                    add_tag(Tag(pseudorandom_element(hazard_pool, pseudoseed('abn_oxygen_bill_hazard'))))
                     play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
                     return true
                 end
             }))
+        end
+    end,
+}
+
+
+SMODS.Back {
+    key = 'poneglyph',
+    name = 'Poneglyph Deck',
+    atlas = 'AbandoniaDecks',
+    pos = { x = 3, y = 4 },
+
+    config = {
+        extra = {
+            blind_increase = 0.30,
+        }
+    },
+
+    loc_vars = function(self, info_queue, back)
+        return {
+            vars = {
+                self.config.extra.blind_increase * 100,
+            }
+        }
+    end,
+
+    apply = function(self, back)
+        G.E_MANAGER:add_event(Event({
+            trigger = 'immediate',
+            func = function()
+                if not G.playing_cards or #G.playing_cards == 0 then
+                    return false
+                end
+
+                local rank_set = { '2', '3', '4', '5', '6', '7', '8', '9', '10', 'Jack', 'Queen', 'King', 'Ace' }
+
+                local card_sets = {
+                    { enhancement = 'm_stone',         suit = 'Spades' },
+                    { enhancement = 'm_abn_petroleum', suit = 'Clubs' },
+                    { enhancement = 'm_abn_polkadot',  suit = 'Hearts' },
+                    { suit = 'abn_suitless' },
+                    { suit = 'abn_Vortex' },
+                }
+
+                local card_index = 1
+                for _, card_set in ipairs(card_sets) do
+                    for _, rank in ipairs(rank_set) do
+                        local existing_card = G.playing_cards[card_index]
+                        if existing_card then
+                            SMODS.change_base(existing_card, card_set.suit, rank)
+                            if card_set.enhancement then
+                                existing_card:set_ability(G.P_CENTERS[card_set.enhancement], nil, true)
+                            end
+                        else
+                            SMODS.add_card({
+                                set = 'Base',
+                                area = G.deck,
+                                rank = rank,
+                                suit = card_set.suit,
+                                enhancement = card_set.enhancement,
+                                skip_materialize = true,
+                            })
+                        end
+                        card_index = card_index + 1
+                    end
+                end
+
+                G.GAME.starting_deck_size = #G.playing_cards
+                G.deck:shuffle('abn_poneglyph')
+                return true
+            end
+        }))
+    end,
+
+    calculate = function(self, card, context)
+        if context.before and G.GAME.blind and not G.GAME.blind.disabled then
+            for _, played_card in ipairs(context.full_hand) do
+                if not SMODS.has_no_suit(played_card) and not played_card.debuff then
+                    SMODS.calculate_effect({
+                        message = '+' .. (self.config.extra.blind_increase * 100) .. '%',
+                        colour = G.C.RED,
+                        sound = 'cancel',
+                    }, played_card)
+
+                    G.E_MANAGER:add_event(Event({
+                        func = function()
+                            G.GAME.blind.chips = math.floor(G.GAME.blind.chips *
+                                (1 + self.config.extra.blind_increase))
+                            G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+                            G.HUD_blind:recalculate()
+                            local blind_count_element = G.HUD_blind:get_UIE_by_ID('HUD_blind_count')
+                            if blind_count_element then blind_count_element:juice_up() end
+                            return true
+                        end
+                    }))
+                end
+            end
+        end
+    end,
+}
+
+SMODS.Back {
+    key = 'harden',
+    name = 'Harden Deck',
+    atlas = 'AbandoniaDecks',
+    pos = { x = 2, y = 10 },
+
+    config = {
+        vouchers = { "v_abn_ace_relic" },
+    },
+
+    -- Same pattern as Photometry / Synesthetic Circle: drop vanilla suits, create the modded ones.
+    -- Diamonds are kept by only excluding the other three vanilla suits.
+    initial_deck = {
+        suits = { "Hearts", "Spades", "Clubs" },
+        exclude = true,
+    },
+
+    abandonia = {
+        create_coins = true,
+        create_chalices = true,
+        create_arrows = true,
+        create_shields = true,
+    },
+
+    loc_vars = function(self, info_queue, back)
+        return {
+            vars = {
+                localize { type = 'name_text', key = self.config.vouchers[1], set = 'Voucher' },
+            }
+        }
+    end,
+
+    apply = function(self, back)
+        G.E_MANAGER:add_event(Event({
+            trigger = 'immediate',
+            blocking = false, -- don't hold up the rest of the run start while we wait
+            func = function()
+                -- Wait until the deck is built AND the run is fully loaded, i.e. the
+                -- blind select screen is up and a Blind can be chosen
+                if not G.playing_cards or #G.playing_cards == 0
+                    or not G.GAME or G.STATE ~= G.STATES.BLIND_SELECT
+                    or not G.blind_select or not G.blind_select_opts then
+                    return false
+                end
+
+                -- Snapshot the originals first, the list changes while we add cards
+                local original_cards = {}
+                for _, playing_card in ipairs(G.playing_cards) do
+                    original_cards[#original_cards + 1] = playing_card
+                end
+
+                -- Duplicate each card as a fresh Stone card (same rank and suit front),
+                -- then destroy the original. Building the card with the Stone center from
+                -- the start means it sets up its rank / suit display properly.
+                for _, original_card in ipairs(original_cards) do
+                    -- Make the original Stone first, then copy it with copy_card. Copying is
+                    -- what sets the rank / suit display up correctly (building the card from
+                    -- scratch with the Stone center leaves the front unset until it's copied).
+                    original_card:set_ability(G.P_CENTERS.m_stone, nil, true)
+
+                    G.playing_card = (G.playing_card and G.playing_card + 1) or 1
+                    local stone_copy = copy_card(original_card, nil, nil, G.playing_card)
+                    stone_copy:add_to_deck()
+                    table.insert(G.playing_cards, stone_copy)
+                    G.deck:emplace(stone_copy)
+
+                    original_card:remove()
+                end
+
+                G.deck.config.card_limit = #G.playing_cards
+                G.GAME.starting_deck_size = #G.playing_cards
+                G.deck:shuffle('abn_harden')
+                return true
+            end
+        }))
+    end,
+
+    calculate = function(self, back, context)
+        -- Anything that isn't rankless is pulled out of the scoring hand
+        if context.modify_scoring_hand and context.other_card then
+            if not ABN.is_rankless(context.other_card) then
+                return { remove_from_hand = true }
+            end
         end
     end,
 }

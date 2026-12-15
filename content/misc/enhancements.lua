@@ -19,7 +19,7 @@ SMODS.Enhancement({
         dollars = ca.dollars
       }
     end
-    if context.final_scoring_step and SMODS.calculate_round_score() > G.GAME.blind.chips then
+    if context.final_scoring_step and SMODS.calculate_round_score() > G.GAME.blind.chips and context.cardarea == G.play then
       card_eval_status_text(card, "extra", nil, nil, nil, { message = localize("k_abn_onfire") })
       G.E_MANAGER:add_event(Event({
         func = function()
