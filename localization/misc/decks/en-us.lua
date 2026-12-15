@@ -293,6 +293,25 @@ return {
 		  "Gain a random {C:mult}Malicious{} and {C:abn_hazard}Hazard{} Tag",
         }
       },
+	  b_abn_poneglyph = {
+        name = "Poneglyph Deck",
+        text = {
+		  "Start with a full set of {C:attention}Stone{}, {C:attention}Petroleum{},",
+		  "{C:attention}Polkadot{}, {C:inactive}Nulls{} and {C:inactive}Vortices{}",
+		  "Each time you play a card with a {C:attention}suit{}",
+		  "increase the current {C:attention}blind requirement{} by {C:attention}#1#%{}",
+        }
+      },
+	  b_abn_harden = {
+        name = "Harden Deck",
+        text = {
+		  "All starting cards have {C:attention}Stone{} {C:dark_edition}Enhancement{}",
+		  "Start with {C:abn_coin}Coins{}, {C:abn_chalice}Chalices,",
+		  "{C:abn_arrow}Arrows{}, {C:abn_shield}Shields{},",
+		  "and the {C:attention}Ace Relic{} Voucher",
+		  "{C:attention}Non-Null{} cards {C:mult}cannot{} score",
+        }
+      },
     },
   },
 }
