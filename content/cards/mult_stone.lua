@@ -24,7 +24,7 @@ SMODS.Joker {
 	end,
 
 	calculate = function(self, card, context)
-		if context.individual_scoring_step and next(SMODS.find_card("j_abn_mult_stone")) then
+		if context.individual_scoring_step and next(SMODS.find_card("j_abn_chip_stone")) then
 			return {xmult = card.ability.extra.base_chips}
 		elseif context.individual and context.cardarea == G.play and SMODS.has_enhancement(context.other_card, "m_stone") and ABN.is_even(context.other_card) then
 			context.other_card:abn_add_counter("xmult", card.ability.extra.xmult_counter)
