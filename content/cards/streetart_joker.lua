@@ -6,6 +6,7 @@ SMODS.Joker {
   cost = 4,
   discovered = false,
   blueprint_compat = true,
+  abn_retain_card_base = "m_stone",
   
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.m_stone

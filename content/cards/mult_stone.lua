@@ -36,3 +36,5 @@ SMODS.Joker {
 		artist = "technotoad64",
 	},
 }
+
+--See SMODS.has_playing_card_property hook in utilities/hooks.lua

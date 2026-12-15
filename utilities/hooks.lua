@@ -609,8 +609,12 @@ end
 
 function ABN.is_null_card(card)
 	if not card or not card.config or not card.config.center then return false end
-	if G.GAME and G.GAME.used_vouchers and G.GAME.used_vouchers.v_abn_antiquity_suits then
-		return ABN.is_rankless(card)
+	if G.GAME and G.GAME.used_vouchers then
+		if G.GAME.used_vouchers.v_abn_antiquity_suits then
+			return ABN.is_rankless(card)
+		elseif G.GAME.used_vouchers.v_abn_ace_relic and SMODS.has_enhancement(card, "m_stone") then
+			return true
+		end
 	end
 	return ABN.all_jokers(function(joker)
 		local retains = joker.config.center.abn_retain_card_base or {}
@@ -626,15 +630,6 @@ end
 function SMODS.has_playing_card_property(card, key)
 	if card and card.config and card.config.center and (key == "replace_base_card" or key == "should_hide_front" or key == "no_suit" or key == "no_rank") and ABN.is_null_card(card) then
 		return false
-	end
-	if card and card.config and card.config.center and (key == "replace_base_card" or key == "should_hide_front" or key == "no_suit" or key == "no_rank") then
-		if SMODS.has_enhancement(card, "m_stone") and (next(SMODS.find_card('j_abn_streetart_joker')) or next(SMODS.find_card('j_abn_stone_calendar')) or next(SMODS.find_card('v_abn_ace_relic'))) then
-			return false
-		elseif SMODS.has_enhancement(card, "m_abn_polkadot") and next(SMODS.find_card('j_abn_gagman_joker')) then
-			return false
-		elseif SMODS.has_enhancement(card, "m_abn_petroleum") and next(SMODS.find_card('j_abn_stone_calendar')) then
-			return false
-		end
 	end
 	return ABN.property_ref(card, key)
 end
