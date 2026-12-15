@@ -531,6 +531,41 @@ return {
           "Powers beyond mortal comprehension fill your mind",
         }
       },
+	  v_abn_good_egg = {
+        name = "Good Egg",
+        text = {
+          "When a {C:attention}Suit-Changing{} {C:tarot}Tarot{} is used",
+		  "on an {C:attention}even{} card it gains {C:attention}1{} {C:mult}Mult Counter{}",
+		  "if its used on an {C:attention}odd{} card it gains {C:attention}1{} {C:chips}Chip Counter{}",
+        }
+      },
+	  v_abn_retro_fever = {
+        name = "Retro Fever",
+        text = {
+          "Vanilla {C:attention}Jokers{} and {C:attention}playing cards{}",
+		  "in packs have {C:attention}#1#{} of a random {C:attention}Counter{}",
+        }
+      },
+	  v_abn_nature_duality = {
+        name = "Nature Duality",
+        text = {
+          {
+			"Scored {C:attention}Even{} cards with a {C:attention}Vanilla{} {C:dark_edition}Enhancements{}",
+			"give {C:mult}+#1#{} Mult and {C:chips}+#2#{} Chips",
+		  },
+		  {
+			"Scored {C:attention}Odd{} cards with a {C:attention}Vanilla{} {C:dark_edition}Enhancements{}",
+			"give {C:mult}+#3#{} Mult and {C:chips}+#4#{} Chips",
+		  },
+        }
+      },
+	  v_abn_nature_convulsion = {
+        name = "Nature Convulsion",
+        text = {
+          "{C:attention}Double{} the values of all {C:attention}vanilla{}",
+          "{C:attention}Editions{} and {C:attention}Enhancements{}",
+        }
+      },
 	  --#endregion
     },
   },
