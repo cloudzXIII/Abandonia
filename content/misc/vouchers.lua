@@ -2536,3 +2536,286 @@ SMODS.Voucher({
         artist = "b3nch",
     },
 })
+
+SMODS.Voucher({
+	key = "good_egg",
+	atlas = "AbandoniaVouchers",
+	pos = { x = 2, y = 7 }, 
+	abn_rarity = 3,
+
+
+	loc_vars = function(self, info_queue, card)
+		info_queue[#info_queue + 1] = { set = "Other", key = "abn_counter_mult", vars = { ABN.Counters.mult.amount } }
+		info_queue[#info_queue + 1] = { set = "Other", key = "abn_counter_chip", vars = { ABN.Counters.chip.amount } }
+		return { vars = {} }
+	end,
+	
+	calculate = function(self, card, context)
+		if context.using_consumeable
+			and context.consumeable.ability.set == "Tarot"
+			and context.consumeable.ability.consumeable.suit_conv
+		then
+			for _, target in ipairs(G.hand.highlighted) do
+				G.E_MANAGER:add_event(Event({
+					func = function()
+						if ABN.is_even(target) then
+							target:abn_add_counter("mult", 1)
+						elseif ABN.is_odd(target) then
+							target:abn_add_counter("chip", 1)
+						end
+						return true
+					end,
+				}))
+			end
+		end
+	end,
+	
+	abn_artist_credits = {
+		artist = "Mintteavee",
+	},
+})
+
+SMODS.Voucher({ 
+	key = "retro_fever",
+	atlas = "AbandoniaVouchers",
+	pos = { x = 4, y = 7 },
+	abn_rarity = 3,
+	
+	requires = { "v_abn_good_egg" },
+	
+	config = {
+		extra = {
+			amount = 2,
+			counters = {
+				"mult", "chip", "xmult", "xchips", "ascension",
+				"modulate", "amp", "money", "retrigger",
+			},
+		},
+	},
+	loc_vars = function(self, info_queue, card)
+		return { vars = { card.ability.extra.amount } }
+	end,
+	calculate = function(self, card, context)
+		local target
+		if context.modify_booster_card then
+			target = context.card
+		end
+		if not target or not target.ability or target.ability.abn_counter then return end
+
+		local vanilla = false
+		if target.ability.set == "Joker" then
+			vanilla = not target.config.center.original_mod
+		elseif target.ability.set == "Default" or target.ability.set == "Enhanced" then
+			local suits = { Spades = true, Hearts = true, Clubs = true, Diamonds = true }
+			local ranks = { ["2"] = true, ["3"] = true, ["4"] = true, ["5"] = true, ["6"] = true,
+				["7"] = true, ["8"] = true, ["9"] = true, ["10"] = true,
+				Jack = true, Queen = true, King = true, Ace = true }
+			vanilla = not target.config.center.original_mod
+				and suits[target.base.suit] and ranks[target.base.value]
+		end
+
+		if vanilla then
+			local key = pseudorandom_element(card.ability.extra.counters, pseudoseed("abn_retro_fever"))
+			target:abn_add_counter(key, card.ability.extra.amount)
+		end
+	end,
+	abn_artist_credits = {
+		artist = "Mintteavee",
+	},
+})
+
+SMODS.Voucher({
+	key = "nature_duality",
+	atlas = "AbandoniaVouchers",
+	pos = { x = 3, y = 7 },
+	abn_rarity = 2,
+
+	config = {
+		extra = {
+			even_mult = 4,
+			even_chips = 10,
+			odd_mult = 3,
+			odd_chips = 12,
+		},
+	},
+	loc_vars = function(self, info_queue, card)
+		return { vars = { card.ability.extra.even_mult, card.ability.extra.even_chips,
+			card.ability.extra.odd_mult, card.ability.extra.odd_chips } }
+	end,
+	calculate = function(self, card, context)
+		if context.individual and context.cardarea == G.play then
+			local vanilla_enhancements = { m_bonus = true, m_mult = true, m_wild = true, m_glass = true,
+				m_steel = true, m_stone = true, m_gold = true, m_lucky = true }
+			if not vanilla_enhancements[context.other_card.config.center.key]
+				or SMODS.has_no_rank(context.other_card) then
+				return
+			end
+
+			if ABN.is_even(context.other_card) then
+				return { mult = card.ability.extra.even_mult, chips = card.ability.extra.even_chips }
+			elseif ABN.is_odd(context.other_card) then
+				return { mult = card.ability.extra.odd_mult, chips = card.ability.extra.odd_chips }
+			end
+		end
+	end,
+	abn_artist_credits = {
+		artist = "Mintteavee",
+	},
+})
+
+
+local function convulsion_active()
+    return G.GAME and G.GAME.used_vouchers and G.GAME.used_vouchers.v_abn_nature_convulsion
+end
+
+function ABN.convulse_edition(card)
+    if not card.edition or card.edition.abn_doubled then return end
+    local key = card.edition.key
+    if key == "e_foil" then
+        card.edition.chips = card.edition.chips * 2
+    elseif key == "e_holo" then
+        card.edition.mult = card.edition.mult * 2
+    elseif key == "e_polychrome" then
+        card.edition.x_mult = card.edition.x_mult * 2
+    elseif key == "e_negative" then
+        card.ability.card_limit = card.ability.card_limit + card.edition.card_limit
+        card.edition.card_limit = card.edition.card_limit * 2
+        if card.area and card.area.handle_card_limit then card.area:handle_card_limit() end
+    else
+        return
+    end
+    card.edition.abn_doubled = true
+end
+
+local set_edition_ref = Card.set_edition
+function Card:set_edition(...)
+    local ret = set_edition_ref(self, ...)
+    if convulsion_active() then ABN.convulse_edition(self) end
+    return ret
+end
+
+local function doubling(card, enhancement)
+    return not ABN.convulsion_tooltip and convulsion_active() and card.config.center.key == enhancement
+end
+
+local get_chip_bonus_ref = Card.get_chip_bonus
+function Card:get_chip_bonus(...)
+    local ret = get_chip_bonus_ref(self, ...)
+    if not self.debuff and (doubling(self, "m_bonus") or doubling(self, "m_stone")) then
+        ret = ret + self.ability.bonus
+    end
+    return ret
+end
+
+local get_chip_mult_ref = Card.get_chip_mult
+function Card:get_chip_mult(...)
+    local ret = get_chip_mult_ref(self, ...)
+    if (doubling(self, "m_mult") or doubling(self, "m_lucky")) and ret > (self.ability.perma_mult or 0) then
+        ret = ret + self.ability.mult
+    end
+    return ret
+end
+
+local get_p_dollars_ref = Card.get_p_dollars
+function Card:get_p_dollars(...)
+    local ret = get_p_dollars_ref(self, ...)
+    if doubling(self, "m_lucky") and ret >= self.ability.p_dollars then
+        ret = ret + self.ability.p_dollars
+    end
+    return ret
+end
+
+local get_chip_x_mult_ref = Card.get_chip_x_mult
+function Card:get_chip_x_mult(...)
+    local ret = get_chip_x_mult_ref(self, ...)
+    if not self.debuff and doubling(self, "m_glass") then ret = ret + self.ability.x_mult end
+    return ret
+end
+
+local get_chip_h_x_mult_ref = Card.get_chip_h_x_mult
+function Card:get_chip_h_x_mult(...)
+    local ret = get_chip_h_x_mult_ref(self, ...)
+    if not self.debuff and doubling(self, "m_steel") then ret = ret + self.ability.h_x_mult end
+    return ret
+end
+
+local get_h_dollars_ref = Card.get_h_dollars
+function Card:get_h_dollars(...)
+    local ret = get_h_dollars_ref(self, ...)
+    if not self.debuff and doubling(self, "m_gold") then ret = ret + self.ability.h_dollars end
+    return ret
+end
+
+local ability_table_ref = Card.generate_UIBox_ability_table
+function Card:generate_UIBox_ability_table(...)
+    if ABN.convulsion_tooltip or not convulsion_active() then
+        return ability_table_ref(self, ...)
+    end
+
+    local restore = {}
+    local function double(t, field)
+        if t and t[field] then
+            restore[#restore + 1] = { t, field, t[field] }
+            t[field] = t[field] * 2
+        end
+    end
+
+    for key, field in pairs({ m_bonus = "bonus", m_stone = "bonus", m_mult = "mult", m_glass = "Xmult",
+        m_steel = "h_x_mult", m_gold = "h_dollars", m_lucky = "mult" }) do
+        double(G.P_CENTERS[key].config, field)
+    end
+    double(G.P_CENTERS.m_lucky.config, "p_dollars")
+    double(G.P_CENTERS.e_foil.config, "chips")
+    double(G.P_CENTERS.e_holo.config, "mult")
+    double(G.P_CENTERS.e_polychrome.config, "x_mult")
+    double(G.P_CENTERS.e_negative.config, "card_limit")
+
+    local fields = ({ m_bonus = { "bonus" }, m_stone = { "bonus" }, m_mult = { "mult" }, m_glass = { "x_mult" },
+        m_steel = { "h_x_mult" }, m_gold = { "h_dollars" }, m_lucky = { "mult", "p_dollars" } })[self.config.center.key]
+    for _, field in ipairs(fields or {}) do double(self.ability, field) end
+
+    local glass = G.P_CENTERS.m_glass.config
+    ABN.convulsion_glass = glass.Xmult or glass.x_mult
+
+    ABN.convulsion_tooltip = true
+    local results = { pcall(ability_table_ref, self, ...) }
+    ABN.convulsion_tooltip = nil
+    for i = #restore, 1, -1 do restore[i][1][restore[i][2]] = restore[i][3] end
+
+    if not results[1] then error(results[2], 0) end
+    return unpack(results, 2, 4)
+end
+
+local localize_ref = localize
+function localize(args, ...)
+    if ABN.convulsion_tooltip and type(args) == "table" and args.key == "m_glass" and args.vars then
+        local vars = {}
+        for k, v in pairs(args.vars) do vars[k] = v end
+        vars[1] = ABN.convulsion_glass
+        args.vars = vars
+    end
+    return localize_ref(args, ...)
+end
+
+SMODS.Voucher({
+    key = "nature_convulsion",
+    atlas = "AbandoniaVouchers",
+    pos = { x = 5, y = 7 },
+	abn_rarity = 2,
+	
+	requires = { "v_abn_nature_duality" },
+	
+    redeem = function(self, card)
+        G.E_MANAGER:add_event(Event({ func = function()
+            for _, area in ipairs({ G.jokers, G.consumeables, G.shop_jokers, G.pack_cards }) do
+                for _, owned in ipairs(area and area.cards or {}) do ABN.convulse_edition(owned) end
+            end
+            for _, owned in ipairs(G.playing_cards or {}) do ABN.convulse_edition(owned) end
+            return true
+        end }))
+    end,
+	
+	abn_artist_credits = {
+		artist = "Mintteavee",
+	},
+})
