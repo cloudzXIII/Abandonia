@@ -11,9 +11,53 @@ ABN.Counters = {
     xmult = { label = "XMULT", colour = HEX("a3142b"), cap = 99, amount = 0.1,
         score = function(card, num) card:abn_tick_counter(-1) return { xmult = 1 + 0.1 * num } end,
         text = { "Gives {X:mult,C:white}X#1#{} Mult", "per counter" } },
-    xchip = { label = "XCHIP", colour = HEX("163eb7"), cap = 99, amount = 0.1,
+    xchips = { label = "XCHIP", name = "XChips", colour = HEX("0b2a85"), cap = 99, amount = 0.1,
         score = function(card, num) card:abn_tick_counter(-1) return { xchips = 1 + 0.1 * num } end,
-        text = { "Gives {X:chips,C:white}X#1#{} Mult", "per counter" } },
+        text = { "Gives {X:chips,C:white}X#1#{} Chips", "per counter" } },
+    ascension = { label = "ASC", name = "Ascension Power", colour = HEX("eac058"), cap = 99, amount = 0.25,
+        score = function(card, num) card:abn_tick_counter(-1) return { plus_asc = 0.25 * num } end,
+        text = { "Gives {C:gold}+#1#{} Ascension Power", "per counter" } },
+    modulate = { label = "MOD", name = "Modulate", colour = HEX("8f3fd9"), cap = 99, amount = 0.3,
+        score = function(card, num) card:abn_tick_counter(-1) return { modulate = 0.3 * num } end,
+        text = { "Gives {C:abn_modulate}+#1#{} Modulate", "per counter" } },
+    amp = { label = "AMP", name = "Amperage", colour = HEX("ff77a8"), cap = 99, amount = 0.3,
+        score = function(card, num) card:abn_tick_counter(-1) return { amp = 0.3 * num } end,
+        text = { "Gives {C:abn_amperage}+#1#{} Amperage", "per counter" } },
+    minus_xchips = { label = "-XCHIP", name = "-XChips", colour = HEX("b35400"), cap = 9, amount = 0.1,
+        score = function(card, num) card:abn_tick_counter(-1) return { xchips = 1 - 0.1 * num } end,
+        text = { "Lose {X:chips,C:white}X#1#{} Chips", "per counter" } },
+    minus_xmult = { label = "-XMULT", name = "-XMult", colour = HEX("14532d"), cap = 9, amount = 0.1,
+        score = function(card, num) card:abn_tick_counter(-1) return { xmult = 1 - 0.1 * num } end,
+        text = { "Lose {X:mult,C:white}X#1#{} Mult", "per counter" } },
+    brown = { label = "BRWN", colour = HEX("6b3f1d"), cap = 9, amount = 1,
+        -- playing card: mark every scoring card of its suit, itself included
+        score = function(card, num, context)
+            if card.ability.set == "Joker" then return end
+            card.abn_doomed = true
+            if not SMODS.has_no_suit(card) then
+                for _, other in ipairs(context.scoring_hand) do
+                    if other:is_suit(card.base.suit, true) then other.abn_doomed = true end
+                end
+            end
+            card:abn_tick_counter(-1)
+        end,
+        -- Joker: destroy every Joker of its rarity after scoring, itself included
+        after = function(card, num)
+            if card.ability.set ~= "Joker" or card.debuff or card.getting_sliced then return end
+            local targets = {}
+            for _, other in ipairs(G.jokers.cards) do
+                if other.config.center.rarity == card.config.center.rarity then targets[#targets + 1] = other end
+            end
+            card:abn_tick_counter(-1)
+            SMODS.destroy_cards(targets) -- Eternal Jokers survive
+        end,
+        text = { "After scoring {C:mult}destroy{} all", "scoring cards of this suit", "or jokers of this rarity" } },
+    silver = { label = "SLVR", colour = HEX("9aa6b2"), cap = 9, amount = 1,
+        after = function(card, num)
+            card:abn_tick_counter(-1)
+            ABN.refresh_silver()
+        end,
+        text = { "Debuffs all cards of this suit", "or Jokers of this rarity", "Ticks down after each hand" } },
     money = { label = "CASH", colour = HEX("e0a100"), cap = 9, amount = 1,
         score = function(card, num) card:abn_tick_counter(-1) return { dollars = num } end,
         text = { "Earn {C:money}$#1#{}", "per counter" } },
@@ -45,7 +89,7 @@ ABN.Counters = {
             elseif card.ability.set == "Joker" then
                 SMODS.destroy_cards(card)
             else
-                card.abn_burnt = true
+                card.abn_doomed = true
             end
         end,
         text = { "{C:green}1 in #1#{} chance per counter", "to be destroyed", "Ticks {C:attention}up{}" } },
@@ -82,6 +126,49 @@ ABN.Counters = {
 }
 
 
+function ABN.refresh_silver()
+    if not (G.playing_cards and G.jokers) then return end
+    local suits, rarities = {}, {}
+    for _, card in ipairs(G.playing_cards) do
+        if card.ability.abn_counter and card.ability.abn_counter.key == "silver" and not SMODS.has_no_suit(card) then
+            suits[card.base.suit] = true
+        end
+    end
+    for _, card in ipairs(G.jokers.cards) do
+        if card.ability.abn_counter and card.ability.abn_counter.key == "silver" then
+            rarities[card.config.center.rarity] = true
+        end
+    end
+
+    local function set_debuff(card, hit)
+        hit = hit or (card.ability.abn_counter and card.ability.abn_counter.key == "silver") or nil
+        if (card.ability.debuff_sources or {}).abn_silver ~= hit then
+            SMODS.debuff_card(card, hit, "abn_silver")
+        end
+    end
+    for _, card in ipairs(G.playing_cards) do
+        local hit
+        for suit in pairs(suits) do
+            if card:is_suit(suit, true) then hit = true end
+        end
+        set_debuff(card, hit)
+    end
+    for _, card in ipairs(G.jokers.cards) do
+        set_debuff(card, rarities[card.config.center.rarity])
+    end
+end
+
+-- a destroyed or sold silver card must let go of the others
+local remove_ref = Card.remove
+function Card:remove(...)
+    local silver = self.ability and self.ability.abn_counter and self.ability.abn_counter.key == "silver"
+    local ret = remove_ref(self, ...)
+    if silver and G.STAGE == G.STAGES.RUN then
+        G.E_MANAGER:add_event(Event({ func = function() ABN.refresh_silver() return true end }))
+    end
+    return ret
+end
+
 local function show_count(card)
     local counter = card.ability.abn_counter
     local num = counter.num
@@ -103,6 +190,7 @@ function Card:abn_add_counter(key, amount)
     show_count(self)
     if def.debuff then SMODS.debuff_card(self, true, "abn_counter") end
     if def.on_add then def.on_add(self, amount) end
+    if key == "silver" then ABN.refresh_silver() end
     SMODS.calculate_context({ abn_counter_added = true, other_card = self, counter = key, amount = amount })
 end
 
@@ -123,6 +211,7 @@ function Card:abn_remove_counter()
     self.ability.abn_counter = nil
     if ABN.Counters[key].debuff then SMODS.debuff_card(self, false, "abn_counter") end
     if key == "paralysis" then SMODS.debuff_card(self, false, "abn_paralysis") end
+    if key == "silver" then ABN.refresh_silver() end
     SMODS.calculate_context({ abn_counter_removed = true, other_card = self, counter = key, amount = amount })
 end
 
@@ -134,6 +223,7 @@ function Card:set_ability(center, ...)
     if counter then
         self.ability.abn_counter = counter
         if ABN.Counters[counter.key].debuff then SMODS.debuff_card(self, true, "abn_counter") end
+        if counter.key == "silver" then ABN.refresh_silver() end
     end
     return ret
 end
@@ -146,7 +236,7 @@ local function frost(effect)
             effect[new], effect[old], effect.message = effect[old], nil, nil
         end
     end
-    for _, k in ipairs({ "chips", "mult", "h_chips", "h_mult", "dollars", "p_dollars" }) do
+    for _, k in ipairs({ "chips", "mult", "h_chips", "h_mult", "dollars", "p_dollars", "plus_asc", "modulate", "amp" }) do
         if effect[k] then effect[k] = effect[k] * 0.5 end
     end
     for _, k in ipairs({ "xmult", "x_mult", "Xmult", "xchips", "x_chips" }) do
@@ -158,6 +248,10 @@ end
 local eval_card_ref = eval_card
 function eval_card(card, context)
     local ret, post = eval_card_ref(card, context)
+    if context.destroy_card == card and card.abn_doomed then
+        ret.playing_card = SMODS.merge_effects({ ret.playing_card or {}, { remove = true } })
+        return ret, post
+    end
     if not (card.ability and card.ability.abn_counter) then return ret, post end
 
     local key = card.ability.abn_counter.key
@@ -171,8 +265,6 @@ function eval_card(card, context)
         if def.before and not card.debuff then def.before(card, num) end
     elseif context.after and not context.retrigger_joker then
         if def.after then def.after(card, num) end
-    elseif context.destroy_card == card and card.abn_burnt then
-        effect = { remove = true }
     elseif card.debuff then
         return ret, post
     elseif key == "retrigger" and context.repetition and context.cardarea == G.play and not is_joker then
@@ -187,7 +279,7 @@ function eval_card(card, context)
         if key == "frost" then
             for _, v in pairs(ret) do frost(v) end
         end
-        if def.score then effect = def.score(card, num) end
+        if def.score then effect = def.score(card, num, context) end
     end
 
     if effect then
@@ -318,15 +410,16 @@ SMODS.current_mod.process_loc_text = function(...)
     if process_loc_text_ref then process_loc_text_ref(...) end
     for key, def in pairs(ABN.Counters) do
         G.localization.descriptions.Other["abn_counter_" .. key] = {
-            name = key:sub(1, 1):upper() .. key:sub(2) .. " Counter",
+            name = (def.name or key:sub(1, 1):upper() .. key:sub(2)) .. " Counter",
             text = def.text,
         }
     end
 end
 
 ---------------------------------------------------------------- collection tab
-local ORDER = { "mult", "chip", "xmult", "money", "investment", "retrigger", "debt",
-    "poison", "stun", "frost", "burn", "paralysis", "sleep", "drowsy" }
+local ORDER = { "mult", "chip", "xmult", "xchips", "ascension", "modulate", "amp", "money", "investment", "retrigger", "debt",
+    "poison", "stun", "frost", "burn", "paralysis", "sleep", "drowsy",
+    "minus_xchips", "minus_xmult", "brown", "silver" }
 local this_mod = SMODS.current_mod
 
 local function counter_collection()
