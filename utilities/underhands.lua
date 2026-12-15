@@ -1,7 +1,15 @@
 Abandonia = SMODS.current_mod
 
+function ABN.underhand_minimum()
+	if next(SMODS.find_card("j_abn_garbage_pail_joker")) then
+		return 4
+	end
+
+	return 5
+end
+
 local function five_unique(cards, getter)
-    if #cards ~= 5 then return false end
+    if #cards < ABN.underhand_minimum() then return false end
     local seen = {}
     for _, c in ipairs(cards) do
         local v = getter(c)
@@ -37,7 +45,7 @@ Abandonia.Underhands = {
         x_mult = 1.10, x_chips = 1.10,
         l_mult = 0.05, l_chips = 0.05,
         check_hand = function(cards)
-            if #cards ~= 5 then return false end
+            if #cards < ABN.underhand_minimum() then return false end
             for _, c in ipairs(cards) do
                 if not ABN.is_light(c) then return false end
             end
@@ -51,7 +59,7 @@ Abandonia.Underhands = {
         x_mult = 1.10, x_chips = 1.10,
         l_mult = 0.05, l_chips = 0.05,
         check_hand = function(cards)
-            if #cards ~= 5 then return false end
+            if #cards < ABN.underhand_minimum() then return false end
             for _, c in ipairs(cards) do
                 if not ABN.is_dark(c) then return false end
             end
@@ -66,7 +74,7 @@ Abandonia.Underhands = {
         x_mult = 1.10, x_chips = 1.10,
         l_mult = 0.05, l_chips = 0.05,
         check_hand = function(cards)
-            if #cards ~= 5 then return false end
+            if #cards < ABN.underhand_minimum() then return false end
             for _, c in ipairs(cards) do
                 if not (c.base and c.base.nominal < 6) then return false end
             end
@@ -81,7 +89,7 @@ Abandonia.Underhands = {
         x_mult = 1.10, x_chips = 1.10,
         l_mult = 0.05, l_chips = 0.05,
         check_hand = function(cards)
-            if #cards ~= 5 then return false end
+            if #cards < ABN.underhand_minimum() then return false end
             for _, c in ipairs(cards) do
                 if not (c.base and c.base.nominal >= 7) then return false end
             end
@@ -161,7 +169,7 @@ Abandonia.Underhands = {
         end,
     },
 	
-	    abn_uh_cliptomania = {
+	abn_uh_cliptomania = {
         name = "Cliptomania",
         priority = 2,
         paint = function(c, i, t)

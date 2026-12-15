@@ -11305,7 +11305,21 @@ return {
 			"scoring {C:attention}Flushes{} give {C:chips}+#1#{} Chips and {C:mult}+#2#{} Mult",
 		  },
 		}
-      }, 
+      },
+	  
+	  j_abn_garbage_pail_joker = {
+        name = "Garbage Pail Joker",
+        text = {
+          {
+			"{C:attention}Underhands{} can be made with {C:attention}four{} cards",
+		  },
+		  {
+			"If this joker is {C:spectral}Perishable{},",
+            "{C:attention}level up{} each played {C:attention}Underhand{} by an",
+            "amount equal to all {C:spectral}Perishable{} jokers"
+		  },
+		}
+      },
 	  
     },
 	Other = {
