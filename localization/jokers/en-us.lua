@@ -1492,9 +1492,18 @@ return {
       j_abn_chip_stone = {
         name = "Chip Stone",
         text = {
-          "Played {C:attention}Stone{} cards",
-          "gain {C:chips}+#1#{} Chips and",
-          "{C:dark_edition}Foil{} effect when scored",
+          {
+            "{C:attention}Stone Cards{} retain",
+            "their ranks and suits",
+          },
+          {
+            "Each {C:attention}Odd Stone Card{} gains",
+            "an {B:chips,C:white}XChip #1# Counter",
+          },
+          {
+            "If you also have {C:attention}Mult Stone{},",
+            "{C:attention}Null Hands{} give {X:mult,C:white}X2{} base Mult",
+          },
         }
       },
 
@@ -6848,9 +6857,18 @@ return {
       j_abn_mult_stone = {
         name = "Mult Stone",
         text = {
-          "Played {C:attention}Stone{} cards",
-          "gain {C:chips}+#1#{} Chips and",
-          "a {C:red}Red Seal{}  when scored",
+          {
+            "{C:attention}Stone Cards{} retain",
+            "their ranks and suits",
+          },
+          {
+            "Each {C:attention}Even Stone Card{} gains",
+            "an {B:mult,C:white}XMult #1# Counter",
+          },
+          {
+            "If you also have {C:attention}Chip Stone{},",
+            "{C:attention}Null Hands{} give {X:chips,C:white}X2{} base Chips",
+          },
         }
       },
 

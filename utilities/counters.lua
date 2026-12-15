@@ -11,6 +11,9 @@ ABN.Counters = {
     xmult = { label = "XMULT", colour = HEX("a3142b"), cap = 99, amount = 0.1,
         score = function(card, num) card:abn_tick_counter(-1) return { xmult = 1 + 0.1 * num } end,
         text = { "Gives {X:mult,C:white}X#1#{} Mult", "per counter" } },
+    xchip = { label = "XCHIP", colour = HEX("163eb7"), cap = 99, amount = 0.1,
+        score = function(card, num) card:abn_tick_counter(-1) return { xchips = 1 + 0.1 * num } end,
+        text = { "Gives {X:chips,C:white}X#1#{} Mult", "per counter" } },
     money = { label = "CASH", colour = HEX("e0a100"), cap = 9, amount = 1,
         score = function(card, num) card:abn_tick_counter(-1) return { dollars = num } end,
         text = { "Earn {C:money}$#1#{}", "per counter" } },
@@ -213,6 +216,7 @@ local DIGITS = {
     ["7"] = { { 0,0, 4,0, 1.5,7 } },
     ["8"] = { { 1,0, 3,0, 4,1, 4,2.5, 3,3.5, 1,3.5, 0,2.5, 0,1, 1,0 }, { 1,3.5, 0,4.5, 0,6, 1,7, 3,7, 4,6, 4,4.5, 3,3.5 } },
     ["9"] = { { 4,3.5, 1,3.5, 0,2.5, 0,1, 1,0, 3,0, 4,1, 4,5, 3,7, 0.5,7 } },
+    ["."] = { { 2,7, 2,8, 3,8, 3,7} },
 }
 
 local function distance_to_segment(x, y, x1, y1, x2, y2)

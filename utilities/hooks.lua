@@ -88,7 +88,7 @@ local get_chip_bonus_old = Card.get_chip_bonus
 function Card:get_chip_bonus()
   if self.ability.extra_enhancement then return self.ability.bonus end
 
-  if self.ability.effect == 'Stone Card' or self.config.center.replace_base_card then
+  if SMODS.has_playing_card_property(self, 'replace_base_card') then
     return self.ability.bonus + (self.ability.perma_bonus or 0)
   end
   if G.GAME.blind.config.blind.key == "bl_abn_azure_circle" then
@@ -505,7 +505,7 @@ function generate_card_ui(_c, full_UI_table, specific_vars, card_type, badges, h
       elseif k == "bonus_chips" then
         if card and card:is_suit(only_suit) then
           new_vars[k] = var * 2
-        elseif _c.name == 'Stone Card' or _c.replace_base_card then
+        elseif SMODS.has_playing_card_property(self, 'replace_base_card') then
           new_vars[k] = 1
         else
           new_vars[k] = 0
@@ -600,19 +600,33 @@ end
 
 -- Enable cards with specific enhancements to retain their ranks and suits while specific jokers/vouchers are owned.
 
-local property_ref = SMODS.has_playing_card_property
-ABN.property_ref = property_ref
-
-ABN.antiquity_active = function()
-  return G.GAME and G.GAME.used_vouchers and G.GAME.used_vouchers.v_abn_antiquity_suits and true or false
-end
+ABN.property_ref = SMODS.has_playing_card_property
 
 ABN.is_rankless = function(card)
   if not (card and card.config and card.config.center) then return false end
   return ABN.property_ref(card, "no_rank") and true or false
 end
 
+function ABN.is_null_card(card)
+	if not card or not card.config or not card.config.center then return false end
+	if G.GAME and G.GAME.used_vouchers and G.GAME.used_vouchers.v_abn_antiquity_suits then
+		return ABN.is_rankless(card)
+	end
+	return ABN.all_jokers(function(joker)
+		local retains = joker.config.center.abn_retain_card_base or {}
+		if type(retains) ~= "table" then retains = {retains} end
+		for _, enh in ipairs(retains) do
+			if SMODS.has_enhancement(card, enh) then
+				return true
+			end
+		end
+	end)
+end
+
 function SMODS.has_playing_card_property(card, key)
+	if card and card.config and card.config.center and (key == "replace_base_card" or key == "should_hide_front" or key == "no_suit" or key == "no_rank") and ABN.is_null_card(card) then
+		return false
+	end
 	if card and card.config and card.config.center and (key == "replace_base_card" or key == "should_hide_front" or key == "no_suit" or key == "no_rank") then
 		if SMODS.has_enhancement(card, "m_stone") and (next(SMODS.find_card('j_abn_streetart_joker')) or next(SMODS.find_card('j_abn_stone_calendar')) or next(SMODS.find_card('v_abn_ace_relic'))) then
 			return false
@@ -620,21 +634,14 @@ function SMODS.has_playing_card_property(card, key)
 			return false
 		elseif SMODS.has_enhancement(card, "m_abn_petroleum") and next(SMODS.find_card('j_abn_stone_calendar')) then
 			return false
-		elseif ABN.antiquity_active() and ABN.is_rankless(card) then
-			return false
 		end
 	end
-	return property_ref(card, key)
+	return ABN.property_ref(card, key)
 end
 
 local generate_old_ui = generate_card_ui
 function generate_card_ui(_c, full_UI_table, specific_vars, card_type, badges, hide_desc, main_start, main_end, card)
-	local use_retained_key = card and card.config and card.config.center and (
-		(SMODS.has_enhancement(card, "m_stone") and (next(SMODS.find_card('j_abn_streetart_joker')) or next(SMODS.find_card('j_abn_stone_calendar'))))
-		or (SMODS.has_enhancement(card, "m_abn_polkadot") and next(SMODS.find_card('j_abn_gagman_joker')))
-		or (SMODS.has_enhancement(card, "m_abn_petroleum") and next(SMODS.find_card('j_abn_stone_calendar')))
-	)
-	if use_retained_key or (card and card.config and card.config.center and ABN.antiquity_active() and ABN.is_rankless(card)) then
+	if ABN.is_null_card(card) then
 		if _c.key == "m_abn_polkadot" then
 			specific_vars.bonus_chips = nil
 		end
@@ -646,7 +653,7 @@ function generate_card_ui(_c, full_UI_table, specific_vars, card_type, badges, h
 				elseif key == "key" then
 					if original_c.key == "m_stone" then
 						return "m_abn_stone_retained"
-					elseif use_retained_key then
+					elseif G.localization.descriptions[original_c.set or "Other"][original_c.key.."_retained"] then
 						return original_c.key.."_retained"
 					else
 						return original_c.key

@@ -6,6 +6,7 @@ SMODS.Joker {
     atlas = 'ABNJokerSheet15',
     pos = { x = 5, y = 0 },
     abn_coder = "LasagnaFelidae",
+	abn_retain_card_base = {"m_stone", "m_abn_petroleum"},
     config = { extra = { xchips = 1, xchips_mod = 1, odds = 5, create = false } },
 
     loc_vars = function(self, info_queue, card)
