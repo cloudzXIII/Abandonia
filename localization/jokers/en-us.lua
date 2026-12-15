@@ -1498,7 +1498,7 @@ return {
           },
           {
             "Each {C:attention}Odd Stone Card{} gains",
-            "an {B:chips,C:white}XChip #1# Counter",
+            "an {B:chips,C:white}XChips #1# Counter",
           },
           {
             "If you also have {C:attention}Mult Stone{},",
