@@ -3,66 +3,51 @@ SMODS.Joker {
     rarity = 3,
     atlas = 'ABNJokerSheet11',
     pos = { x = 5, y = 4 },
-    cost = 6,
+    cost = 8,
     discovered = false,
-    blueprint_compat = false,
+    blueprint_compat = true,
+	config = {extra = {chips = 5}},
 
-    config = { extra = { last_hand = nil } },
-
-    in_pool = function(self, args)
-        return G.GAME.consumeable_usage_total and G.GAME.consumeable_usage_total.sigils and
-            G.GAME.consumeable_usage_total.sigils > 0
-    end,
+	loc_vars = function(self, info_queue, card)
+		return {vars = {card.ability.extra.chips}}
+	end,
 
     calculate = function(self, card, context)
-        if context.cardarea == G.jokers and context.before and not context.blueprint then
-            if context.scoring_name then
-                card.ability.extra.last_hand = context.scoring_name
-            end
-        end
-
-        if context.end_of_round and context.main_eval and not context.blueprint then
-            if card.ability.extra.last_hand then
-                local hand_to_sigil = {
-                    ['High Card']       = 'c_abn_bael',
-                    ['Pair']            = 'c_abn_botis',
-                    ['Two Pair']        = 'c_abn_vinea',
-                    ['Three of a Kind'] = 'c_abn_morax',
-                    ['Four of a Kind']  = 'c_abn_bune',
-                    ['Straight']        = 'c_abn_furfur',
-                    ['Flush']           = 'c_abn_bifrons',
-                    ['Full House']      = 'c_abn_crocell',
-                    ['Straight Flush']  = 'c_abn_belial',
-                    ['Five of a Kind']  = 'c_abn_astaroth',
-                    ['Flush House']     = 'c_abn_asmodeus',
-                    ['Flush Five']      = 'c_abn_camio',
-                }
-
-                local chosen_sigil = hand_to_sigil[card.ability.extra.last_hand]
-
-                if not chosen_sigil then
-                    local all_sigils = {}
-                    for _, sigil in pairs(hand_to_sigil) do
-                        table.insert(all_sigils, sigil)
-                    end
-                    chosen_sigil = pseudorandom_element(all_sigils, pseudorandom_seed('example_joker_fallback'))
-                end
-
-                if #G.consumeables.cards < G.consumeables.config.card_limit then
-                    local _card = create_card('Tarot', G.consumeables, nil, nil, nil, nil, chosen_sigil)
-                    if _card then
-                        _card:add_to_deck()
-                        G.consumeables:emplace(_card)
-                    end
-                else
-                    card_eval_status_text(card, 'extra', nil, nil, nil,
-                        { message = "No Room!", colour = G.C.UI.TEXT_INACTIVE })
-                end
-
-                card.ability.extra.last_hand = nil
-            end
+		if context.before and not context.blueprint then
+			card.ability.extra.found = false
+			for _, c in ipairs(G.vouchers.cards) do
+				if c.ability.set == "sigils" and c.ability.extra.used then
+					card.ability.extra.found = true
+					return
+				end
+			end
+		elseif context.individual and context.cardarea == G.hand and card.ability.extra.found and not context.end_of_round then
+			--context.other_card.ability.perma_bonus = context.other_card.ability.perma_bonus or 0
+			SMODS.scale_card(context.other_card, {
+				ref_table = context.other_card.ability,
+				ref_value = "perma_bonus",
+				scalar_table = card.ability.extra,
+				scalar_value = "chips",
+				message_colour = G.C.CHIPS
+			})
+		elseif context.after and G.GAME.chips + SMODS.last_hand_score >= G.GAME.blind.chips and G.GAME.current_round.hands_left == 0 then
+            local chosen_sigil = ABN.PokerHandToSigil[context.scoring_name]
+			chosen_sigil = chosen_sigil and chosen_sigil.key
+			if #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+				G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+				G.E_MANAGER:add_event(Event({
+					func = function()
+						-- Fallback for hands with no associated sigil
+						SMODS.add_card(chosen_sigil and {key = chosen_sigil} or {set = "sigils"})
+						G.GAME.consumeable_buffer = G.GAME.consumeable_buffer - 1
+						return true
+					end
+				}))
+			end
+			return {message = localize("k_abn_plus_sigil")}
         end
     end,
+
     abn_artist_credits = {
         artist = "Flote"
     },

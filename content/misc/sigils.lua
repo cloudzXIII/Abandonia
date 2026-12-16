@@ -27,6 +27,9 @@ ABN.Sigil = SMODS.Consumable:extend {
 
 	inject = function(self)
 		ABN.Sigil.super.inject(self)
+		if ABN.PokerHandToSigil[self.abn_sigil_hand] then
+			error("Attempt to register sigil for duplicate hand: "..self.abn_sigil_hand)
+		end
 		ABN.PokerHandToSigil[self.abn_sigil_hand] = self
 	end,
 
@@ -78,7 +81,9 @@ ABN.Sigil = SMODS.Consumable:extend {
 		end
 
 		if context.before and card.area == G.vouchers and card.ability.extra.used and context.scoring_name == self.abn_sigil_hand then
-			return {level_up = true}
+			return {
+				level_up = 1 + #SMODS.find_card("j_abn_example_joker")
+			}
 		end
 
 		if (context.after or context.debuffed_hand) and card.area == G.vouchers and card.ability.extra.used then
@@ -1264,7 +1269,7 @@ ABN.Sigil {
 ABN.Sigil {
   key = "malphas",
   pos = { x = 1, y = 3 },
-  abn_sigil_hand = "Full House",
+  abn_sigil_hand = "abn_Spectrum House",
   abn_sigil_min = 5,
 
   abn_sigil_filter = function(self, card, other_card)
@@ -1836,7 +1841,6 @@ SMODS.Consumable {
     if #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
       G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
       G.E_MANAGER:add_event(Event({
-        trigger = 'before',
         func = function()
           -- Fallback for hands with no associated sigil
           SMODS.add_card(target_sigil and {key = target_sigil} or {set = "sigils"})

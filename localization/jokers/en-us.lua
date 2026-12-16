@@ -3195,9 +3195,16 @@ return {
       j_abn_example_joker = {
         name = "Example Joker",
         text = {
-          "Creates the {C:sigils}Sigil{} card for",
-          "final played {C:attention}poker hand{}",
-          "of round",
+          {
+            "Creates the {C:sigils}Sigil{} card for final",
+            "played {C:attention}poker hand{} of round",
+          },
+          {
+            "When a {C:sigils}Sigil{} is used, level",
+            "up its hand {C:attention}1{} additional time,",
+            "and all cards held in hand",
+            "permanently gain {C:chips}+#1#{} Chips"
+          }
         }
       },
 
