@@ -1201,7 +1201,6 @@ SMODS.Back {
     },
 
     -- Same pattern as Photometry / Synesthetic Circle: drop vanilla suits, create the modded ones.
-    -- Diamonds are kept by only excluding the other three vanilla suits.
     initial_deck = {
         suits = { "Hearts", "Spades", "Clubs", "Diamonds" },
         exclude = true,
