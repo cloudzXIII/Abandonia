@@ -307,7 +307,7 @@ return {
         text = {
 		  "All starting cards have {C:attention}Stone{} {C:dark_edition}Enhancement{}",
 		  "Start with {C:abn_coin}Coins{}, {C:abn_chalice}Chalices,",
-		  "{C:abn_arrow}Arrows{}, {C:abn_shield}Shields{}, and",
+		  "{C:abn_arrow}Arrows{}, {C:abn_shield}Shields{}, {C:diamonds}Diamonds{}, and",
 		  "the {C:attention,T:v_abn_ace_relic}Ace Relic{} Voucher",
 		  "{C:attention}Non-Null{} hands {C:mult}cannot{} score",
         }

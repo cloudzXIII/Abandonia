@@ -1200,9 +1200,9 @@ SMODS.Back {
         vouchers = { "v_abn_ace_relic" },
     },
 
-    -- Same pattern as Photometry / Synesthetic Circle: drop vanilla suits, create the modded ones.
+    -- Same pattern as Photometry / Synesthetic Circle: drop vanilla suits (except Diamonds), create the modded ones.
     initial_deck = {
-        suits = { "Hearts", "Spades", "Clubs", "Diamonds" },
+        suits = { "Hearts", "Spades", "Clubs" },
         exclude = true,
     },
 
