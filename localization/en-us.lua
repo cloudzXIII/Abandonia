@@ -961,6 +961,8 @@ return {
       k_abn_destroyed = "Destroyed!",
 	  k_abn_redraw_cards = "Redraw Cards",
 
+      k_abn_harden_deck_warning = "Non-Null hands cannot score",
+
       -- Credits
       k_abn_lead_dev = "Lead Dev",
       k_abn_coder = "Coder",

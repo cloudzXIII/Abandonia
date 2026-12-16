@@ -137,13 +137,12 @@ return {
         }
       },
 
-
       j_abn_agent_jimbo = {
         name = "Agent Jimbo",
         text = {
           {
-            "All {C:attention}Consumables{} cost twice as much",
-            "but gain {C:attention}random{} {C:dark_edition}Editions{} upon purchase",
+            "{C:attention}Consumables{} with {C:dark_edition}Editions{} in shop slots are",
+            "never more expensive than their {C:money}base prices"
           },
           {
             "When a {C:attention}6{} is scored, this Joker",
@@ -815,14 +814,14 @@ return {
         name = "Ballistic Glass Joker",
         text = {
           {
-            "{C:attention}Glass{} cards don't {C:attention}shatter{}",
+            "{C:attention}Glass{} cards and jokers don't {C:attention}shatter",
           },
           {
             "Each {C:attention}Glass{} card {C:attention}held{} in",
             "hand gives {X:mult,C:white}X#1#{} Mult",
           },
           {
-            "{C:attention}Glass{} cards give {X:chips,C:white}X#2#{} Chips",
+            "{C:attention}Glass{} cards and jokers give {X:chips,C:white}X#2#{} Chips",
             "and {C:money}-$#3#{} when scored",
           },
         },

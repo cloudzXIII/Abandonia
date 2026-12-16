@@ -1203,7 +1203,7 @@ SMODS.Back {
     -- Same pattern as Photometry / Synesthetic Circle: drop vanilla suits, create the modded ones.
     -- Diamonds are kept by only excluding the other three vanilla suits.
     initial_deck = {
-        suits = { "Hearts", "Spades", "Clubs" },
+        suits = { "Hearts", "Spades", "Clubs", "Diamonds" },
         exclude = true,
     },
 
@@ -1214,65 +1214,23 @@ SMODS.Back {
         create_shields = true,
     },
 
-    loc_vars = function(self, info_queue, back)
-        return {
-            vars = {
-                localize { type = 'name_text', key = self.config.vouchers[1], set = 'Voucher' },
-            }
-        }
-    end,
-
     apply = function(self, back)
         G.E_MANAGER:add_event(Event({
-            trigger = 'immediate',
-            blocking = false, -- don't hold up the rest of the run start while we wait
             func = function()
-                -- Wait until the deck is built AND the run is fully loaded, i.e. the
-                -- blind select screen is up and a Blind can be chosen
-                if not G.playing_cards or #G.playing_cards == 0
-                    or not G.GAME or G.STATE ~= G.STATES.BLIND_SELECT
-                    or not G.blind_select or not G.blind_select_opts then
-                    return false
-                end
-
-                -- Snapshot the originals first, the list changes while we add cards
-                local original_cards = {}
-                for _, playing_card in ipairs(G.playing_cards) do
-                    original_cards[#original_cards + 1] = playing_card
-                end
-
-                -- Duplicate each card as a fresh Stone card (same rank and suit front),
-                -- then destroy the original. Building the card with the Stone center from
-                -- the start means it sets up its rank / suit display properly.
-                for _, original_card in ipairs(original_cards) do
-                    -- Make the original Stone first, then copy it with copy_card. Copying is
-                    -- what sets the rank / suit display up correctly (building the card from
-                    -- scratch with the Stone center leaves the front unset until it's copied).
-                    original_card:set_ability(G.P_CENTERS.m_stone, nil, true)
-
-                    G.playing_card = (G.playing_card and G.playing_card + 1) or 1
-                    local stone_copy = copy_card(original_card, nil, nil, G.playing_card)
-                    stone_copy:add_to_deck()
-                    table.insert(G.playing_cards, stone_copy)
-                    G.deck:emplace(stone_copy)
-
-                    original_card:remove()
-                end
-
-                G.deck.config.card_limit = #G.playing_cards
-                G.GAME.starting_deck_size = #G.playing_cards
-                G.deck:shuffle('abn_harden')
+                for _, card in ipairs(G.playing_cards) do
+					card:set_ability("m_stone")
+				end
                 return true
             end
         }))
     end,
 
     calculate = function(self, back, context)
-        -- Anything that isn't rankless is pulled out of the scoring hand
-        if context.modify_scoring_hand and context.other_card then
-            if not ABN.is_rankless(context.other_card) then
-                return { remove_from_hand = true }
-            end
+        if context.debuff_hand and not string.find(context.scoring_name, "abn_Null") then
+            return {
+				debuff = true,
+				debuff_text = localize("k_abn_harden_deck_warning")
+			}
         end
     end,
 }
