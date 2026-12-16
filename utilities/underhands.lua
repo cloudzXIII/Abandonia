@@ -1,15 +1,7 @@
 Abandonia = SMODS.current_mod
 
-function ABN.underhand_minimum()
-	if next(SMODS.find_card("j_abn_garbage_pail_joker")) then
-		return 4
-	end
-
-	return 5
-end
-
 local function five_unique(cards, getter)
-    if #cards < ABN.underhand_minimum() then return false end
+    if #cards ~= 5 then return false end
     local seen = {}
     for _, c in ipairs(cards) do
         local v = getter(c)
@@ -45,7 +37,7 @@ Abandonia.Underhands = {
         x_mult = 1.10, x_chips = 1.10,
         l_mult = 0.05, l_chips = 0.05,
         check_hand = function(cards)
-            if #cards < ABN.underhand_minimum() then return false end
+            if #cards ~= 5 then return false end
             for _, c in ipairs(cards) do
                 if not ABN.is_light(c) then return false end
             end
@@ -59,7 +51,7 @@ Abandonia.Underhands = {
         x_mult = 1.10, x_chips = 1.10,
         l_mult = 0.05, l_chips = 0.05,
         check_hand = function(cards)
-            if #cards < ABN.underhand_minimum() then return false end
+            if #cards ~= 5 then return false end
             for _, c in ipairs(cards) do
                 if not ABN.is_dark(c) then return false end
             end
@@ -74,7 +66,7 @@ Abandonia.Underhands = {
         x_mult = 1.10, x_chips = 1.10,
         l_mult = 0.05, l_chips = 0.05,
         check_hand = function(cards)
-            if #cards < ABN.underhand_minimum() then return false end
+            if #cards ~= 5 then return false end
             for _, c in ipairs(cards) do
                 if not (c.base and c.base.nominal < 6) then return false end
             end
@@ -89,7 +81,7 @@ Abandonia.Underhands = {
         x_mult = 1.10, x_chips = 1.10,
         l_mult = 0.05, l_chips = 0.05,
         check_hand = function(cards)
-            if #cards < ABN.underhand_minimum() then return false end
+            if #cards ~= 5 then return false end
             for _, c in ipairs(cards) do
                 if not (c.base and c.base.nominal >= 7) then return false end
             end
@@ -169,7 +161,7 @@ Abandonia.Underhands = {
         end,
     },
 	
-	abn_uh_cliptomania = {
+	    abn_uh_cliptomania = {
         name = "Cliptomania",
         priority = 2,
         paint = function(c, i, t)
@@ -185,6 +177,71 @@ Abandonia.Underhands = {
             if not (PB_UTIL and PB_UTIL.has_paperclip) then return false end
             return five_unique(cards, function(c)
                 return PB_UTIL.has_paperclip(c) or nil
+            end)
+        end,
+    },
+
+    abn_uh_bastard = {
+        name = "Bastard",
+        priority = 3,
+        paint = function(c, i)
+            if i % 2 == 1 then
+                c[1], c[2], c[3], c[4] = 0.15, 0.45, 1.00, 1
+            else
+                c[1], c[2], c[3], c[4] = 0.95, 0.15, 0.15, 1
+            end
+        end,
+        x_mult = 1.15, x_chips = 1.15,
+        l_mult = 0.05, l_chips = 0.05,
+        check_hand = function(cards)
+            return five_unique(cards, function(c)
+                return c.ability and c.ability.abn_counter and c.ability.abn_counter.key
+            end)
+        end,
+    },
+
+    abn_uh_psychosphere = {
+        name = "Psychosphere",
+        priority = 4,
+        paint = function(c, i, t)
+            local glare = math.max(0, math.sin(t * 2.5 - i * math.pi / 4)) ^ 6
+            local depth = 0.5 + 0.5 * math.sin(t * 1.2 - i * math.pi / 4)
+            c[1] = 1
+            c[2] = (0.30 + 0.20 * depth) * (1 - glare) + 0.96 * glare
+            c[3] = (0.66 + 0.16 * depth) * (1 - glare) + 0.99 * glare
+            c[4] = 1
+        end,
+        x_mult = 1.15, x_chips = 1.15,
+        l_mult = 0.05, l_chips = 0.05,
+        check_hand = function(cards)
+            return five_unique(cards, function(c)
+                if not c.ability then return nil end
+                for key, obj in pairs(SMODS.Stickers) do
+                    if obj.set == "aura" and c.ability[key] then return key end
+                end
+                return nil
+            end)
+        end,
+    },
+
+    abn_uh_abhorrent = {
+        name = "Abhorrent",
+        priority = 5,
+        paint = function(c, i, t)
+            local a = math.max(0, math.sin(t * 2.2 - i * math.pi / 4)) ^ 10
+            local b = math.max(0, math.sin(t * 3.7 + i * math.pi / 2)) ^ 16
+            local glint = math.min(1, a + 0.6 * b)
+            c[1] = 0.05 + 0.70 * glint
+            c[2] = 0.04 + 0.64 * glint
+            c[3] = 0.07 + 0.83 * glint
+            c[4] = 1
+        end,
+        x_mult = 1.15, x_chips = 1.15,
+        l_mult = 0.05, l_chips = 0.05,
+        check_hand = function(cards)
+            return five_unique(cards, function(c)
+                local center = c.config and c.config.center
+                return center and center.returnia_pernicious and center.key or nil
             end)
         end,
     },
