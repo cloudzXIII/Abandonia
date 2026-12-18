@@ -2819,3 +2819,33 @@ SMODS.Voucher({
 		artist = "Mintteavee",
 	},
 })
+
+SMODS.Voucher {
+    key = "chronovore",
+    atlas = "AbandoniaVouchers",
+    pos = { x = 6, y = 6 },
+    abn_rarity = 2,
+
+    redeem = function(self, card)
+        ABN.enable_overscoring("chronovore", 4, 1)
+    end,
+	
+    abn_artist_credits = {
+        artist = "Omicra",
+    },
+}
+
+SMODS.Voucher {
+    key = "temporal_antiquity",
+    atlas = "AbandoniaVouchers",
+    pos = { x = 7, y = 6 },
+    abn_rarity = 2,
+
+    redeem = function(self, card)
+        ABN.enable_overscoring("temporal_antiquity", 2, 2)
+    end,
+	
+    abn_artist_credits = {
+        artist = "Omicra",
+    },
+}
