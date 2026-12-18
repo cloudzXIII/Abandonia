@@ -566,6 +566,26 @@ return {
           "{C:attention}Editions{} and {C:attention}Enhancements{}",
         }
       },
+	  v_abn_chronovore = {
+        name = "chronovore",
+        text = {
+          "Unlocks {C:attention}Overscoring 4{}",
+          "Beating a {C:attention}Boss Blind{} with {C:attention}4X{} its requirement",
+          "increases blind scaling by {C:attention}1{} ante",
+          "increases blind {C:money}payouts{}",
+          "and raises the {C:attention}Win Ante{} by {C:attention}1{}",
+        }
+      },
+	  v_abn_temporal_antiquity = {
+        name = "Temporal Antiquity",
+        text = {
+          "Unlocks {C:attention}Overscoring 2{}",
+          "Beating a {C:attention}Boss Blind{} with {C:attention}2X{} its requirement",
+          "increases blind scaling by {C:attention}2{} antes",
+          "increases blind {C:money}payouts{}",
+          "and raises the {C:attention}Win Ante{} by {C:attention}2{}",
+        }
+      },
 	  --#endregion
     },
   },
