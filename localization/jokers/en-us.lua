@@ -11345,6 +11345,43 @@ return {
 		}
       },
 	  
+	  j_abn_kawami_joker = {
+        name = "Kawami Joker",
+        text = {
+		  {
+            "Unlocks {C:attention}Overscoring 2{}",
+          },
+          {
+            "Gains the {C:attention}base{} {C:chips}Chips{} and {C:mult}Mult{} of the {C:attention}winning hand{}",
+          },
+          {
+            "If the score {C:attention}catches fire{}",
+            "create a {C:dark_edition}Negative{} {C:abn_perishable}Perishable{} {C:attention}Food{} Joker",
+            "with a {C:money}sell value{} of {C:money}$0{}",
+            "{C:inactive}Currently: {C:chips}+#1#{} {C:inactive}Chips and {C:mult}+#2#{} {C:inactive}Mult{}",
+          },
+		}
+      },
+	  
+	  j_abn_a_better_tomorrow = {
+        name = "A Better Tomorrow",
+        text = {
+		  {
+            "Unlocks {C:attention}Overscoring 2{} and {C:attention}Overscoring 4{}",
+			"Unlocks {C:attention}Amplification{} for {C:attention}Vanilla{} {C:dark_edition}Enhancements{}",
+          },
+          {
+            "Prevents {C:red}death{} and returns you to {C:attention}Ante 1{}"
+          },
+          {
+            "Each Joker gives {X:mult,C:white}XMult{} and {X:chips,C:white}XChips{}",
+            "{C:attention}equal{} to its {C:money}sell value{}",
+          },
+		}
+      },
+	  
+	  
+	  
     },
 	Other = {
       -- Bio Blueprint tooltips
