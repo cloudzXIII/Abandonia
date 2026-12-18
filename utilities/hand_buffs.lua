@@ -61,6 +61,30 @@ function ABN.get_hand_buff(key)
     return ABN.hand_buffs[key]
 end
 
+ABN.vanilla_buff_keys = {
+    m_bonus = true, m_mult = true, m_wild = true, m_gold = true,
+    m_lucky = true, m_glass = true, m_steel = true, m_stone = true,
+}
+
+function ABN.unlock_hand_buffs(id, group)
+    G.GAME.abn_buff_sources = G.GAME.abn_buff_sources or {}
+    G.GAME.abn_buff_sources[id] = group
+end
+
+function ABN.lock_hand_buffs(id)
+    if G.GAME.abn_buff_sources then G.GAME.abn_buff_sources[id] = nil end
+end
+
+function ABN.hand_buff_unlocked(key)
+    local is_vanilla = ABN.vanilla_buff_keys[key]
+    for _, group in pairs(G.GAME.abn_buff_sources or {}) do
+        if group == "all" or (group == "vanilla" and is_vanilla) or (group == "modded" and not is_vanilla) then
+            return true
+        end
+    end
+    return false
+end
+
 function ABN.get_applied_buffs(cards)
     local counts = {}
     for _, card in ipairs(cards or {}) do
@@ -75,7 +99,7 @@ function ABN.get_applied_buffs(cards)
     local applied = {}
     for key, count in pairs(counts) do
         local power = count - ((G.GAME.abn_buff_requirement or 5) - 1)
-        if power > 0 and ABN.get_hand_buff(key) then
+        if power > 0 and ABN.hand_buff_unlocked(key) and ABN.get_hand_buff(key) then
             applied[#applied + 1] = { key = key, power = power }
         end
     end
