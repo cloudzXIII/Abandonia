@@ -16,22 +16,6 @@ SMODS.Joker {
         return { vars = { card.ability.extra.xchips_mod, card.ability.extra.xchips, num, denom } }
     end,
 
-	add_to_deck = function(self, joker, from_debuff)
-		for _, card in ipairs(G.playing_cards) do
-			if SMODS.has_enhancement(card, "m_stone") or SMODS.has_enhancement(card, "m_abn_petroleum") then
-				card:set_sprites(card.config.center, card.config.card)
-			end
-		end
-	end,
-
-	remove_from_deck = function(self, joker, from_debuff)
-		for _, card in ipairs(G.playing_cards) do
-			if SMODS.has_enhancement(card, "m_stone") or SMODS.has_enhancement(card, "m_abn_petroleum") then
-				card:set_sprites(card.config.center, card.config.card)
-			end
-		end
-	end,
-
     calculate = function(self, card, context)
         if context.individual and context.cardarea == G.play then
             if SMODS.has_enhancement(context.other_card, "m_abn_petroleum") then

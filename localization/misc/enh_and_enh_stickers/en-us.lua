@@ -322,6 +322,22 @@ return {
           "if the score {C:red,E:2}catches fire",
         },
       },
+      m_abn_oilfire_retained = {
+        name = "Oilfire Card",
+        text = {
+          "{C:mult}+#1#{} Mult, {C:red}-$#2#{}",
+          "{C:green}#3# in #4#{} Chance",
+          "to {C:red}self-destruct{}",
+        },
+      },
+      m_abn_monitor_retained = {
+        name = "Monitor Card",
+        text = {
+          "Gives {X:mult,C:white}^Mult{} equal to",
+          "number of scoring {V:1}#1#{}",
+          "{s:0.8}Suit changes every round",
+        },
+      },
     },
     Other = {
       --#region ENHANCEMENT STICKERS

@@ -1225,7 +1225,7 @@ SMODS.Back {
     end,
 
     calculate = function(self, back, context)
-        if context.debuff_hand and not string.find(context.scoring_name, "abn_Null") then
+        if context.debuff_hand and not string.find(context.scoring_name, "abn_Slate") then
             return {
 				debuff = true,
 				debuff_text = localize("k_abn_harden_deck_warning")

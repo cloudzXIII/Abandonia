@@ -59,7 +59,7 @@ SMODS.Enhancement({
     if context.main_scoring and context.cardarea == G.play then
       return {
         mult = cae.mult,
-        dollars = -cae.dollars
+        dollars = #SMODS.find_card("j_abn_inferno_comedian") == 0 and -cae.dollars
       }
     end
     if

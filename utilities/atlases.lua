@@ -140,7 +140,7 @@ SMODS.Atlas({
 
 SMODS.Atlas({
   key = 'InvasionBlinds',
-  path = 'blinds/blindstwo.png',
+  path = 'blinds/blinds4.png',
   px = 34,
   py = 34,
   frames = 21,

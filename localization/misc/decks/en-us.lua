@@ -309,7 +309,7 @@ return {
 		  "Start with {C:abn_coin}Coins{}, {C:abn_chalice}Chalices,",
 		  "{C:abn_arrow}Arrows{}, {C:abn_shield}Shields{}, {C:diamonds}Diamonds{}, and",
 		  "the {C:attention,T:v_abn_ace_relic}Ace Relic{} Voucher",
-		  "{C:attention}Non-Null{} hands {C:mult}cannot{} score",
+		  "{C:attention}Non-Slate{} hands {C:mult}cannot{} score",
         }
       },
     },

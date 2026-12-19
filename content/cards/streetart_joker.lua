@@ -18,22 +18,6 @@ SMODS.Joker {
 	end
 	return false
   end,
-
-  add_to_deck = function(self, joker, from_debuff)
-    for _, card in ipairs(G.playing_cards) do
-      if SMODS.has_enhancement(card, "m_stone") then
-        card:set_sprites(card.config.center, card.config.card)
-      end
-    end
-  end,
-
-  remove_from_deck = function(self, joker, from_debuff)
-    for _, card in ipairs(G.playing_cards) do
-      if SMODS.has_enhancement(card, "m_stone") then
-        card:set_sprites(card.config.center, card.config.card)
-      end
-    end
-  end,
   
   abn_artist_credits = {
     artist = "EverSoNitro",

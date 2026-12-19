@@ -431,16 +431,15 @@ ABN.NewestiaBlind({
 	boss_colour = HEX("efc03c"),
 	calculate = function(self, blind, context)
 		if context.debuff_hand and not blind.disabled then
-			if context.check then
-				local scoring_name, _, _, scoring_hand = G.FUNCS.get_poker_hand_info(G.hand.highlighted)
-				if #context.scoring_hand < #G.hand.highlighted or context.scoring_name == "High Card" then
-					return {debuff = true}
-				end
-			else
-				blind.triggered = #context.scoring_hand < #context.full_hand or context.scoring_name == "High Card"
-				if blind.triggered then
-					return {debuff = true}
-				end
+			local msg = nil
+			if context.scoring_name == "High Card" then
+				msg = "highcard"
+			elseif #context.scoring_hand < #context.full_hand then
+				msg = "allscore"
+			end
+			if msg then
+				blind.triggered = not context.check
+				return {debuff = true, debuff_text = localize("k_abn_warning_new_telepath_"..msg)}
 			end
 		end
 	end,
@@ -1198,7 +1197,7 @@ ABN.NewestiaBlind({
 			}))
 		elseif context.debuff_hand and not G.GAME.bl_abn_new_runic_leaf_satisfied then
 			blind.triggered = true
-			return {debuff = true}
+			return {debuff = true, debuff_text = localize("k_abn_warning_new_runic_leaf")}
 		elseif context.after and G.GAME.bl_abn_new_runic_leaf_satisfied then
 			G.E_MANAGER:add_event(Event({
 				func = function()

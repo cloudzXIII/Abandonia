@@ -949,26 +949,26 @@ SMODS.PokerHand {
 }
 
 
--- Null Hands
+-- Slate Hands
 
-local function get_null_cards(hand)
-    local null_cards = {}
+local function get_slate_cards(hand)
+    local slate_cards = {}
 
     for _, card in ipairs(hand) do
         -- rankless by nature, but currently retaining rank and suit
         if ABN.is_rankless(card)
         and not SMODS.has_no_rank(card)
         and not SMODS.has_no_suit(card) then
-            table.insert(null_cards, card)
+            table.insert(slate_cards, card)
         end
     end
 
-    return null_cards
+    return slate_cards
 end
 
 
 SMODS.PokerHand {
-    key = 'Null Flush',
+    key = 'Slate Flush',
     visible = false,
     chips = 100,
     mult = 8,
@@ -984,7 +984,7 @@ SMODS.PokerHand {
     },
 
     evaluate = function(parts, hand)
-        local cards = get_null_cards(hand)
+        local cards = get_slate_cards(hand)
         if #cards < 5 then return {} end
 
         return get_flush(cards)
@@ -992,7 +992,7 @@ SMODS.PokerHand {
 }
 
 SMODS.PokerHand {
-    key = 'Null Straight',
+    key = 'Slate Straight',
     visible = false,
     chips = 100,
     mult = 6,
@@ -1008,7 +1008,7 @@ SMODS.PokerHand {
     },
 
     evaluate = function(parts, hand)
-        local cards = get_null_cards(hand)
+        local cards = get_slate_cards(hand)
         if #cards < 5 then return {} end
 
         return get_straight(
@@ -1021,7 +1021,7 @@ SMODS.PokerHand {
 }
 
 SMODS.PokerHand {
-    key = 'Null House',
+    key = 'Slate House',
     visible = false,
     chips = 100,
     mult = 5,
@@ -1037,7 +1037,7 @@ SMODS.PokerHand {
     },
 
     evaluate = function(parts, hand)
-        local cards = get_null_cards(hand)
+        local cards = get_slate_cards(hand)
         if #cards < 5 then return {} end
 
         local threes = get_X_same(3, cards)
@@ -1056,7 +1056,7 @@ SMODS.PokerHand {
 }
 
 SMODS.PokerHand {
-    key = 'Null Straight Flush',
+    key = 'Slate Straight Flush',
     visible = false,
     chips = 200,
     mult = 16,
@@ -1072,7 +1072,7 @@ SMODS.PokerHand {
     },
 
     evaluate = function(parts, hand)
-        local cards = get_null_cards(hand)
+        local cards = get_slate_cards(hand)
         if #cards < 5 then return {} end
 
         local straight = get_straight(
@@ -1095,7 +1095,7 @@ SMODS.PokerHand {
 }
 
 SMODS.PokerHand {
-    key = 'Null Five of a Kind',
+    key = 'Slate Five of a Kind',
     visible = false,
     chips = 240,
     mult = 24,
@@ -1111,7 +1111,7 @@ SMODS.PokerHand {
     },
 
     evaluate = function(parts, hand)
-        local cards = get_null_cards(hand)
+        local cards = get_slate_cards(hand)
         if #cards < 5 then return {} end
 
         return get_X_same(5, cards)
@@ -1119,7 +1119,7 @@ SMODS.PokerHand {
 }
 
 SMODS.PokerHand {
-    key = 'Null Spectrum',
+    key = 'Slate Spectrum',
     visible = false,
     chips = 140,
     mult = 12,
@@ -1135,7 +1135,7 @@ SMODS.PokerHand {
     },
 
     evaluate = function(parts, hand)
-        local cards = get_null_cards(hand)
+        local cards = get_slate_cards(hand)
         if #cards < 5 then return {} end
 
         local suits = {}
@@ -1155,7 +1155,7 @@ SMODS.PokerHand {
 }
 
 SMODS.PokerHand {
-    key = 'Null Skeet Straight',
+    key = 'Slate Skeet Straight',
     visible = false,
     chips = 200,
     mult = 16,
@@ -1171,7 +1171,7 @@ SMODS.PokerHand {
     },
 
     evaluate = function(parts, hand)
-        local cards = get_null_cards(hand)
+        local cards = get_slate_cards(hand)
         if #cards < 5 then return {} end
 
         local straight = get_straight(

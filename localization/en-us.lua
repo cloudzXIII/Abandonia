@@ -961,7 +961,7 @@ return {
       k_abn_destroyed = "Destroyed!",
 	  k_abn_redraw_cards = "Redraw Cards",
 
-      k_abn_harden_deck_warning = "Non-Null hands cannot score",
+      k_abn_harden_deck_warning = "Non-Slate hands cannot score",
 
       -- Credits
       k_abn_lead_dev = "Lead Dev",
@@ -1306,13 +1306,13 @@ return {
 	  ['abn_Skeet Straight'] = "Skeet Straight",
 	  ['abn_Skeet Flush'] = "Skeet Flush",
 	  ['abn_Skeet Spectrum'] = "Skeet Spectrum",
-	  ['abn_Null Flush'] = "Null Flush",
-	  ['abn_Null Straight'] = "Null Straight",
-	  ['abn_Null House'] = "Null House",
-	  ['abn_Null Straight Flush'] = "Null Straight Flush",
-	  ['abn_Null Five of a Kind'] = "Null Five of a Kind",
-	  ['abn_Null Spectrum'] = "Null Spectrum",
-	  ['abn_Null Skeet Straight'] = "Null Skeet Straight",
+	  ['abn_Slate Flush'] = "Slate Flush",
+	  ['abn_Slate Straight'] = "Slate Straight",
+	  ['abn_Slate House'] = "Slate House",
+	  ['abn_Slate Straight Flush'] = "Slate Straight Flush",
+	  ['abn_Slate Five of a Kind'] = "Slate Five of a Kind",
+	  ['abn_Slate Spectrum'] = "Slate Spectrum",
+	  ['abn_Slate Skeet Straight'] = "Slate Skeet Straight",
 
       -- Paperback Crossmod
       ['abn_Rapture'] = 'Rapture',
@@ -1428,31 +1428,31 @@ return {
         "A Straight Spectrum containing",
         "only ranks 10 though 14"
 	  },
-	  ['abn_Null Flush'] = {
+	  ['abn_Slate Flush'] = {
         "A Flush made of",
         "cards that shouldn't have suits"
 	  },
-	  ['abn_Null Straight'] = {
+	  ['abn_Slate Straight'] = {
         "A Straight made of",
         "cards that shouldn't have suits"
 	  },
-	  ['abn_Null House'] = {
+	  ['abn_Slate House'] = {
         "A Full House made of",
         "cards that shouldn't have suits"
 	  },
-	  ['abn_Null Straight Flush'] = {
+	  ['abn_Slate Straight Flush'] = {
         "A Straight Flush made of",
         "cards that shouldn't have suits"
 	  },
-	  ['abn_Null Five of a Kind'] = {
+	  ['abn_Slate Five of a Kind'] = {
         "A Five of a Kind made of",
         "cards that shouldn't have suits"
 	  },
-	  ['abn_Null Spectrum'] = {
+	  ['abn_Slate Spectrum'] = {
         "A Spectrum made of",
         "cards that shouldn't have suits"
 	  },
-	  ['abn_Null Skeet Straight'] = {
+	  ['abn_Slate Skeet Straight'] = {
         "A Skeet Straight made of",
         "cards that shouldn't have suits"
 	  },

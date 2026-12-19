@@ -340,7 +340,7 @@ ABN.EnhSticker {
     if context.joker_main then
       return {
         xmult = self.config.extra.xmult,
-        dollars = -self.config.extra.dollars
+        dollars = #SMODS.find_card("j_abn_inferno_comedian") == 0 and -self.config.extra.dollars
       }
     end
     if (context.after

@@ -9,13 +9,13 @@ SMODS.Blind({
   atlas = "AbandoniaBlinds",
   pos = { x = 0, y = 9 },
   boss_colour = HEX("9e4d6e"),
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     -- Triggered when entering the blind
     if context.setting_blind then
       G.GAME.MagnetChips = G.GAME.blind.chips
     end
 
-    if context.first_hand_drawn and not G.GAME.blind.disabled then
+    if context.first_hand_drawn and not blind.disabled then
       --blind size increases by 5% for each $ in G.GAME.dollars
       local multiplier = 1 + (0.05 * math.max(0, G.GAME.dollars))
 
@@ -139,8 +139,8 @@ SMODS.Blind({
   pos = { x = 0, y = 14 },
   boss_colour = HEX("4f6c74"),
 
-  calculate = function(self, card, context)
-    if context.modify_scoring_hand then
+  calculate = function(self, blind, context)
+    if context.modify_scoring_hand and not blind.disabled then
       if context.full_hand and #context.full_hand > 0 then
         local first_card = context.full_hand[1]
         local last_card = context.full_hand[#context.full_hand]
@@ -173,6 +173,7 @@ SMODS.Blind({
   pos = { x = 0, y = 16 },
   boss_colour = HEX("e0483e"),
   debuff_hand = function(self, cards, hand, handname, check)
+    if G.GAME.blind.disabled then return end
     local suits = {}
     for k, v in pairs(cards) do
       if not suits[v.base.suit] then
@@ -224,7 +225,7 @@ SMODS.Blind({
   atlas = "AbandoniaBlinds",
   pos = { x = 0, y = 5 },
   boss_colour = HEX("ce54cc"),
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     -- Triggered when entering the blind
     if context.setting_blind and not G.GAME.blind.disabled then
       G.E_MANAGER:add_event(Event({
@@ -462,6 +463,7 @@ SMODS.Blind({
   pos = { x = 0, y = 8 },
   boss_colour = HEX("db6e3b"),
   debuff_hand = function(self, cards, hand, handname, check)
+    if G.GAME.blind.disabled then return end
     local no = true
     for k, v in pairs(cards) do
       if v:is_face() then
@@ -485,7 +487,7 @@ SMODS.Blind({
     G.GAME.EdgingHands = 0
   end,
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     if context.final_scoring_step and not G.GAME.blind.disabled then
       G.GAME.EdgingHands = (G.GAME.EdgingHands or 0) + 1
       if G.GAME.EdgingHands % 2 == 1 then
@@ -534,7 +536,9 @@ SMODS.Blind({
     return ABN.count_jokers() > 0
   end,
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
+    if blind.disabled then return end
+
     -- Before scoring: reset counters
     if context.before then
       G.GAME.PinkRTriggers = 0
@@ -1083,7 +1087,7 @@ SMODS.Blind({
     G.GAME.EdgingHands = 0
   end,
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     if context.final_scoring_step and not G.GAME.blind.disabled then
       G.GAME.EdgingHands = (G.GAME.EdgingHands or 0) + 1
       if G.GAME.EdgingHands % 2 ~= 1 then
@@ -1101,7 +1105,7 @@ SMODS.Blind({
   atlas = "AbandoniaBlinds",
   pos = { x = 0, y = 63 },
   boss_colour = HEX("58605e"),
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     -- Triggered when entering the blind: back up original chips and reset flag
     if context.setting_blind then
       G.GAME.SpectralChips = G.GAME.blind.chips
@@ -1216,7 +1220,7 @@ SMODS.Blind({
     SMODS.change_discard_limit(-1)
   end,
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     if context.setting_blind and not G.GAME.blind.disabled then
       SMODS.change_play_limit(1)
       SMODS.change_discard_limit(1)
@@ -1298,7 +1302,7 @@ SMODS.Blind({
   boss_colour = HEX("42d0c4"),
   mult = 2,
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     if context.before and not G.GAME.blind.disabled then
       -- Pick a random effect
       local effect = pseudorandom('calamity_choice', 1, 4)
@@ -1362,7 +1366,7 @@ SMODS.Blind({
         if result < G.GAME.blind.chips then
           local jokers_to_destroy = {}
           ABN.all_jokers(function(joker)
-            if not SMODS.is_eternal(joker, card) then
+            if not SMODS.is_eternal(joker, blind) then
               table.insert(jokers_to_destroy, joker)
             end
           end)
@@ -1394,7 +1398,7 @@ SMODS.Blind({
   pos = { x = 0, y = 67 }, --six seveennnn /srs
   boss_colour = HEX("fde698"),
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     -- trigger every hand
     if context.hand_drawn then
       G.GAME.EdgingHands = (G.GAME.EdgingHands or 0) + 1
@@ -1471,11 +1475,17 @@ SMODS.Blind({
   pos = { x = 0, y = 69 }, -- nice
   boss_colour = HEX("c292a1"),
 
-  calculate = function(self, card, context)
-    if G.hand and G.hand.highlighted then
+  calculate = function(self, blind, context)
+    if G.hand and G.hand.highlighted and not blind.disabled then
       for i = 1, #G.hand.highlighted do
         G.hand.highlighted[i].ability.forced_selection = true
       end
+    end
+  end,
+  
+  disable = function(self)
+    for _, c in ipairs(G.playing_cards) do
+      c.ability.forced_selection = nil
     end
   end,
 })
@@ -1493,7 +1503,8 @@ SMODS.Blind({
     return G.GAME.modifiers.Toxic or G.GAME.modifiers.Menacing or G.GAME.modifiers.Honor
   end,
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
+    if blind.disabled then return end
     if context.setting_blind then
       G.E_MANAGER:add_event(Event({
         trigger = 'after',
@@ -1503,7 +1514,6 @@ SMODS.Blind({
 
           G.hand.config.highlighted_limit = 9999
 
-          local discarded_count = 0
           local any_selected = false
 
           local half_deck_size = math.floor(#G.deck.cards / 2)
@@ -1572,7 +1582,7 @@ SMODS.Blind({
   boss_colour = HEX("b52d2d"),
   mult = 1,
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     if context.setting_blind and not G.GAME.blind.disabled then
       G.GAME.WaffleChips = G.GAME.blind.chips
       
@@ -1670,7 +1680,7 @@ SMODS.Blind({
   pos = { x = 0, y = 64 },
   boss_colour = HEX("e57a10"),
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     if context.individual and context.cardarea == G.play and not G.GAME.blind.disabled then
       G.GAME.blind.chips = math.floor(G.GAME.blind.chips * 1.04)
       G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
@@ -1713,9 +1723,16 @@ SMODS.Blind({
   boss_colour = HEX("4895a7"),
 
   calculate = function(self, blind, context)
-    if context.abn_playing_cards_rearranged or context.abn_jokers_rearranged then
-      G.GAME.blind.chips = math.floor(G.GAME.blind.chips * 1.02)
-      G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+    if context.setting_blind then
+      G.GAME.abn_ff_original_chips = blind.chips
+    elseif (context.abn_playing_cards_rearranged or context.abn_jokers_rearranged) and not blind.disabled then
+      blind.chips = math.floor(blind.chips * 1.02)
+      blind.chip_text = number_format(blind.chips)
+    elseif context.blind_disabled then
+      blind.chips = G.GAME.abn_ff_original_chips
+      blind.chip_text = number_format(blind.chips)
+    elseif context.blind_defeated then
+      G.GAME.abn_ff_original_chips = nil
     end
   end
 })
@@ -1730,7 +1747,7 @@ SMODS.Blind({
   boss_colour = HEX("30e45d"),
   mult = 1,
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     if context.setting_blind and not G.GAME.blind.disabled then
       G.GAME.BitterChips = G.GAME.blind.chips
       
@@ -1779,7 +1796,7 @@ SMODS.Blind({
     end
   end,
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     if context.before and context.scoring_hand and context.scoring_name then
 		G.GAME.blind.mm_last_level = G.GAME.hands[context.scoring_name].level
 	end
@@ -1806,26 +1823,26 @@ SMODS.Blind({
   pos = { x = 0, y = 69 },
   boss_colour = HEX("5dd8dc"),
 
-  debuff_hand = function(self, cards, hand, handname, check)
-    if G.GAME.blind.disabled or #cards == 0 then return end
-
-    for i = 1, #cards do
-      local c = cards[i]
-      local is_l = ABN.is_light and ABN.is_light(c)
-      local is_d = ABN.is_dark and ABN.is_dark(c)
-
-      if is_l and is_d then
-        return true
+  calculate = function(self, blind, context)
+    if blind.disabled then return end
+    if context.debuff_hand then
+      local mode = G.GAME.hands_played % 2
+      local fail = false
+      for _, c in ipairs(context.scoring_hand) do
+        if (mode == 0 and ABN.is_dark(c)) or (mode == 1 and ABN.is_light(c)) then
+          fail = true
+          break
+        end
+      end
+      if fail then
+        blind.triggered = not context.check
+        return {
+          debuff = true,
+          debuff_text = localize("k_abn_warning_teal_tower"..(mode == 0 and "_odd" or "_even"))
+        }
       end
     end
-
-    local first_is_light = ABN.is_light(cards[1])
-    for i = 2, #cards do
-      if ABN.is_light(cards[i]) ~= first_is_light then
-        return true
-      end
-    end
-  end,
+  end
 })
 -- Hazard Blinds
 -- Hazard Heart
@@ -1840,7 +1857,7 @@ SMODS.Blind({
   pos = { x = 0, y = 21 },
   boss_colour = HEX("9e4d6e"),
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     -- Triggered when entering the blind to save the original requirement
     if context.setting_blind then
       G.GAME.MagnetChips = G.GAME.blind.chips
@@ -1903,7 +1920,7 @@ SMODS.Blind({
         end
       end
       if dark + light + wilds >= 2 then
-        return {debuff = true}
+        return {debuff = true, debuff_text = localize("k_abn_warning_hazard_star")}
       end
     end
   end,
@@ -1987,6 +2004,9 @@ SMODS.Blind({
   pos = { x = 0, y = 25 },
   boss = { showdown = true, hazard_blind = true },
   boss_colour = HEX("c78bb3"),
+  get_loc_debuff_text = function(self)
+    return localize("k_abn_warning_hazard_pin")
+  end,
   calculate = function(self, blind, context)
     if not blind.disabled then
       if context.debuff_card and context.debuff_card.ability and context.debuff_card.ability.set == 'Joker' then
@@ -2195,6 +2215,9 @@ SMODS.Blind({
   atlas = "AbandoniaBlinds",
   pos = { x = 0, y = 28 },
   boss_colour = HEX("e0483e"),
+  get_loc_debuff_text = function(self)
+    return localize("k_abn_warning_hazard_oracle")
+  end,
   debuff_hand = function(self, cards, hand, handname, check)
     local suits = {}
     for k, v in pairs(cards) do
@@ -2277,7 +2300,10 @@ SMODS.Blind({
   pos = { x = 0, y = 17 },
   boss_colour = HEX("ce54cc"),
 
-  calculate = function(self, card, context)
+  get_loc_debuff_text = function(self)
+    return localize("k_abn_warning_hazard_cherry")
+  end,
+  calculate = function(self, joker, context)
     -- Triggered when entering the blind
     if context.setting_blind and not G.GAME.blind.disabled then
       G.E_MANAGER:add_event(Event({
@@ -2430,6 +2456,9 @@ SMODS.Blind({
   pos = { x = 0, y = 18 },
   boss = { showdown = true, hazard_blind = true },
   boss_colour = HEX("9facc4"),
+  get_loc_debuff_text = function(self)
+    return localize("k_abn_warning_hazard_tear")
+  end,
   calculate = function(self, blind, context)
     if context.after and not self.triggered and not G.GAME.blind.disabled then
       self.triggered = true
@@ -2486,6 +2515,7 @@ SMODS.Blind({
   pos = { x = 0, y = 20 },
   boss_colour = HEX("db6e3b"),
   debuff_hand = function(self, cards, hand, handname, check)
+    if G.GAME.blind.disabled then return end
     local no = true
     for k, v in pairs(cards) do
       if v:get_id() == 12 or v:get_id() == 13 then
@@ -2494,6 +2524,9 @@ SMODS.Blind({
     end
     return no
   end,
+  get_loc_debuff_text = function(self)
+    return localize("k_abn_warning_hazard_crown")
+  end
 })
 
 SMODS.Blind({
@@ -2848,13 +2881,15 @@ SMODS.Blind({
   pos = { x = 0, y = 30 },
   boss_colour = HEX("bde35b"),
 
+  get_loc_debuff_text = function(self)
+    return localize("k_abn_warning_hazard_anchor")
+  end,
+
   defeat = function(self)
     G.GAME.EdgingHands = 0
   end,
 
-
-
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     if context.final_scoring_step and not G.GAME.blind.disabled then
       G.GAME.EdgingHands = (G.GAME.EdgingHands or 0) + 1
       if G.GAME.EdgingHands % 2 == 1 then
@@ -2882,7 +2917,8 @@ SMODS.Blind({
       if hand_level > 3 then
         blind.triggered = true
         return {
-          debuff = true
+          debuff = true,
+          debuff_text = localize("k_abn_warning_hazard_r")
         }
       end
     end
@@ -2929,7 +2965,8 @@ SMODS.Blind({
       if #context.scoring_hand == 2 then
         blind.triggered = true
         return {
-          debuff = true
+          debuff = true,
+          debuff_text = localize("k_abn_warning_hazard_e")
         }
       end
     end
@@ -3037,7 +3074,8 @@ SMODS.Blind({
       if #context.scoring_hand == 3 then
         blind.triggered = true
         return {
-          debuff = true
+          debuff = true,
+          debuff_text = localize("k_abn_warning_hazard_notequal")
         }
       end
     end
@@ -3160,6 +3198,7 @@ SMODS.Blind({
     end
   end,
 })
+
 SMODS.Blind({
   key = "hazard_rook",
   boss = { showdown = true, hazard_blind = true },
@@ -3187,7 +3226,8 @@ SMODS.Blind({
         if blind.hands[context.scoring_name] then
           blind.triggered = true
           return {
-            debuff = true
+            debuff = true,
+            debuff_text = localize("k_abn_warning_hazard_rook")
           }
         end
         if not context.check then
@@ -3197,6 +3237,7 @@ SMODS.Blind({
     end
   end
 })
+
 SMODS.Blind({
   key = "hazard_antisigma",
   boss = { showdown = true, hazard_blind = true },
@@ -3269,7 +3310,8 @@ SMODS.Blind({
         if blind.only_hand and blind.only_hand ~= context.scoring_name then
           blind.triggered = true
           return {
-            debuff = true
+            debuff = true,
+            debuff_text = localize("k_abn_warning_hazard_belphegor")
           }
         end
         if not context.check then
@@ -3345,7 +3387,7 @@ SMODS.Blind({
     end
   end,
   get_loc_debuff_text = function(self)
-    return "Must include a Spade!"
+    return localize("k_abn_warning_hazard_axe")
   end
 })
 
@@ -3452,43 +3494,28 @@ SMODS.Blind({
     return { vars = { numerator, denominator } }
   end,
 
-  -- Debuff Logic: Hand is debuffed if it doesn't have both an Even and an Odd card
-  debuff_hand = function(self, cards, hand, handname, spec)
-    if G.GAME.blind.disabled then return end
-
-    local has_even = false
-    local has_odd = false
-
-    for i = 1, #cards do
-      local id = cards[i]:get_id()
-
-      if id == 14 then
-        -- Treat Ace as Odd
-        has_odd = true
-      elseif id < 11 then
-        -- Check numeric cards 2 through 10
-        if id % 2 == 0 then
-          has_even = true
-        else
-          has_odd = true
-        end
-      end
-    end
-
-    if not (has_even and has_odd) then
-      return true
-    end
-  end,
-
-  -- Flipping Logic: 1/5 cards stay flipped when drawn to hand
   calculate = function(self, blind, context)
-    if not blind.disabled then
-      if context.stay_flipped and context.to_area == G.hand and
-          SMODS.pseudorandom_probability(blind, 'hazard_arrow_flip', 1, 5) then
-        return {
-          stay_flipped = true
-        }
+    if blind.disabled then return end
+    -- Flipping Logic: 1/5 cards stay flipped when drawn to hand
+    if context.stay_flipped and context.to_area == G.hand and
+        SMODS.pseudorandom_probability(blind, 'hazard_arrow_flip', 1, 5) then
+      return {
+        stay_flipped = true
+      }
+    end
+    -- Debuff Logic: Hand is debuffed if it doesn't have both an Even and an Odd card
+    if context.debuff_hand then
+      local even, odd = false, false
+      for _, c in ipairs(context.scoring_hand) do
+        if ABN.is_even(c) then even = true end
+        if ABN.is_odd(c) then odd = true end
+        if even and odd then return end
       end
+      blind.triggered = true
+      return {
+        debuff = true,
+        debuff_text = localize("k_abn_warning_hazard_arrow")
+      }
     end
   end,
 
@@ -3506,7 +3533,6 @@ SMODS.Blind({
   key = "hazard_tower",
   boss = { showdown = true, hazard_blind = true },
   atlas = "AbandoniaBlinds",
-  debuff = { h_size_ge = 5 },
   pos = { x = 0, y = 58 },
   boss_colour = HEX("ccff33"),
 
@@ -3522,6 +3548,16 @@ SMODS.Blind({
       end
     }))
   end,
+  calculate = function(self, blind, context)
+    if blind.disabled then return end
+    if context.debuff_hand and #context.full_hand < 5 then
+      blind.triggered = true
+      return {
+        debuff = true,
+        debuff_text = localize("k_abn_warning_hazard_tower")
+      }
+    end
+  end
 })
 
 SMODS.Blind({
@@ -3552,7 +3588,8 @@ SMODS.Blind({
       if suit_count > 4 then
         blind.triggered = true
         return {
-          debuff = true
+          debuff = true,
+          debuff_text = localize("k_abn_warning_hazard_triangle")
         }
       end
     end
@@ -3599,7 +3636,7 @@ SMODS.Blind({
   atlas = "AbandoniaBlinds",
   pos = { x = 0, y = 64 },
   boss_colour = HEX("58605e"),
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     -- Triggered when entering the blind: back up original chips
     if context.setting_blind then
       G.GAME.SpectralChips = G.GAME.blind.chips
@@ -3741,7 +3778,8 @@ SMODS.Blind({
       if hand_size == 3 or hand_size == 5 then
         blind.triggered = true
         return {
-          debuff = true
+          debuff = true,
+          debuff_text = localize("k_abn_warning_hazard_jewel_cards")
         }
       end
 
@@ -3760,7 +3798,8 @@ SMODS.Blind({
       if suit_count < 3 then
         blind.triggered = true
         return {
-          debuff = true
+          debuff = true,
+          debuff_text = localize("k_abn_warning_hazard_jewel_suits")
         }
       end
     end
@@ -3789,7 +3828,7 @@ SMODS.Blind({
     SMODS.change_discard_limit(-1)
   end,
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     if context.setting_blind and not G.GAME.blind.disabled then
       SMODS.change_play_limit(1)
       SMODS.change_discard_limit(1)
@@ -3846,7 +3885,7 @@ SMODS.Blind({
   boss_colour = HEX("42d0c4"),
   mult = 2,
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     if context.before and not G.GAME.blind.disabled then
       -- Pick a random effect
       local effect = pseudorandom('calamity_choice', 1, 7)
@@ -3932,7 +3971,7 @@ SMODS.Blind({
         if result < G.GAME.blind.chips then
           local jokers_to_destroy = {}
           ABN.all_jokers(function(joker)
-            if not SMODS.is_eternal(joker, card) then
+            if not SMODS.is_eternal(joker, blind) then
               table.insert(jokers_to_destroy, joker)
             end
           end)
@@ -3962,16 +4001,7 @@ SMODS.Blind({
   pos = { x = 0, y = 68 },
   boss_colour = HEX("fde698"),
 
-  debuff_hand = function(self, cards, hand, handname, check)
-    if G.GAME.blind.disabled then return end
-
-    -- If the current evaluated poker hand is in our banned table, block it!
-    if G.GAME.banned_labrys_hands and G.GAME.banned_labrys_hands[handname] then
-      return true
-    end
-  end,
-
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     -- trigger every hand
     if context.hand_drawn then
       G.GAME.EdgingHands = (G.GAME.EdgingHands or 0) + 1
@@ -4036,6 +4066,10 @@ SMODS.Blind({
         G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
       end
     end
+
+    if context.debuff_hand and not blind.disabled and G.GAME.banned_labrys_hands and G.GAME.banned_labrys_hands[handname] then
+      return {debuff = true, debuff_text = localize("k_abn_warning_hazard_labrys")}
+    end
   end,
 
   disable = function(self)
@@ -4098,7 +4132,7 @@ SMODS.Blind({
   mult = 7,
 
   calculate = function(self, blind, context)
-    if G.hand and G.hand.highlighted then
+    if G.hand and G.hand.highlighted and not blind.disabled then
       for i = 1, #G.hand.highlighted do
         G.hand.highlighted[i].ability.forced_selection = true
       end
@@ -4109,6 +4143,12 @@ SMODS.Blind({
       G.GAME.blind.chips = get_blind_amount(G.GAME.round_resets.ante) * G.GAME.blind.mult *
           G.GAME.starting_params.ante_scaling
       G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+    end
+  end,
+  
+  disable = function(self)
+    for _, c in ipairs(G.playing_cards) do
+      c.ability.forced_selection = nil
     end
   end,
 })
@@ -4154,7 +4194,7 @@ SMODS.Blind({
     end
   end,
 
-  calculate = function(self, card, context)
+  calculate = function(self, blind, context)
     if context.setting_blind then
       G.E_MANAGER:add_event(Event({
         trigger = 'after',
@@ -4164,7 +4204,6 @@ SMODS.Blind({
 
           G.hand.config.highlighted_limit = 9999
 
-          local discarded_count = 0
           local any_selected = false
 
           local half_deck_size = math.floor(#G.deck.cards / 2)
@@ -4201,7 +4240,7 @@ SMODS.Blind({
       }))
     end
 
-    if context.modify_scoring_hand then
+    if context.modify_scoring_hand and not context.blind_disabled then
       local is_scoring = false
       for _, scoring_card in ipairs(context.scoring_hand) do
         if scoring_card == context.other_card then
@@ -4248,11 +4287,13 @@ SMODS.Blind {
   pos = { x = 0, y = 4 },
   boss_colour = HEX("3f2c6d"),
   calculate = function(self, blind, context)
+    if blind.disabled then return end
     if context.debuff_hand then
       if context.scoring_name == "Pair" then
-        blind.triggered = true
+        blind.triggered = not context.check
         return {
-          debuff = true
+          debuff = true,
+          debuff_text = localize("k_abn_warning_blasphemous_bow")
         }
       end
     end
@@ -4269,11 +4310,13 @@ SMODS.Blind {
   pos = { x = 0, y = 5 },
   boss_colour = HEX("8570c7"),
   calculate = function(self, blind, context)
+    if blind.disabled then return end
     if context.debuff_hand then
       if context.scoring_name == "Full House" then
         blind.triggered = true
         return {
-          debuff = true
+          debuff = true,
+          debuff_text = localize("k_abn_warning_pernicious_penumbra")
         }
       end
     end
@@ -4290,11 +4333,13 @@ SMODS.Blind {
   pos = { x = 0, y = 6 },
   boss_colour = HEX("f13938"),
   calculate = function(self, blind, context)
+    if blind.disabled then return end
     if context.debuff_hand then
       if context.scoring_name == "Three of a Kind" then
         blind.triggered = true
         return {
-          debuff = true
+          debuff = true,
+          debuff_text = localize("k_abn_warning_deductible_delirium")
         }
       end
     end
@@ -4316,11 +4361,13 @@ SMODS.Blind {
   pos = { x = 0, y = 7 },
   boss_colour = HEX("82e888"),
   calculate = function(self, blind, context)
+    if blind.disabled then return end
     if context.debuff_hand then
-      if context.scoring_name == "Pair" then
+      if context.scoring_name == "Two Pair" then
         blind.triggered = true
         return {
-          debuff = true
+          debuff = true,
+          debuff_text = localize("k_abn_warning_tyrannic_tie")
         }
       end
     end
@@ -4348,20 +4395,16 @@ SMODS.Blind {
   pos = { x = 0, y = 8 },
   boss_colour = HEX("f13938"),
   calculate = function(self, blind, context)
+    if blind.disabled then return end
     if context.debuff_hand then
-      if context.scoring_name == "Straight" then
+      if context.scoring_name == "Straight" or abn_count_suits(cards) ~= 2 then
         blind.triggered = true
         return {
-          debuff = true
+          debuff = true,
+          debuff_text = localize("k_abn_warning_genocidal_gene")
         }
       end
     end
-  end,
-  debuff_hand = function(self, cards, hand, handname, check)
-    if abn_count_suits(cards) ~= 2 then
-      return true
-    end
-    return false
   end,
 }
 
@@ -4375,6 +4418,7 @@ SMODS.Blind {
   pos = { x = 0, y = 21 },
   boss_colour = HEX("f13938"),
   calculate = function(self, blind, context)
+    if blind.disabled then return end
     if context.discard then
       return {
         remove = true
@@ -4397,6 +4441,7 @@ SMODS.Blind {
   pos = { x = 0, y = 1 },
   boss_colour = HEX("f13938"),
   calculate = function(self, blind, context)
+    if blind.disabled then return end
     if context.final_scoring_step then
       for _, v in ipairs(context.full_hand) do
         if v.seal then
@@ -4427,6 +4472,7 @@ SMODS.Blind {
   pos = { x = 0, y = 2 },
   boss_colour = HEX("f13938"),
   calculate = function(self, blind, context)
+    if blind.disabled then return end
     if context.before then
       for _, card in ipairs(context.scoring_hand) do
         if G.GAME.abn_rank_upgrades[card.base.value] and G.GAME.abn_rank_upgrades[card.base.value].level > 1 then
@@ -4447,12 +4493,12 @@ SMODS.Blind {
   dollars = 6,
   mult = 2,
 
-  debuff = { h_size_ge = 4, h_size_le = 4 },
   boss = { min = 4, invasion_blind = true },
   atlas = "InvasionBlinds",
   pos = { x = 0, y = 3 },
   boss_colour = HEX("f13938"),
   calculate = function(self, blind, context)
+    if blind.disabled then return end
     if context.final_scoring_step then
       local even = {}
       for _, v in ipairs(context.full_hand) do
@@ -4461,6 +4507,13 @@ SMODS.Blind {
         end
       end
       SMODS.destroy_cards(even)
+    end
+    if context.debuff_hand and #context.full_hand ~= 4 then
+      blind.triggered = true
+      return {
+        debuff = true,
+        debuff_text = localize("k_abn_warning_nauseous_numb")
+      }
     end
   end,
 }
@@ -4475,6 +4528,7 @@ SMODS.Blind {
   pos = { x = 0, y = 0 },
   boss_colour = HEX("f13938"),
   calculate = function(self, blind, context)
+    if blind.disabled then return end
     if context.final_scoring_step then
       local blind_chips = G.GAME.blind and G.GAME.blind.chips or 0
       local result = SMODS.calculate_round_score() + G.GAME.chips

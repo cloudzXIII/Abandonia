@@ -664,6 +664,33 @@ function generate_card_ui(_c, full_UI_table, specific_vars, card_type, badges, h
 	return generate_old_ui(_c, full_UI_table, specific_vars, card_type, badges, hide_desc, main_start, main_end, card)
 end
 
+function ABN.update_slate_card_sprites(self)
+	if self and self.config and self.config.center and self.config.center.abn_retain_card_base then
+		local retains = self.config.center.abn_retain_card_base or {}
+		if type(retains) ~= "table" then retains = {retains} end
+		for _, card in ipairs(G.playing_cards) do
+			for _, enh in ipairs(retains) do
+				if SMODS.has_enhancement(card, enh) then
+					card:set_sprites(card.config.center, card.config.card)
+					break
+				end
+			end
+		end
+	end
+end
+
+local ref_atd = Card.add_to_deck
+function Card:add_to_deck(from_debuff)
+	ref_atd(self, from_debuff)
+	ABN.update_slate_card_sprites(self)
+end
+
+local ref_frd = Card.remove_from_deck
+function Card:remove_from_deck(from_debuff)
+	ref_frd(self, from_debuff)
+	ABN.update_slate_card_sprites(self)
+end
+
 --Too little space in Blind HUD area to support mod badge + Overscore UI at the same time
 local old_hud_blind_badge = G.FUNCS.HUD_blind_badge
 function G.FUNCS.HUD_blind_badge(e)

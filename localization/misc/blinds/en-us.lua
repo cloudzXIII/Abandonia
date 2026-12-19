@@ -27,7 +27,7 @@ return {
         name = "Tyrannic Tie",
         text = {
           "All Tie cards are debuffed",
-          "Pairs will not score",
+          "Two Pairs will not score",
         }
       },
       bl_abn_genocidal_gene = {
@@ -151,8 +151,7 @@ return {
       bl_abn_slate_slab = {
         name = "Slate Slab",
         text = {
-          "First and last played cards",
-          "will not score",
+          "First and last played cards do not score",
         },
       },
       bl_abn_azure_circle = {
@@ -302,65 +301,65 @@ return {
           "Unscored cards score instead",
         },
       },
-	    bl_abn_waffling_wager = {
+	  bl_abn_waffling_wager = {
         name = "Waffling Wager",
         text = {
           "+X0.25 Blind requirement",
           "per Light Suit in your full deck",
         },
       },
-	    bl_abn_guilded_guillemet = {
+	  bl_abn_guilded_guillemet = {
         name = "Guilded Guillemet",
         text = {
           "Debuff all cards > 6 in odd hands",
           "Debuff all cards < 5 in even hands",
         },
       },
-	    bl_abn_persian_pipe = {
+	  bl_abn_persian_pipe = {
         name = "Persian Pipe",
         text = {
           "Debuff cards with Modded Enhancements",
         },
       },
-	    bl_abn_coral_candle = {
+	  bl_abn_coral_candle = {
         name = "Coral Candle",
         text = {
           "Blind requirement increases",
           "by +4% per card played",
         },
       },
-	    bl_abn_bright_bulb = {
+	  bl_abn_bright_bulb = {
         name = "Bright Bulb",
         text = {
           "Only Light Suits can score",
         },
       },
-	    bl_abn_frozen_fruit = {
+	  bl_abn_frozen_fruit = {
         name = "Frozen Fruit",
         text = {
           "Increase Blind requirement by 2% each",
 		  "time a Card/Joker is rearranged",
         },
       },
-	    bl_abn_bitter_bowl = {
+	  bl_abn_bitter_bowl = {
         name = "Bitter Bowl",
         text = {
           "+X0.25 Blind requirement",
           "per Dark Suit in your full deck",
         },
       },
-	    bl_abn_magneta_monolith = {
+	  bl_abn_magneta_monolith = {
         name = "Magneta Monolith",
         text = {
           "Played hand level",
-		      "must match last one",
+		  "must match last one",
         },
       },
-	    bl_abn_teal_tower = {
+	  bl_abn_teal_tower = {
         name = "Teal Tower",
         text = {
-          "Hands can only be composed",
-		      "of one single Suit tone",
+          "Only light suits allowed in odd hands",
+          "Only dark suits allowed in even hands",
         },
       },
       --#region Hazard Blinds
@@ -377,19 +376,16 @@ return {
         name = "Hazard Moth",
         text = {
           "Jokers and playing cards cannot be rearranged",
-          "Cards cannot be deselected",
+          "Can't deselct cards, can't draw until hand is empty",
           "Very Large Blind",
-          "Cannot draw cards until hand is empty",
         },
       },
       bl_abn_hazard_labrys = {
         name = "Hazard Labrys",
         text = {
-          "On Odd hands, debuff all Odd rank cards",
-          "On Even hands, debuff all Even rank cards",
-          "Discarded hands cannot be played",
-          "Playing most played hand",
-          "multiplies blind requirement by 2x",
+          "Switches between debuffing odd or even ranks each hand",
+          "Cannot play discarded hand types",
+          "Playing most played hand doubles requirement",
         },
       },
       bl_abn_hazard_x = {
@@ -401,8 +397,7 @@ return {
       bl_abn_hazard_brass = {
         name = "Hazard Brass",
         text = {
-          "+1 Selection Limit",
-          "Must play 6 cards",
+          "+1 Selection Limit, but must play 6 cards",
           "Divide base Mult by unplayed suits",
           "Flip all cards in hand face down",
         },
@@ -410,7 +405,7 @@ return {
       bl_abn_hazard_jewel = {
         name = "Hazard Jewel",
         text = {
-          "First drawn hand is debuffed",
+          "First drawn cards are debuffed",
           "Must play at least 3 suits",
           "Hand must not contain 3 or 5 cards",
         },
@@ -418,17 +413,15 @@ return {
       bl_abn_hazard_negative = {
         name = "Hazard Negative",
         text = {
-          "+2.5X Base score for each different edition",
-          "in your Jokers and cards",
-          "All cards must score",
+          "+2.5X requirement per different edition",
+          "among Jokers and cards; All cards must score",
         },
       },
       bl_abn_hazard_triangle = {
         name = "Hazard Triangle",
         text = {
           "Even hands decrease score",
-          "Debuff all hands with more",
-          "than 4 different suits",
+          "Hand cannot have over 4 different suits",
         },
       },
       bl_abn_hazard_tower = {
@@ -441,8 +434,8 @@ return {
       bl_abn_hazard_arrow = {
         name = "Hazard Arrow",
         text = {
-          "Must contain odd and even cards",
-          "#1# in 5 cards are flipped",
+          "Hand must have odd and even cards",
+          "#1# in #2# cards are flipped",
         },
       },
       bl_abn_hazard_chalice = {
@@ -462,8 +455,8 @@ return {
       bl_abn_hazard_chakra = {
         name = "Hazard Chakra",
         text = {
-          "Hand must have at least 3 suits",
-          "and 0 discards",
+          "Hand must be played with at",
+          "least 3 suits and 0 discards",
         },
       },
       bl_abn_hazard_belphegor = {
@@ -491,17 +484,14 @@ return {
         name = "Hazard Chain",
         text = {
           "Rare Jokers are debuffed",
-          "Base Chips and Mult",
-          "are halved",
+          "Base Chips and Mult are halved",
         },
       },
       bl_abn_hazard_magnet = {
         name = "Hazard Magnet",
         text = {
-          "Increase the blindsize by 10%",
-          "for each $ held",
-          "all cards debuffed",
-          "until you have 0 discards",
+          "Increase the blindsize by 10% for each $ held",
+          "all cards debuffed until you have 0 discards",
         },
       },
       bl_abn_hazard_star = {
@@ -523,27 +513,22 @@ return {
       bl_abn_hazard_pin = {
         name = "Hazard Pin",
         text = {
-          "Must play 2 cards",
-          "or less",
-          "Debuff the rightmost Joker",
-          "every hand"
+          "Must play 2 cards or less",
+          "Debuff the rightmost Joker every hand"
         },
       },
       bl_abn_hazard_lock = {
         name = "Hazard Lock",
         text = {
           "Debuff 12 random playing cards",
-          "when blind is set",
-          "Increase requirement",
-          "by 7% for each debuffed",
-          "card in your deck"
+          "Increase requirement by 7% for",
+          "each debuffed card in your deck"
         },
       },
       bl_abn_hazard_slab = {
         name = "Hazard Slab",
         text = {
-          "First and last played cards",
-          "will not score",
+          "First and last played cards do not score",
           "Increase blind requirement by X1.5",
           "when repeating already played hands",
         },
@@ -551,37 +536,30 @@ return {
       bl_abn_hazard_circle = {
         name = "Hazard Circle",
         text = {
-          "Scored cards do not",
-          "give any chips",
-          "A random card is debuffed",
-          "before scoring"
+          "Scored cards do not give any chips",
+          "Debuff a random card before scoring"
         }
       },
       bl_abn_hazard_oracle = {
         name = "Hazard Oracle",
         text = {
-          "Hand must contain",
-          "at least 5 different suits",
-          "Debuff the rightmost Joker",
-          "every hand"
+          "Must play at least 5 different suits",
+          "Debuff the rightmost Joker each hand"
         },
       },
       bl_abn_hazard_cherry = {
         name = "Hazard Cherry",
         text = {
           "Add 20 Impostor cards to your deck",
-          "Hands containing Impostor cards",
-          "do not score",
+          "Hands containing Impostor cards do not score",
           "Played hand must contain 5 cards",
         },
       },
       bl_abn_hazard_tear = {
         name = "Hazard Tear",
         text = {
-          "Hand must contain",
-          "exactly 3 cards",
-          "All jokers are Debuffed",
-          "after the first hand"
+          "Hand must contain exactly 3 cards",
+          "Debuffs all jokers after first hand"
         },
       },
       bl_abn_hazard_shield = {
@@ -594,57 +572,49 @@ return {
       bl_abn_hazard_crown = {
         name = "Hazard Crown",
         text = {
-          "Hand must contain",
-          "a King or a Queen",
-          "Face cards only",
-          "give half of their chips"
+          "Hand must contain a King or Queen",
+          "Face cards only give half chips"
         },
       },
       bl_abn_hazard_heart = {
         name = "Hazard Heart",
         text = {
-          "2 random Jokers",
-          "and 1 card",
-          "disabled every hand",
+          "Debuffs 2 random Jokers",
+          "and 1 card each hand",
         },
       },
       bl_abn_hazard_bell = {
         name = "Hazard Bell",
         text = {
-          "Forces 2 cards to",
-          "always be selected",
+          "Forces 2 cards to always be selected",
           "Debuffs the leftmost Joker",
         },
       },
       bl_abn_hazard_acorn = {
         name = "Hazard Acorn",
         text = {
-          "Flips and shuffles",
-          "all Joker cards",
-          "every hand,",
+          "Flips and shuffles all Jokers every hand,",
           "Debuffs the rightmost Joker",
         },
       },
       bl_abn_hazard_leaf = {
         name = "Hazard Leaf",
         text = {
-          "All cards debuffed",
-          "until 2 Jokers sold",
+          "All cards debuffed until 2 Jokers sold",
         },
       },
       bl_abn_hazard_vessel = {
         name = "Hazard Vessel",
         text = {
-          "Very Large blind,",
-          "leftmost card in",
-          "hand is debuffed",
+          "Very Large blind, leftmost",
+          "card in hand is debuffed",
         },
       },
       bl_abn_hazard_anchor = {
         name = "Hazard Anchor",
         text = {
           "Odd hands decrease score",
-          "must play 5 cards",
+          "Must play 5 cards",
         },
       },
       bl_abn_hazard_r = {
@@ -696,16 +666,14 @@ return {
       bl_abn_new_yak = {
         name = "The Yak",
         text = {
-          "Only your most played",
-          "hand may score",
+          "Must play your most played hand",
           "({C:attention}#1#{})"
         },
       },
       bl_abn_new_yak_collection = {
         name = "The Yak",
         text = {
-          "Only your most played",
-          "hand may score"
+          "Must play your most played hand",
         },
       },
       bl_abn_new_residence = {
@@ -725,8 +693,7 @@ return {
       bl_abn_new_trawl = {
         name = "The Trawl",
         text = {
-          "Shuffle played cards",
-          "before scoring"
+          "Shuffle played cards before scoring"
         },
       },
       bl_abn_new_aperture = {
@@ -739,8 +706,7 @@ return {
       bl_abn_new_grapple = {
         name = "The Grapple",
         text = {
-          "Draw 2 cards after",
-          "playing a hand"
+          "Draw 2 cards after playing a hand"
         },
       },
       bl_abn_new_shakes = {
@@ -752,15 +718,13 @@ return {
       bl_abn_new_blockade = {
         name = "The Blockade",
         text = {
-          "Played hand will only",
-          "score leftmost card"
+          "Only leftmost played card will score"
         },
       },
       bl_abn_new_pulley = {
         name = "The Pulley",
         text = {
-          "#1# in #2# cards get",
-          "drawn face down"
+          "#1# in #2# cards drawn face down"
         },
       },
       bl_abn_new_limb = {
@@ -786,8 +750,7 @@ return {
       bl_abn_new_liquid = {
         name = "The Liquid",
         text = {
-          "First hand must",
-          "contain only 1 card"
+          "First hand must contain only 1 card"
         },
       },
       bl_abn_new_snake = {
@@ -867,17 +830,15 @@ return {
       bl_abn_new_syringe = {
         name = "The Syringe",
         text = {
-          "Selects a different hand",
-          "after each discard/play,",
-          "Only that hand is playable"
+          "Only a specific hand is playable,",
+          "chosen after each discard/play",
         },
       },
       bl_abn_new_syringe_hand = {
         name = "The Syringe",
         text = {
-          "Selects a different hand",
-          "after each discard/play,",
-          "Only that hand is playable",
+          "Only a specific hand is playable,",
+          "chosen after each discard/play",
           "(You must play {C:attention}#1#{})"
         },
       },
@@ -897,7 +858,7 @@ return {
       bl_abn_new_sign = {
         name = "The Sign",
         text = {
-          "Randomize ranks and suits",
+          "Randomizes played ranks and suits",
           "of played cards before scoring"
         },
       },
@@ -940,9 +901,8 @@ return {
       bl_abn_new_lavender_basin = {
         name = "Lavender Basin",
         text = {
-          "#1# in #2# chance to double",
-          "blind requirement each time you",
-          "play, discard, or rearrange cards"
+          "#1# in #2# chance to double blind requirement",
+          "each time you play, discard, or rearrange cards"
         },
       },
       bl_abn_new_runic_heart = {
@@ -991,4 +951,38 @@ return {
       --#endregion
     },
   },
+  misc = {
+    dictionary = {
+      k_abn_warning_blasphemous_bow = "Pairs will not score",
+      k_abn_warning_pernicious_penumbra = "Full Houses will not score",
+      k_abn_warning_deductible_delirium = "Three of a Kinds will not score",
+      k_abn_warning_tyrannic_tie = "Two Pairs will not score",
+      k_abn_warning_genocidal_gene = "Straights will not score",
+      k_abn_warning_nauseous_numb = "Must play 4 cards",
+      k_abn_warning_teal_tower_odd = "Only light suits allowed in odd hands",
+      k_abn_warning_teal_tower_even = "Only dark suits allowed in even hands",
+      k_abn_warning_hazard_labrys = "Cannot play discarded hand types",
+      k_abn_warning_hazard_jewel_suits = "Must play at least 3 suits",
+      k_abn_warning_hazard_jewel_cards = "Hand must not contain 3 or 5 cards",
+      k_abn_warning_hazard_triangle = "Hand cannot have over 4 different suits",
+      k_abn_warning_hazard_tower = "Must play 5 cards",
+      k_abn_warning_hazard_arrow = "Hand must have odd and even cards",
+      k_abn_warning_hazard_axe = "Hand must contain a Spade",
+      k_abn_warning_hazard_belphegor = "Only one hand type can be played this round",
+      k_abn_warning_hazard_rook = "No repeating hand types",
+      k_abn_warning_hazard_star = "Hand must contain only dark suits or only light suits",
+      k_abn_warning_hazard_pin = "Must play 2 cards or less",
+      k_abn_warning_hazard_oracle = "Must play at least 5 different suits",
+      k_abn_warning_hazard_cherry = "Played hand must contain 5 cards",
+      k_abn_warning_hazard_tear = "Hand must contain exactly 3 cards",
+      k_abn_warning_hazard_crown = "Hand must contain a King or Queen",
+      k_abn_warning_hazard_anchor = "Must play 5 cards",
+      k_abn_warning_hazard_r = "Hands above level 3 are debuffed",
+      k_abn_warning_hazard_e = "2 card Hands are debuffed",
+      k_abn_warning_hazard_notequal = "3 card Hands are debuffed",
+      k_abn_warning_new_telepath_allscore = "All played cards must score",
+      k_abn_warning_new_telepath_highcard = "Cannot play High Card",
+      k_abn_warning_new_runic_leaf = "You must sell a Joker to play each hand",
+    }
+  }
 }

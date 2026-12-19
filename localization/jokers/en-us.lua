@@ -1501,7 +1501,7 @@ return {
           },
           {
             "If you also have {C:attention}Mult Stone{},",
-            "{C:attention}Null Hands{} give {X:mult,C:white}X2{} base Mult",
+            "{C:attention}Slate Hands{} give {X:mult,C:white}X2{} base Mult",
           },
         }
       },
@@ -3856,7 +3856,7 @@ return {
         name = "Gagman Joker",
         text = {
           "{C:attention}Polkadot Cards{} retain",
-          "their {C:attention}rank{} and {C:attention}suit{}",
+          "their {C:attention}rank{} and {C:attention}suit",
         },
       },
 
@@ -4747,8 +4747,8 @@ return {
             "into {C:dark_edition}Sunscourge{} {C:attention}Oilfire{} cards",
           },
           {
-            "{C:attention}Oilfire{} cards give {C:white,X:mult}X#1#{} Mult,",
-            "{C:attention}Oilfire{} cards retain their {C:attention}ranks{},",
+            "{C:attention}Oilfire{} cards do not make you lose money,",
+            "{C:attention}Oilfire{} cards retain their {C:attention}rank{} and {C:attention}suit{},",
             "this Joker gains their {C:attention}ranks{} as",
             "{C:mult}Mult{} when they are {C:mult}destroyed{}",
             "{C:inactive}(Currently{} {C:mult}+#2#{} {C:inactive}Mult)",
@@ -6873,7 +6873,7 @@ return {
           },
           {
             "If you also have {C:attention}Chip Stone{},",
-            "{C:attention}Null Hands{} give {X:chips,C:white}X2{} base Chips",
+            "{C:attention}Slate Hands{} give {X:chips,C:white}X2{} base Chips",
           },
         }
       },
@@ -10187,8 +10187,8 @@ return {
       j_abn_weltschmerz_joker = {
         name = "Weltschmerz Joker",
         text = {
-          "Scoring {C:inactive}Null{} cards gain {C:attention}Flipped{}",
-          "Retrigger {C:attention}Flipped{} {C:inactive}Null{} cards",
+          "Scoring {C:abn_suitless}Null{} cards gain {C:attention}Flipped{}",
+          "Retrigger {C:attention}Flipped{} {C:abn_suitless}Null{} cards",
         }
       },
 
