@@ -586,6 +586,13 @@ return {
           "and raises the {C:attention}Win Ante{} by {C:attention}2{}",
         }
       },
+	  v_abn_metalizing_gambler = {
+        name = "Metalizing Gambler",
+        text = {
+		  "Jokers have a {C:green}#1# in #2#{} chance to be replaced by a {C:legendary}Legendary{} Joker when created",
+          "Allows for {C:attention}Metallic Vouchers{} to appear in the {C:green}shop{}",
+        }
+      },
 	  --#endregion
     },
   },
