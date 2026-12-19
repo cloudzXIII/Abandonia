@@ -665,7 +665,7 @@ function generate_card_ui(_c, full_UI_table, specific_vars, card_type, badges, h
 end
 
 function ABN.update_slate_card_sprites(self)
-	if self and self.config and self.config.center and self.config.center.abn_retain_card_base then
+	if self and self.config and self.config.center and self.config.center.abn_retain_card_base and G.playing_cards then
 		local retains = self.config.center.abn_retain_card_base or {}
 		if type(retains) ~= "table" then retains = {retains} end
 		for _, card in ipairs(G.playing_cards) do
