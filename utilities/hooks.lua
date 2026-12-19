@@ -663,3 +663,24 @@ function generate_card_ui(_c, full_UI_table, specific_vars, card_type, badges, h
 	end
 	return generate_old_ui(_c, full_UI_table, specific_vars, card_type, badges, hide_desc, main_start, main_end, card)
 end
+
+--Too little space in Blind HUD area to support mod badge + Overscore UI at the same time
+local old_hud_blind_badge = G.FUNCS.HUD_blind_badge
+function G.FUNCS.HUD_blind_badge(e)
+	if not G.GAME.overscoring_enabled then
+		return old_hud_blind_badge(e)
+	end
+end
+
+--abn_debug_uibox_test = nil
+local old_uibox_hud = create_UIBox_HUD
+function create_UIBox_HUD()
+	local ret = old_uibox_hud()
+	--ABN.iterate_edit_ui(ret.nodes[1].nodes[1].nodes[4], function(node)
+	--	if node.config then node.config.minh = nil end
+	--end)
+	--ret.nodes[1].nodes[1].config.padding = nil
+	--table.remove(ret.nodes[1].nodes[1].nodes[2].nodes, 1)
+	--abn_debug_uibox_test = ret.nodes[1].nodes[1]
+	return ret
+end

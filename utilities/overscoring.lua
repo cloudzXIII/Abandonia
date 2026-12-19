@@ -125,32 +125,34 @@ end
 local abn_hud_blind_ref = create_UIBox_HUD_blind
 function create_UIBox_HUD_blind(...)
     local ret = abn_hud_blind_ref(...)
-    local node = ret.nodes[2]
-    node.nodes[#node.nodes + 1] = {
-        n = G.UIT.R,
-        config = { align = "cm", minh = 0.6, r = 0.1, emboss = 0.05, colour = G.C.DYN_UI.MAIN },
-        nodes = {
-            {
-                n = G.UIT.C,
-                config = { align = "cm", minw = 3 },
-                nodes = {
-                    {
-                        n = G.UIT.O,
-                        config = {
-                            object = DynaText({
-                                string = { { ref_table = G.GAME.blind, ref_value = "abn_overscore_text" } },
-                                colours = { G.C.UI.TEXT_LIGHT },
-                                shadow = true,
-                                float = true,
-                                scale = 0.27,
-                                y_offset = -4,
-                            }),
-                        },
-                    },
-                },
-            },
-        },
-    }
+	if G.GAME.overscoring_enabled then
+		local node = ret.nodes[2]
+		node.nodes[#node.nodes + 1] = {
+		    n = G.UIT.R,
+		    config = { align = "cm", minh = 0.6, r = 0.1, emboss = 0.05, colour = G.C.DYN_UI.MAIN },
+		    nodes = {
+		        {
+		            n = G.UIT.C,
+		            config = { align = "cm", minw = 3 },
+		            nodes = {
+		                {
+		                    n = G.UIT.O,
+		                    config = {
+		                        object = DynaText({
+		                            string = { { ref_table = G.GAME.blind, ref_value = "abn_overscore_text" } },
+		                            colours = { G.C.UI.TEXT_LIGHT },
+		                            shadow = true,
+		                            float = true,
+		                            scale = 0.27,
+		                            y_offset = -4,
+		                        }),
+		                    },
+		                },
+		            },
+		        },
+		    },
+		}
+	end
     return ret
 end
 

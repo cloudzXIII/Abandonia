@@ -43,8 +43,23 @@ SMODS.Blind({
   pos = { x = 0, y = 10 },
   boss_colour = HEX("9facc4"),
   calculate = function(self, blind, context)
-    if not blind.disabled and context.debuff_card and context.debuff_card.playing_card and ABN.is_light(context.debuff_card, true) then
-      return {debuff = true}
+    if not blind.disabled and context.debuff_hand then
+      local dark, light, wilds = 0, 0, 0
+      for _, card in ipairs(context.scoring_hand) do
+        if not SMODS.has_no_suit(card) then
+          if SMODS.has_any_suit(card) then
+            wilds = wilds + 1
+          elseif ABN.is_dark(card) then
+            dark = 1
+          elseif ABN.is_light(card) then
+            light = 1
+          end
+          if dark + light + wilds >= 2 then break end
+        end
+      end
+      if dark + light + wilds >= 2 then
+        return {debuff = true}
+      end
     end
   end
 })
@@ -61,7 +76,7 @@ SMODS.Blind({
     if G.GAME.blind.disabled then
       return false
     end
-    if ABN.is_light(card, true) then
+    if ABN.is_dark(card, true) then
       return true
     end
     return false
@@ -431,9 +446,10 @@ SMODS.Blind({
     if G.GAME.blind.disabled then
       return false
     end
-    if ABN.is_dark(card, true) then --- <- add hre for more debuffs
+    if ABN.is_light(card, true) then
       return true
     end
+    return false
   end,
 })
 
@@ -1871,12 +1887,24 @@ SMODS.Blind({
   atlas = "AbandoniaBlinds",
   pos = { x = 0, y = 22 },
   boss_colour = HEX("9facc4"),
-  recalc_debuff = function(self, card, from_blind)
-    if G.GAME.blind.disabled then
-      return false
-    end
-    if ABN.is_light(card, true) then -- <- add hre for more debuffs
-      return true
+  calculate = function(self, blind, context)
+    if not blind.disabled and context.debuff_hand then
+      local dark, light, wilds = 0, 0, 0
+      for _, card in ipairs(context.scoring_hand) do
+        if not SMODS.has_no_suit(card) then
+          if SMODS.has_any_suit(card) then
+            wilds = wilds + 1
+          elseif ABN.is_dark(card) then
+            dark = 1
+          elseif ABN.is_light(card) then
+            light = 1
+          end
+          if dark + light + wilds >= 2 then break end
+        end
+      end
+      if dark + light + wilds >= 2 then
+        return {debuff = true}
+      end
     end
   end,
   set_blind = function(self)
@@ -1931,7 +1959,7 @@ SMODS.Blind({
     if G.GAME.blind.disabled then
       return false
     end
-    if ABN.is_light(card, true) then
+    if ABN.is_dark(card, true) then
       return true
     end
     return false
@@ -2432,7 +2460,7 @@ SMODS.Blind({
   boss_colour = HEX("4bdbcb"),
   calculate = function(self, blind, context)
 	if blind.disabled then return end
-	if context.debuff_card and ((context.debuff_card.playing_card and ABN.is_dark(context.debuff_card, true)) or (context.debuff_card.ability and context.debuff_card.ability.set == 'Joker' and G.GAME.current_round.hands_played > 0)) then
+	if context.debuff_card and ((context.debuff_card.playing_card and ABN.is_light(context.debuff_card, true)) or (context.debuff_card.ability and context.debuff_card.ability.set == 'Joker' and G.GAME.current_round.hands_played > 0)) then
 	  return {debuff = true}
     elseif context.after and G.GAME.current_round.hands_played == 0 then
       self.triggered = true

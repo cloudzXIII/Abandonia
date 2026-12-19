@@ -5,16 +5,14 @@ return {
       bl_abn_blasphemous_bow = {
         name = "Blasphemous Bow",
         text = {
-          "All Bow cards",
-          "are debuffed",
+          "All Bow cards are debuffed",
           "Pairs will not score",
         }
       },
       bl_abn_pernicious_penumbra = {
         name = "Pernicious Penumbra",
         text = {
-          "All Penumbra cards",
-          "are debuffed",
+          "All Penumbra cards are debuffed",
           "Full Houses will not score",
         }
       },
@@ -28,40 +26,35 @@ return {
       bl_abn_tyrannic_tie = {
         name = "Tyrannic Tie",
         text = {
-          "All Tie cards",
-          "are debuffed",
+          "All Tie cards are debuffed",
           "Pairs will not score",
         }
       },
       bl_abn_genocidal_gene = {
         name = "Genocidal Gene",
         text = {
-          "Hand must contain",
-          "2 suits",
+          "Hand must contain 2 suits",
           "Straights will not score",
         }
       },
       bl_abn_key_knuckle = {
         name = "Key Knuckle",
         text = {
-          "Debuff all ranks",
-          "above 4",
+          "Debuff all ranks above 4",
           "Destroy discarded cards"
         }
       },
       bl_abn_nauseous_numb = {
         name = "Nauseous Numb",
         text = {
-          "Must play 4 cards",
-          "Destroy played even cards",
-          "after scoring"
+          "Must play 4 cards, destroy",
+          "played even cards after scoring"
         }
       },
       bl_abn_nocturnal_needle = {
         name = "Nocturnal Needle",
         text = {
-          "All Null cards",
-          "are debuffed",
+          "All Null cards are debuffed",
           "Remove seals from played",
           "cards after scoring"
         }
@@ -69,20 +62,16 @@ return {
       bl_abn_nostalgic_nail = {
         name = "Nostalgic Nail",
         text = {
-          "Decrease level of",
-          "played ranks",
-          "Multiply Blind Size by number of",
-          "times poker hand has",
-          "been played this run"
+          "Decrease level of played ranks",
+          "Multiply Blind Size by number of times",
+          "poker hand has been played this run"
         }
       },
       bl_abn_murder_machine = {
         name = "Murder Machine",
         text = {
-          "Destroy first hand",
-          "after scoring",
-          "Destroy Winning Hand",
-          "after scoring"
+          "Destroy first hand after scoring",
+          "Destroy Winning Hand after scoring"
         }
       },
       --#endregion
@@ -96,29 +85,27 @@ return {
       bl_abn_silver_star = {
         name = "Silver Star",
         text = {
-          "Cards with light suits",
-          "are debuffed"
+          "Hand must contain only dark",
+          "suits or only light suits"
         },
       },
       bl_abn_gold_belt = {
         name = "Gold Belt",
         text = {
-          "Debuff all light suits"
+          "Debuff all dark suits"
         },
       },
       bl_abn_lime_lock = {
         name = "Lime Lock",
         text = {
-          "Increase requirement",
-          "by 5% for each debuffed",
-          "card in your deck"
+          "Increase requirement by 5% for",
+          "each debuffed card in your deck"
         },
       },
       bl_abn_pink_pin = {
         name = "Pink Pin",
         text = {
-          "Must play 3 cards",
-          "or less"
+          "Must play 3 cards or less"
         },
       },
       bl_abn_wild_cherry = {
@@ -139,23 +126,20 @@ return {
       bl_abn_dark_shield = {
         name = "Dark Shield",
         text = {
-          "Cards with dark suits",
-          "are debuffed"
+          "Debuffs all light suits"
         },
       },
       bl_abn_the_crown = {
         name = "The Crown",
         text = {
-          "Hand must contain",
-          "a face card"
+          "Hand must contain a face card"
         },
       },
       bl_abn_lima_anchor = {
         name = "Lima Anchor",
         text = {
-          "1st, 3rd, 5th,",
-          "and subsequent odd hands",
-          "decrease score",
+          "1st, 3rd, 5th, and subsequent",
+          "odd hands decrease score",
         },
       },
       bl_abn_pink_r = {
@@ -174,15 +158,13 @@ return {
       bl_abn_azure_circle = {
         name = "Azure Circle",
         text = {
-          "Scored cards only",
-          "give 1/4 of their chips"
+          "Scored cards give X0.25 chips"
         },
       },
       bl_abn_rainbow_oracle = {
         name = "Rainbow Oracle",
         text = {
-          "Hand must contain",
-          "at least 4 different suits"
+          "Hand must have at least 4 suits"
         },
       },
       bl_abn_mint_e = {
@@ -266,9 +248,8 @@ return {
       bl_abn_offbeat_triangle = {
         name = "Offbeat Triangle",
         text = {
-          "2nd, 4th, 6th,",
-          "and subsequent even hands",
-          "decrease score",
+          "2nd, 4th, 6th, and subsequent",
+          "even hands decrease score",
         },
       },
       bl_abn_type_o_negative = {
@@ -302,16 +283,14 @@ return {
       bl_abn_gilded_labrys = {
         name = "Gilded Labrys",
         text = {
-          "On Odd hands debuff",
-          "all Odd rank cards",
-          "On Even hands debuff",
-          "all Even rank cards",
+          "On Odd hands, debuff all Odd ranks",
+          "On Even hands, debuff all Even ranks",
         },
       },
       bl_abn_mauve_moth = {
         name = "Mauve Moth",
         text = {
-          "Jokers and playing cards cannot be rearranged",
+          "Cannot move Jokers and Cards",
           "Cards cannot be deselected",
         },
       },
@@ -327,31 +306,27 @@ return {
         name = "Waffling Wager",
         text = {
           "+X0.25 Blind requirement",
-		      "per Light Suit in your full deck",
+          "per Light Suit in your full deck",
         },
       },
 	    bl_abn_guilded_guillemet = {
         name = "Guilded Guillemet",
         text = {
-          "Debuff all cards > 6",
-          "in first played hand",
-          "Debuff all cards < 5",
-          "in second hand",
-          "Repeat this process for following hands",
+          "Debuff all cards > 6 in odd hands",
+          "Debuff all cards < 5 in even hands",
         },
       },
 	    bl_abn_persian_pipe = {
         name = "Persian Pipe",
         text = {
-          "Debuff cards with",
-		      "Modded Enhancements",
+          "Debuff cards with Modded Enhancements",
         },
       },
 	    bl_abn_coral_candle = {
         name = "Coral Candle",
         text = {
-          "Blind requirement increases by",
-		      "+4% per card played",
+          "Blind requirement increases",
+          "by +4% per card played",
         },
       },
 	    bl_abn_bright_bulb = {
@@ -371,7 +346,7 @@ return {
         name = "Bitter Bowl",
         text = {
           "+X0.25 Blind requirement",
-		      "per Dark Suit in your full deck",
+          "per Dark Suit in your full deck",
         },
       },
 	    bl_abn_magneta_monolith = {
@@ -410,10 +385,8 @@ return {
       bl_abn_hazard_labrys = {
         name = "Hazard Labrys",
         text = {
-          "On Odd hands debuff",
-          "all Odd rank cards",
-          "On Even hands debuff",
-          "all Even rank cards",
+          "On Odd hands, debuff all Odd rank cards",
+          "On Even hands, debuff all Even rank cards",
           "Discarded hands cannot be played",
           "Playing most played hand",
           "multiplies blind requirement by 2x",
@@ -453,9 +426,7 @@ return {
       bl_abn_hazard_triangle = {
         name = "Hazard Triangle",
         text = {
-          "2nd, 4th, 6th,",
-          "and subsequent even hands",
-          "decrease score",
+          "Even hands decrease score",
           "Debuff all hands with more",
           "than 4 different suits",
         },
@@ -536,16 +507,15 @@ return {
       bl_abn_hazard_star = {
         name = "Hazard Star",
         text = {
-          "Cards with light suits",
-          "are debuffed",
-          "Can only discard 1",
-          "card at a time"
+          "Hand must contain only dark",
+          "suits or only light suits",
+          "Only 1 card per discard"
         },
       },
       bl_abn_hazard_belt = {
         name = "Hazard Belt",
         text = {
-          "Debuff all light suits",
+          "Debuff all dark suits",
           "Excess score this Ante",
           "is added to this Blind",
         },
@@ -617,10 +587,8 @@ return {
       bl_abn_hazard_shield = {
         name = "Hazard Shield",
         text = {
-          "Cards with dark suits",
-          "are debuffed",
-          "All jokers are Debuffed",
-          "after the first hand"
+          "Debuffs all light suits",
+          "Debuffs all jokers after first hand"
         },
       },
       bl_abn_hazard_crown = {
@@ -675,9 +643,7 @@ return {
       bl_abn_hazard_anchor = {
         name = "Hazard Anchor",
         text = {
-          "1st, 3rd, 5th,",
-          "and subsequent odd hands",
-          "decrease score",
+          "Odd hands decrease score",
           "must play 5 cards",
         },
       },
