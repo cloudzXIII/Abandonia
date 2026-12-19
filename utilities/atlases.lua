@@ -251,6 +251,17 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+
+SMODS.Atlas({
+  key = "MetalizingGambler",
+  path = "Metalizing_Gambler.png",
+  px = 71,
+  py = 95,
+  frames = 39,
+  fps = 10,
+  atlas_table = 'ANIMATION_ATLAS'
+})
+
 --#endregion
 
 --#region Periodic
