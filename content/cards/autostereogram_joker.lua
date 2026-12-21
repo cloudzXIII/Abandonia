@@ -58,19 +58,9 @@ SMODS.Joker {
         end
     end,
     in_pool = function(self, args)
-        local editions = {}
-
-        for _, card in pairs(G.playing_cards or {}) do
-            if card and card.edition and card.edition.key then
-                local key = card.edition.key
-                editions[key] = (editions[key] or 0) + 1
-
-                if editions[key] >= 2 then
-                    return true
-                end
-            end
-        end
-
+		for key, count in pairs(ABN.deck_state_table("editions")) do
+			if count >= 2 then return true end
+		end
         return false
     end,
 

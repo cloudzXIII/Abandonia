@@ -42,114 +42,68 @@ SMODS.Joker {
   atlas = 'ABNJokerSheet14',
   pos = { x = 0, y = 4 },
   cost = 10,
-  unlocked = true,
-  discovered = false,
   blueprint_compat = true,
+  config = {extra = {chips = 0, asc = 0.25}},
 
   loc_vars = function(self, info_queue, card)
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_gloss
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_pearlescent
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_iridescent
     info_queue[#info_queue + 1] = G.P_CENTERS.e_abn_chromatic
+    return {vars = {card.ability.extra.chips, card.ability.extra.asc}}
   end,
 
   in_pool = function(self, args)
-    local edition = false
-    local has_spanish = false
-    local spanish_suits = {
-      abn_Chalice = 0,
-      abn_Coin = 0,
-      abn_Baton = 0,
-      abn_Sword = 0,
-    }
-
-    if G.jokers then
-      for _, j in ipairs(G.jokers.cards or {}) do
-        if j.edition then
-          edition = true
-        end
-      end
-    end
-    if G.playing_cards then
-      for _, playing in ipairs(G.playing_cards or {}) do
-        if spanish_suits[playing.base.suit] and not SMODS.has_no_suit(playing) then
-          spanish_suits[playing.base.suit] = spanish_suits[playing.base.suit] + 1
-        end
-      end
-    end
-
-    for _, count in pairs(spanish_suits) do
-      if count >= 5 then
-        has_spanish = true
-      end
-    end
-
-
-    return edition and has_spanish
+    return G.GAME.abn_underhands_unlocked and ABN.has_planet_transfer()
   end,
 
-
   calculate = function(self, card, context)
-    if context.cardarea == G.jokers and context.before and G.GAME.current_round.hands_played == 0 then
-      local leftmost_joker = G.jokers.cards[1]
-
-      if leftmost_joker then
-        -- Flush of Chalices
-        if context.scoring_name == "Flush" then
-          local all_chalices = true
-          for i, v in ipairs(context.scoring_hand) do
-            if not v:is_suit("abn_Chalice") then
-              all_chalices = false
-              break
-            end
-          end
-          if all_chalices then
-            leftmost_joker:set_edition({ abn_gloss = true }, true)
-          end
-        end
-
-        -- Straight of Coins
-        if context.scoring_name == "Straight" then
-          local all_coins = true
-          for i, v in ipairs(context.scoring_hand) do
-            if not v:is_suit("abn_Coin") then
-              all_coins = false
-              break
-            end
-          end
-          if all_coins then
-            leftmost_joker:set_edition({ abn_pearlescent = true }, true)
-          end
-        end
-
-        -- Full House of Diamonds
-        if context.scoring_name == "Full House" then
-          local all_batons = true
-          for i, v in ipairs(context.scoring_hand) do
-            if not v:is_suit("abn_Baton") then
-              all_batons = false
-              break
-            end
-          end
-          if all_batons then
-            leftmost_joker:set_edition({ abn_iridescent = true }, true)
-          end
-        end
-
-        -- Five of a kind of Swords
-        if context.scoring_name == "Five of a Kind" then
-          local all_swords = true
-          for i, v in ipairs(context.scoring_hand) do
-            if not v:is_suit("abn_Sword") then
-              all_swords = false
-              break
-            end
-          end
-          if all_swords then
-            leftmost_joker:set_edition({ abn_chromatic = true }, true)
+    if context.before and not context.blueprint then
+      card.ability.extra.chips_gain = G.GAME.hands[context.scoring_name].mult
+      SMODS.scale_card(card, {
+        ref_table = card.ability.extra,
+        ref_value = "chips",
+        scalar_value = "chips_gain",
+        message_colour = G.C.CHIPS
+      })
+      if #context.scoring_hand < 5 then return end
+      local spanish_suits = {
+        abn_Chalice = {count = 0, edi = "e_abn_gloss", mode = "l"},
+        abn_Coin = {count = 0, edi = "e_abn_pearlescent", mode = "r"},
+        abn_Baton = {count = 0, edi = "e_abn_iridescent", mode = "l"},
+        abn_Sword = {count = 0, edi = "e_abn_chromatic", mode = "r"}
+      }
+      for _, c in ipairs(context.scoring_hand) do
+        for suit, data in pairs(spanish_suits) do
+          if c:is_suit(suit) then
+             data.count = data.count + 1
           end
         end
       end
+      local editions = {}
+      for suit, data in pairs(spanish_suits) do
+        if data.count >= 5 then
+          table.insert(editions, data)
+        end
+      end
+      local effect = pseudorandom_element(editions, self.key)
+      if not effect then return end
+      local target = context.scoring_hand[effect.mode == "l" and 1 or #context.scoring_hand]
+      target:set_edition(effect.edi)
+    elseif context.joker_main then
+      return {chips = card.ability.extra.chips}
+    elseif context.after and card.edition and G.GAME.chips + SMODS.last_hand_score >= G.GAME.blind.chips then
+      local planet = nil
+      for key, data in pairs(G.P_CENTERS) do
+        if data.set == "Planet" and data.config and data.config.hand_type == context.scoring_name then
+          planet = key
+          break
+        end
+      end
+      planet = planet and {key = planet} or {set = "Planet"}
+      planet.edition = card.edition.key
+      SMODS.add_card(planet)
+      return {message = localize("k_plus_planet"), colour = G.C.SECONDARY_SET.Planet}
     end
   end,
   abn_artist_credits = {

@@ -32,24 +32,12 @@ SMODS.Joker {
 
   in_pool = function(self)
     -- is jimbo stake?
-    local is_jimbo_stake = G.GAME.modifiers.Toxic or G.GAME.modifiers.Menacing or G.GAME.modifiers.Honor
-    if not is_jimbo_stake then return false end
-
-    if not G.playing_cards then return false end
+    if not G.GAME.modifiers.Honor then return false end
 
     -- do we have any of the cards for it?
-    for _, card in ipairs(G.playing_cards) do
-      if card and card.config and card.config.center then
-        local center = card.config.center
-        if center == G.P_CENTERS.m_glass or
-        center == G.P_CENTERS.m_mult or
-        center == G.P_CENTERS.m_steel or
-        center == G.P_CENTERS.m_stone then
-          return true -- Both conditions met!
-        end
-      end
+    for _, enh in ipairs({"m_mult", "m_glass", "m_steel", "m_stone"}) do
+      if ABN.deck_state("enhancements", enh) > 0 then return true end -- Both conditions met!
     end
-
     return false
   end,
 

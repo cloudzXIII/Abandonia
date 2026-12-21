@@ -85,7 +85,7 @@ SMODS.Joker {
         if data and data.mod == "Vanilla" then
           vanilla = data
         end
-        if vanilla then
+        if not vanilla then
           return true
         end
       end

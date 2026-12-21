@@ -77,12 +77,7 @@ SMODS.Joker {
     end
   end,
   in_pool = function()
-    for _, card in ipairs(G.playing_cards) do
-      if SMODS.has_enhancement(card, "m_steel") or SMODS.has_enhancement(card, "m_gold") then
-        return true
-      end
-    end
-    return false
+    return ABN.deck_state("enhancements", "m_steel") > 0 or ABN.deck_state("enhancements", "m_gold") > 0
   end,
   abn_artist_credits = {
     artist = "Bird_but_bread"

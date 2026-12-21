@@ -41,8 +41,7 @@ SMODS.Joker {
 
     calculate = function(self, card, context)
         if context.using_consumeable and not context.blueprint then
-            if context.consumeable.ability 
-            and context.consumeable.ability.set == "Planet" then
+            if context.consumeable.ability and context.consumeable.ability.set == "Planet" then
                 if context.consumeable.ability.hand_type then
                     local hand_type = context.consumeable.ability.hand_type
                     if G.GAME.hands[hand_type] and G.GAME.hands[hand_type].l_chips and G.GAME.hands[hand_type].l_mult then
@@ -103,14 +102,9 @@ SMODS.Joker {
     end,
 
     in_pool = function(self, args)
-        if not G.playing_cards then return false end
-        for _, playing_card in ipairs(G.playing_cards) do
-        if SMODS.has_enhancement(playing_card, "m_abn_teastain") or SMODS.has_enhancement(playing_card, "m_abn_teatag") then
-            return true
-        end
-        end
-        return false
+		return ABN.deck_state("enhancements", "m_abn_teastain") > 0 or ABN.deck_state("enhancements", "m_abn_teatag") > 0
     end,
+
     abn_artist_credits = { artist = "Mini Bit" },
 }
 

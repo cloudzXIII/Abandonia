@@ -86,18 +86,13 @@ SMODS.Joker {
     artist = "Omicra",
   },
   in_pool = function(self)
-    local weather = false
     if G.GAME.consumeable_usage_total and G.GAME.consumeable_usage_total.weather_report and
         G.GAME.consumeable_usage_total.weather_report > 0 then
-      weather = true
+      return true
     end
-    local snow_card = false
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if playing_card:is_suit("abn_Snow") then
-        snow_card = true
-        break
-      end
-    end
-    return weather or snow_card
+
+    if ABN.deck_state("suits", "abn_Snow") > 0 then return true end
+
+    return ABN.deck_state("editions", "e_abn_sunscourge") > 0
   end
 }

@@ -128,19 +128,6 @@ SMODS.Joker {
   },
 
   in_pool = function(self, args)
-    local has_gold = false
-    local has_steel = false
-
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if SMODS.has_enhancement(playing_card, "m_gold") then
-        has_gold = true
-      end
-      if SMODS.has_enhancement(playing_card, "m_steel") then
-        has_steel = true
-      end
-      if has_gold and has_steel then break end
-    end
-
-    return has_gold and has_steel
+    return ABN.deck_state("enhancements", "m_steel") > 0 and ABN.deck_state("enhancements", "m_gold") > 0
   end,
 }

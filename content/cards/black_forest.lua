@@ -22,17 +22,8 @@ SMODS.Joker {
   end,
 
   in_pool = function(self, args)
-    if G.playing_cards then
-      local base_suits = { Spades = true, Hearts = true, Clubs = true, Diamonds = true }
-      for _, c in ipairs(G.playing_cards) do
-        if ABN and ABN.is_dark and ABN.is_dark(c) then
-          for suit_key, _ in pairs(SMODS.Suits) do
-            if not base_suits[suit_key] and c:is_suit(suit_key) then
-              return true
-            end
-          end
-        end
-      end
+    for key, count in pairs(ABN.deck_state_table("suits")) do
+      if count > 0 and SMODS.Suits[key].shade == "dark" and SMODS.Suits[key].original_mod then return true end
     end
     return false
   end,

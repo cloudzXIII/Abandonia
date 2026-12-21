@@ -26,11 +26,6 @@ SMODS.Joker {
   },
 
   in_pool = function(self)
-    for _, card in ipairs(G.playing_cards or {}) do
-      if card:is_suit("abn_Snow") then
-        return true
-      end
-    end
-    return false
+	return ABN.deck_state("suits", "abn_Snow") > 0
   end,
 }

@@ -25,11 +25,9 @@ SMODS.Joker {
     artist = "Julisnivy",
   },
   in_pool = function(self, args)
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if playing_card:is_face() then
-        return false
-      end
-    end
+	for key, count in pairs(ABN.deck_state_table("ranks")) do
+	  if count > 0 and SMODS.Ranks[key].face then return false end
+	end
     return true
   end
 }

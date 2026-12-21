@@ -16,24 +16,7 @@ SMODS.Joker {
     },
     
     in_pool = function(self, args)
-        local has_honey = false
-        local has_tea = false
-
-        if G.playing_cards then
-            for _, card in ipairs(G.playing_cards) do
-                if card.config.center_key == 'm_abn_honey' then
-                    has_honey = true
-                elseif card.config.center_key == 'm_abn_teastain' then
-                    has_tea = true
-                end
-
-                if has_honey and has_tea then
-                    return true
-                end
-            end
-        end
-
-        return false
+		return ABN.deck_state("enhancements", "m_abn_honey") > 0 and ABN.deck_state("enhancements", "m_abn_teastain") > 0
     end,
 
     loc_vars = function(self, info_queue, card)

@@ -47,11 +47,9 @@ SMODS.Joker{
 		artist = "Da Gorbage Rat"
 	},
 	in_pool = function(self, args)
-		for _, card in ipairs(G.playing_cards or {}) do
-			if ABN.is_modded_suit(card) then
-				return true
-			end
+		for key, count in pairs(ABN.deck_state_table("suits")) do
+			if count > 0 and SMODS.Suits[key].original_mod then return true end
 		end
-		return false
+        return false
 	end
 }

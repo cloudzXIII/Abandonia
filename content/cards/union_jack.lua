@@ -40,16 +40,6 @@ SMODS.Joker {
     artist = "Applemania",
   },
   in_pool = function(self, args)
-    local bonus = false
-    local mult = false
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if SMODS.has_enhancement(playing_card, "m_bonus") then
-        bonus = true
-      end
-      if SMODS.has_enhancement(playing_card, "m_mult") then
-        mult = true
-      end
-    end
-    return mult and bonus
+    return ABN.deck_state("enhancements", "m_bonus") > 0 and ABN.deck_state("enhancements", "m_mult") > 0
   end
 }

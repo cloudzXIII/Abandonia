@@ -47,14 +47,16 @@ SMODS.Joker {
   in_pool = function(self, args)
     local odd = false
     local even = false
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if ABN.is_odd(playing_card) then
-        odd = true
+	for key, count in pairs(ABN.deck_state_table("ranks")) do
+	  if count > 0 then
+        if ABN.rank_is_odd(key) then
+          odd = true
+        elseif ABN.rank_is_even(key) then
+          even = true
+        end
+        if odd and even then return true end
       end
-      if ABN.is_even(playing_card) then
-        even = true
-      end
-    end
-    return odd and even
+	end
+    return false
   end
 }

@@ -70,18 +70,10 @@ SMODS.Joker {
     artist = "Omicra",
   },
   in_pool = function(self)
-    local continent = false
     if G.GAME.consumeable_usage_total and G.GAME.consumeable_usage_total.continent and
         G.GAME.consumeable_usage_total.continent > 0 then
-      continent = true
+      return true
     end
-    local penumbra = false
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if playing_card:is_suit("abn_Penumbra") then
-        penumbra = true
-        break
-      end
-    end
-    return continent or penumbra
+    return ABN.deck_state("suits", "abn_Penumbra") > 0
   end
 }

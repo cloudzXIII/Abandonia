@@ -39,12 +39,7 @@ SMODS.Joker {
         end
     end,
     in_pool = function(self, args)
-        for _, card in pairs(G.playing_cards or {}) do
-            if card and card.base.value == "abn_14" then
-                return true
-            end
-        end
-        return false
+		return ABN.deck_state("ranks", "abn_14") > 0
     end,
     abn_artist_credits = {
         artist = "EricTheToon",

@@ -58,21 +58,7 @@ SMODS.Joker {
   end,
 
   in_pool = function(self, args)
-    local has_mult = false
-    local has_glass = false
-
-    if G.playing_cards then
-      for _, c in ipairs(G.playing_cards) do
-        if c.config.center == G.P_CENTERS.m_mult then
-          has_mult = true
-        elseif c.config.center == G.P_CENTERS.m_glass then
-          has_glass = true
-        end
-        if has_mult and has_glass then break end
-      end
-    end
-
-    return has_mult and has_glass
+    return ABN.deck_state("enhancements", "m_mult") > 0 and ABN.deck_state("enhancements", "m_glass") > 0
   end,
 
   calculate = function(self, card, context)

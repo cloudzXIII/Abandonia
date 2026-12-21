@@ -100,11 +100,9 @@ SMODS.Joker {
     },
 
     in_pool = function(self, args)
-        for _, playing_card in ipairs(G.playing_cards or {}) do
-            if next(SMODS.get_enhancements(playing_card)) then
-                return true
-            end
-        end
+		for key, count in pairs(ABN.deck_state_table("enhancements")) do
+			if count > 0 then return true end
+		end
         return false
     end
 }

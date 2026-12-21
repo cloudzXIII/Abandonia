@@ -19,14 +19,7 @@ SMODS.Joker {
   
   -- Only appear if have snow suit
   in_pool = function(self)
-    if not G.playing_cards then return false end
-    local count = 0
-    for _, card in ipairs(G.playing_cards) do
-      if card:is_suit("abn_Snow") then
-        return true
-      end
-    end
-    return false
+    return ABN.deck_state("suits", "abn_Snow") > 0
   end,
 
   calculate = function(self, card, context)

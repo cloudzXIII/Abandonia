@@ -61,16 +61,7 @@ SMODS.Joker {
   
   in_pool = function(self)
     local has_used_continent = G.GAME.consumeable_usage_total and G.GAME.consumeable_usage_total.continent and G.GAME.consumeable_usage_total.continent > 0
-  
-    local has_crown_card = false
-    if G.playing_cards then
-      for _, v in ipairs(G.playing_cards) do
-        if v:is_suit("abn_Crown") then
-          has_crown_card = true
-          break
-        end
-      end
-    end
+    local has_crown_card = ABN.deck_state("suits", "abn_Crown") > 0
 
     return has_used_continent and has_crown_card
   end

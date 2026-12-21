@@ -23,17 +23,9 @@ SMODS.Joker {
     end,
 
 	in_pool = function(self, args)
-        if G.playing_cards then
-            for _, card in ipairs(G.playing_cards) do
-                if card:is_suit("abn_Coin") then
-                    local c_key = card.config.center_key or (card.config.center and card.config.center.key)
-                    if c_key == 'm_gold' or c_key == 'm_abn_honey' then
-                        return true
-                    end
-                end
-            end
-        end
-        return false
+		return ABN.deck_state("suits", "abn_Coin") > 0 and (
+			ABN.deck_state("enhancements", "m_gold") > 0 or
+			ABN.deck_state("enhancements", "m_abn_honey") > 0)
     end,
 
     calculate = function(self, card, context)

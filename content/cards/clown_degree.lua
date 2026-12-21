@@ -41,14 +41,11 @@ SMODS.Joker {
   blueprint_compat = true,
   
   in_pool = function(self)
-    if not G.playing_cards then return false end
-    local seal_count = 0
-    for _, card in ipairs(G.playing_cards) do
-      if card.seal then
-        seal_count = seal_count + 1
-      end
-      if seal_count >= 2 then return true end
-    end
+    local total = 0
+	for key, count in pairs(ABN.deck_state_table("seals")) do
+      total = total + count
+	  if total >= 2 then return true end
+	end
     return false
   end,
 

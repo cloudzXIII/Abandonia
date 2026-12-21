@@ -49,7 +49,7 @@ SMODS.Joker {
   },
   in_pool = function(self, args)
     for _, playing_card in ipairs(G.playing_cards or {}) do
-      if ABN.is_number(playing_card) and playing_card.facing == "back" and playing_card.ability.abn_perma_flipped then
+      if ABN.is_number(playing_card) and playing_card.ability.abn_perma_flipped then
         return true
       end
     end

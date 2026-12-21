@@ -794,7 +794,7 @@ ABN.WeatherReport {
 	if context.after and card.ability.extra.spectrum_played then
 		G.E_MANAGER:add_event(Event({
 			func = function()
-				card:start_dissolve()
+				SMODS.destroy_cards(card)
 				return true
 			end
 		}))

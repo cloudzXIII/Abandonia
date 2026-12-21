@@ -28,14 +28,7 @@ SMODS.Joker {
   end,
 
   in_pool = function(self, args)
-    if G.playing_cards then
-      for _, c in ipairs(G.playing_cards) do
-        if c.config.center == G.P_CENTERS.m_abn_plank then
-          return true
-        end
-      end
-    end
-    return false
+    return ABN.deck_state("enhancements", "m_abn_plank") > 0
   end,
 
   calculate = function(self, card, context)

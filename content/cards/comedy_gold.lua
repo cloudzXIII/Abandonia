@@ -21,15 +21,7 @@ SMODS.Joker {
     end,
 
     in_pool = function(self, args)
-        local gold_count = 0
-        if G and G.playing_cards then
-            for _, card in ipairs(G.playing_cards) do
-                if card.config.center == G.P_CENTERS.m_gold then
-                    gold_count = gold_count + 1
-                end
-            end
-        end
-        return gold_count >= 6
+        return ABN.deck_state("enhancements", "m_gold") >= 6
     end,
 
     add_to_deck = function(self, card, from_debuff)

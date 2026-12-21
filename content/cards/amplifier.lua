@@ -6,7 +6,7 @@ function Card:update(dt)
 		return ref
 	end
 
-	if not (self.config.center and self.config.center.mod) then
+	if not (self.config.center and self.config.center.original_mod) then
 		return ref
 	end
 
@@ -88,14 +88,10 @@ SMODS.Joker {
 	discovered = false,
 	
 	in_pool = function(self, args)
-		if G.playing_cards then
-			for _, card in ipairs(G.playing_cards) do
-				if card.ability and card.ability.set == 'Enhanced' and card.config and card.config.center and card.config.center.mod then
-					return true
-				end
-			end
+		for key, count in pairs(ABN.deck_state_table("enhancements")) do
+			if count > 0 and G.P_CENTERS[key].original_mod then return true end
 		end
-		return false
+        return false
 	end,
 
 	abn_artist_credits = {

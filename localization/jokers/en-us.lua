@@ -182,7 +182,8 @@ return {
       j_abn_aliasing_joker = {
         name = "Aliasing Joker",
         text = {
-          { "Adds {C:dark_edition}Gloss{}, {C:dark_edition}Pearlescent{},",
+          {
+            "Adds {C:dark_edition}Gloss{}, {C:dark_edition}Pearlescent{},",
             "or {C:dark_edition}Iridescendent{} edition to",
             "first scoring {C:attention}numbered{} card",
             "of {C:attention}first{} and {C:attention}final{} hand",
@@ -1641,17 +1642,27 @@ return {
         name = "Clown Funk",
         text = {
           {
-            "If the {C:attention}first hand{} of a round is a",
-            "{C:attention,s:0.8}Flush{s:0.8} of {C:abn_chalice,s:0.8}Chalices{s:0.8}, add {C:dark_edition,s:0.8}Gloss{s:0.8} to {C:attention,s:0.8}leftmost{s:0.8} Joker",
-            "{C:attention,s:0.8}Straight{s:0.8} of {C:abn_coin,s:0.8}Coins{s:0.8}, add {C:dark_edition,s:0.8}Pearlescent{s:0.8} to {C:attention,s:0.8}leftmost{s:0.8} Joker",
-            "{C:attention,s:0.8}Full House{s:0.8} of {C:abn_baton,s:0.8}Batons{s:0.8}, add {C:dark_edition,s:0.8}Iridescent{s:0.8} to {C:attention,s:0.8}leftmost{s:0.8} Joker ",
-            "{C:attention,s:0.8}Five of a Kind{s:0.8} of {C:abn_sword,s:0.8}Swords{s:0.8}, add {C:dark_edition,s:0.8}Chromatic{s:0.8} to {C:attention,s:0.8}leftmost{s:0.8} Joker",
+            "This joker gains {C:chips}Chips{} equal to",
+            "played poker hand's base {C:mult}Mult",
+            "{C:inactive}(Currently {C:chips}+#1#{C:inactive} Chips)"
           },
           {
-            "If this Joker has an {C:dark_edition}edition{},",
-            "Jokers with {C:dark_edition}Editions{} cannot be destroyed",
+            "If you play {C:attention,s:0.8}5{s:0.8} scoring {C:abn_chalice,s:0.8}Chalices{s:0.8}, add {C:dark_edition,s:0.8}Gloss{s:0.8} to {C:attention,s:0.8}leftmost{s:0.8} card",
+            "If you play {C:attention,s:0.8}5{s:0.8} scoring {C:abn_coin,s:0.8}Coins{s:0.8}, add {C:dark_edition,s:0.8}Pearlescent{s:0.8} to {C:attention,s:0.8}rightmost{s:0.8} card",
+            "If you play {C:attention,s:0.8}5{s:0.8} scoring {C:abn_baton,s:0.8}Batons{s:0.8}, add {C:dark_edition,s:0.8}Iridescent{s:0.8} to {C:attention,s:0.8}leftmost{s:0.8} card",
+            "If you play {C:attention,s:0.8}5{s:0.8} scoring {C:abn_sword,s:0.8}Swords{s:0.8}, add {C:dark_edition,s:0.8}Chromatic{s:0.8} to {C:attention,s:0.8}rightmost{s:0.8} card"
           },
-        },
+          {
+            "When you level up an {C:dark_edition}Underhand{},",
+            "It gains {C:gold}#2#{} Ascension Power"
+          },
+          {
+            "If this joker has an {C:dark_edition}edition{},",
+            "create a {C:planet}planet card{} matching",
+            "the {C:attention}winning hand{} you play",
+            "It will have this joker's {C:dark_edition}edition"
+          }
+        }
       },
 
       j_abn_clown_vision = {

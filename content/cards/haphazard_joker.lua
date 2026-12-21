@@ -16,18 +16,11 @@ SMODS.Joker {
   config = { extra = { xmult = 0.1, xmultadd = 0.1, odds = 10, } },
 
   in_pool = function(self)
-    if not G.playing_cards then return false end
-
-    local count = 0
-    for _, card in ipairs(G.playing_cards) do
-      -- Check if there are enhanced cards
-      if card.config and card.config.center and card.config.center ~= G.P_CENTERS.c_base then
-        count = count + 1
-      end
-      -- If 10 or more then this can appear
-      if count >= 10 then return true end
-    end
-
+    local total = 0
+	for key, count in pairs(ABN.deck_state_table("enhancements")) do
+	  total = total + count
+      if total >= 10 then return true end
+	end
     return false
   end,
 

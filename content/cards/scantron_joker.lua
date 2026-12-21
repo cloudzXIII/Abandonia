@@ -29,20 +29,12 @@ SMODS.Joker {
   end,
 
   in_pool = function(self)
-    local is_jimbo_stake = G.GAME.modifiers.Toxic or G.GAME.modifiers.Menacing or G.GAME.modifiers.Honor
-    if not is_jimbo_stake then return false end
-
-    for _, card in ipairs(G.playing_cards or {}) do
-      if card and next(SMODS.get_enhancements(card)) then
-        if SMODS.has_enhancement(card, "m_lucky") or
-        SMODS.has_enhancement(card, "m_gold") or
-        SMODS.has_enhancement(card, "m_wild") or
-        SMODS.has_enhancement(card, "m_bonus") then
-          return true
-        end
+    if not G.GAME.modifiers.Honor then return false end
+    for _, enh in ipairs({"m_lucky", "m_gold", "m_wild", "m_bonus"}) do
+      if ABN.deck_state("enhancements", enh) > 0 then
+        return true
       end
     end
-
     return false
   end,
 

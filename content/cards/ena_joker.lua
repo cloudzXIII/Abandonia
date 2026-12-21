@@ -74,10 +74,10 @@ SMODS.Joker {
   abn_artist_credits = {
     artist = "Nice Cream",
   },
+
   in_pool = function(self, args)
-    local vanilla_suits = { "Hearts", "Clubs", "Spades", "Diamonds" }
     for _, v in ipairs(G.playing_cards or {}) do
-      if not SMODS.has_no_suit(v) and ABN.table_contains(vanilla_suits, v.base.suit) then
+      if not SMODS.has_no_suit(v) and not SMODS.Suits[v.base.suit].original_mod then
         local vanilla = nil
         local enh_key = v.config.center and v.config.center.key
         local data = enh_key and ABN.get_enh_sticker(enh_key)
@@ -85,7 +85,7 @@ SMODS.Joker {
         if data and data.mod == "Vanilla" then
           vanilla = data
         end
-        if vanilla then
+        if not vanilla then
           return true
         end
       end

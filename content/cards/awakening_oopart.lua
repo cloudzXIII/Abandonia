@@ -15,16 +15,8 @@ SMODS.Joker {
   end,
 
   in_pool = function(self)
-    if not G.playing_cards then return false end
-
     -- steel card check
-    local has_steel = false
-    for _, card in ipairs(G.playing_cards) do
-      if card.config.center == G.P_CENTERS.m_steel then
-        has_steel = true
-        break
-      end
-    end
+    local has_steel = ABN.deck_state("enhancements", "m_steel") > 0
 
     -- has a program card been used
     local program_card_used = G.GAME.consumeable_usage_total and G.GAME.consumeable_usage_total.program_pack and

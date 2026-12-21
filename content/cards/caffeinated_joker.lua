@@ -24,30 +24,7 @@ SMODS.Joker {
   end,
 
   in_pool = function(self)
-    if not G.playing_cards then return false end
-
-    local has_teastain = false
-    local has_red_seal = false
-
-    for _, card in ipairs(G.playing_cards) do
-      if card then
-        -- Check for a Teastain
-        if card.config and card.config.center and card.config.center == G.P_CENTERS_m_abn_teastain then
-          has_teastain = true
-        end
-
-        -- Check for a Red Seal
-        if card.seal and card.seal == 'Red' then
-          has_red_seal = true
-        end
-
-        if has_teastain and has_red_seal then
-          return true
-        end
-      end
-    end
-
-    return false
+    return ABN.deck_state("enhancements", "m_abn_teastain") > 0 and ABN.deck_state("seals", "Red") > 0
   end,
 
   calculate = function(self, card, context)

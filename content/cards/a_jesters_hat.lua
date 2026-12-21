@@ -63,13 +63,9 @@ SMODS.Joker {
     artist = "Hehey",
   },
   in_pool = function(self, args)
-    local has_modded_suit = false
-
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if ABN.is_modded_suit(playing_card) then
-        has_modded_suit = true
-      end
-    end
-    return has_modded_suit
+	for key, count in pairs(ABN.deck_state_table("suits")) do
+		if count > 0 and SMODS.Suits[key].original_mod then return true end
+	end
+    return false
   end
 }

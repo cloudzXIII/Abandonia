@@ -23,18 +23,7 @@ SMODS.Joker {
   end,
 
   in_pool = function(self, args)
-    if not G.playing_cards then return false end
-    local has_foil = false
-    local has_holographic = false
-    local has_polychrome = false
-    for _, playing_card in ipairs(G.playing_cards) do
-      if playing_card.edition then
-        if playing_card.edition.foil then has_foil = true end
-        if playing_card.edition.holo then has_holographic = true end
-        if playing_card.edition.polychrome then has_polychrome = true end
-      end
-    end
-    return has_foil and has_holographic and has_polychrome
+    return ABN.deck_state("editions", "e_foil") > 0 and ABN.deck_state("editions", "e_holo") > 0 and ABN.deck_state("editions", "e_polychrome") > 0
   end,
 
   calculate = function(self, card, context)

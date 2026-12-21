@@ -33,11 +33,6 @@ SMODS.Joker {
     artist = "IPreferCheddar"
   },
   in_pool = function(self, args)
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if SMODS.has_enhancement(playing_card, 'm_stone') then
-        return true
-      end
-    end
-    return false
+    return ABN.deck_state("enhancements", "m_stone") > 0
   end
 }

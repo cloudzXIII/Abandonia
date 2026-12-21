@@ -426,7 +426,7 @@ SMODS.Sticker {
         trigger = 'before',
         delay = 0.2,
         func = function()
-          card:start_dissolve()
+          SMODS.destroy_cards(card)
           return true
         end
       }))

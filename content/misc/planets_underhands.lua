@@ -11,6 +11,11 @@ function ABN.level_up_underhand(underhand, card, amount, instant)
 	local uh_def = Abandonia.Underhands[underhand]
 	if not uh then return end
 
+	uh.asc = uh.asc or 0
+    for _, j in ipairs(SMODS.find_card("j_abn_clown_funk")) do
+      uh.asc = uh.asc + j.ability.extra.asc
+    end
+
 	local old_level = uh.level
 	uh.level = math.max(0, uh.level + amount)
 	if not instant then
@@ -113,8 +118,20 @@ local function create_uh_row(underhand)
 	local uh_def = Abandonia.Underhands[underhand]
 	local level = G.GAME.abn_underhands[underhand].level-- and G.GAME.abn_underhands[underhand].level or 1
 	local level_col = level == 1 and G.C.UI.TEXT_LIGHT or G.C.HAND_LEVELS[math.min(7, level)]
+	local asc = G.GAME.abn_underhands[underhand].asc
+	local scoring_minw = 1.1
+	local asc_nodes = {}
 
-	return {
+	if asc and asc ~= 0 then
+		scoring_minw = scoring_minw * 2 / 3
+		table.insert(asc_nodes, {n=G.UIT.T, config={text = "+", scale = 0.45, colour = G.C.YELLOW}})
+		table.insert(asc_nodes, {n=G.UIT.C, config={align = "cm", padding = 0.01, r = 0.1, colour = G.C.BLACK, minw = scoring_minw}, nodes={
+			{n=G.UIT.T, config={text = number_format(asc, 1000000), scale = 0.45, colour = G.C.YELLOW}},
+			{n=G.UIT.B, config={w = 0.08, h = 0.01}}
+		}})
+	end
+
+	local ret = {
 		n = G.UIT.R,
 		config = {align = "cm", padding = 0.05, r = 0.1, colour = darken(G.C.JOKER_GREY, 0.1), emboss = 0.05, hover = true, force_focus = true},
 		nodes = {
@@ -144,7 +161,7 @@ local function create_uh_row(underhand)
 				nodes = {
 					{
 						n = G.UIT.C,
-						config = {align = "cr", padding = 0.01, r = 0.1, colour = G.C.CHIPS, minw = 1.1},
+						config = {align = "cr", padding = 0.01, r = 0.1, colour = G.C.CHIPS, minw = scoring_minw},
 						nodes = {
 							{n = G.UIT.T, config = {text = number_format(uh_def.x_chips + uh_def.l_chips * level, 1000000), scale = 0.45, colour = G.C.UI.TEXT_LIGHT}},
 							{n = G.UIT.B, config = {w = 0.08, h = 0.01}},
@@ -153,7 +170,7 @@ local function create_uh_row(underhand)
 					{n = G.UIT.T, config = {text = "X", scale = 0.45, colour = G.C.MULT}},
 					{
 						n = G.UIT.C,
-						config = {align = "cl", padding = 0.01, r = 0.1, colour = G.C.MULT, minw = 1.1},
+						config = {align = "cl", padding = 0.01, r = 0.1, colour = G.C.MULT, minw = scoring_minw},
 						nodes = {
 							{n = G.UIT.B, config = {w = 0.08, h = 0.01}},
 							{n = G.UIT.T, config = {text = number_format(uh_def.x_mult + uh_def.l_mult * level, 1000000), scale = 0.45, colour = G.C.UI.TEXT_LIGHT}},
@@ -188,6 +205,10 @@ local function create_uh_row(underhand)
 			},]]
 		}
 	}
+	for _, n in ipairs(asc_nodes) do
+		table.insert(ret.nodes[2].nodes, n)
+	end
+	return ret
 end
 
 function create_UIBox_current_underhand_levels()

@@ -86,8 +86,9 @@ SMODS.Joker {
       if ABN.is_dark(v) and v.ability.set == "Enhanced" then
         dark_enhanced = true
       end
+      if light_enhanced and dark_enhanced then return true end
     end
 
-    return light_enhanced and dark_enhanced
+    return false
   end,
 }

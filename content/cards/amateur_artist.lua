@@ -55,11 +55,6 @@ SMODS.Joker{
 		artist = "Tisisrealnow"
 	},
 	in_pool = function(self, args)
-		for _, card in ipairs(G.playing_cards or {}) do
-			if SMODS.has_enhancement(card, "m_abn_kinship") then
-				return true
-			end
-		end
-		return false
+		return ABN.deck_state("enhancements", "m_abn_kinship") > 0
 	end
 }

@@ -47,13 +47,6 @@ SMODS.Joker {
     },
 
     in_pool = function(self)
-        for _, card in ipairs(G.playing_cards or {}) do
-            if card and card.config and card.config.center then
-                if SMODS.has_enhancement(card, "m_abn_petroleum") then
-                    return true
-                end
-            end
-        end
-        return false
+		return ABN.deck_state("enhancements", "m_abn_petroleum") > 0
     end,
 }

@@ -23,16 +23,9 @@ SMODS.Joker {
   end,
 
   in_pool = function(self)
-    if not G.playing_cards then return false end
-
-    for _, card in ipairs(G.playing_cards) do
-      if card and card.base and card.base.value then
-        local rank_num = string.match(card.base.value, "^abn_(%d+)$")
-        if rank_num and tonumber(rank_num) >= 11 then
-          return true
-        end
-      end
-    end
+	for key, count in pairs(ABN.deck_state_table("ranks")) do
+	  if count > 0 and ABN.get_number_from_rank(key) > 10 then return true end
+	end
     return false
   end,
 
@@ -44,8 +37,7 @@ SMODS.Joker {
         -- Loop through the scoring hand to count number cards above rank 10
         for _, scoring_card in ipairs(context.scoring_hand) do
           if scoring_card and scoring_card.base and scoring_card.base.value then
-            local rank_num = string.match(scoring_card.base.value, "^abn_(%d+)$")
-            if rank_num and tonumber(rank_num) >= 11 then
+            if not SMODS.has_no_rank(scoring_card) and ABN.get_number_from_rank(scoring_card.base.value) > 10 then
               custom_card_count = custom_card_count + 1
             end
           end

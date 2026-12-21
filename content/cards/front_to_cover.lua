@@ -47,7 +47,7 @@ SMODS.Joker {
     end,
     in_pool = function(self, args)
         for _, card in pairs(G.playing_cards or {}) do
-            if card and card.facing == "back" then
+            if card.ability.abn_perma_flipped then
                 return true
             end
         end

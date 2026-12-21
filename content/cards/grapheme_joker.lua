@@ -35,13 +35,7 @@ SMODS.Joker {
 
   -- Only available if you have a negative card in your deck
   in_pool = function(self)
-    if G.STAGE ~= G.STAGES.RUN or not G.playing_cards then return false end
-    for _, v in ipairs(G.playing_cards) do
-      if v.edition and v.edition.negative then
-        return true
-      end
-    end
-    return false
+	return ABN.deck_state("editions", "e_negative") > 0
   end,
 
   calculate = function(self, card, context)

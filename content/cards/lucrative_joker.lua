@@ -119,13 +119,7 @@ SMODS.Joker {
     end,
 
     in_pool = function(self)
-        if not G.playing_cards then return false end
-        for _, card in ipairs(G.playing_cards) do
-            if card and card.seal and card.seal == 'Gold' then
-                return true
-            end
-            return false
-        end
+		return ABN.deck_state("seals", "Gold") > 0
     end,
 
     add_to_deck = function(self, card)

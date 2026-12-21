@@ -1,3 +1,20 @@
+local function upgrade_edition(target_card)
+  local current_edition = target_card.edition and target_card.edition.type
+  local next_edition = nil
+
+  if current_edition == 'foil' then
+    next_edition = 'holo'
+  elseif current_edition == 'holo' then
+    next_edition = 'polychrome'
+  elseif current_edition == 'polychrome' then
+    next_edition = 'abn_chromatic'
+  end
+
+  if next_edition then
+    target_card:set_edition({ [next_edition] = true }, true)
+  end
+end
+
 SMODS.Joker {
   key = 'joker_besties',
   rarity = 3,
@@ -35,44 +52,13 @@ SMODS.Joker {
   end,
   
   in_pool = function(self)
-    if not G.playing_cards then return false end
-
-    for _, c in ipairs(G.playing_cards) do
-      if c and c.edition and c.edition.foil then
-        if c.config.center == G.P_CENTERS.m_fn_Wood or c.config.center == G.P_CENTERS.m_fn_Brick then
-          return true
-        end
-      end
-    end
-    return false
+    if ABN.deck_state("editions", "e_foil") > 0 or ABN.deck_state("editions", "e_holo") > 0 or ABN.deck_state("editions", "e_polychrome") > 0 then return true end
+    return ABN.all_jokers(function(joker)
+      if joker.edition and (joker.edition.key == "e_foil" or joker.edition.key == "e_holo" or joker.edition.key == "e_polychrome") then return true end
+    end)
   end,
 
   calculate = function(self, card, context)
-    local function upgrade_edition(target_card)
-      local current_edition = target_card.edition and target_card.edition.type
-      local next_edition = nil
-
-      if current_edition == 'foil' then
-        next_edition = 'holo'
-      elseif current_edition == 'holo' then
-        next_edition = 'polychrome'
-      elseif current_edition == 'polychrome' then
-        next_edition = 'abn_chromatic'
-      end
-
-      if next_edition then
-        target_card:set_edition({ [next_edition] = true }, true)
-      end
-    end
-
-    local function is_vanilla_suit(c)
-      return c:is_suit('Spades') or c:is_suit('Hearts') or c:is_suit('Clubs') or c:is_suit('Diamonds')
-    end
-
-    local function is_modded_suit(c)
-      return c.base and not is_vanilla_suit(c)
-    end
-
     if context.individual and context.cardarea == G.play then
       local target = context.other_card
       local set_type = target.config and target.config.center and target.config.center.set
@@ -91,14 +77,14 @@ SMODS.Joker {
 
             for _, sc in ipairs(G.play.cards) do
               if sc.edition and sc.edition.type == 'foil' then
-                if is_vanilla_suit(sc) then vanilla_foil_count = vanilla_foil_count + 1
-                elseif is_modded_suit(sc) then modded_foil_count = modded_foil_count + 1 end
+                if not ABN.is_modded_suit(sc) then vanilla_foil_count = vanilla_foil_count + 1
+                elseif ABN.is_modded_suit(sc) then modded_foil_count = modded_foil_count + 1 end
               elseif sc.edition and sc.edition.type == 'holo' then
-                if is_vanilla_suit(sc) then vanilla_holo_count = vanilla_holo_count + 1
-                elseif is_modded_suit(sc) then modded_holo_count = modded_holo_count + 1 end
+                if not ABN.is_modded_suit(sc) then vanilla_holo_count = vanilla_holo_count + 1
+                elseif ABN.is_modded_suit(sc) then modded_holo_count = modded_holo_count + 1 end
               elseif sc.edition and sc.edition.type == 'polychrome' then
-                if is_vanilla_suit(sc) then vanilla_poly_count = vanilla_poly_count + 1
-                elseif is_modded_suit(sc) then modded_poly_count = modded_poly_count + 1 end
+                if not ABN.is_modded_suit(sc) then vanilla_poly_count = vanilla_poly_count + 1
+                elseif ABN.is_modded_suit(sc) then modded_poly_count = modded_poly_count + 1 end
               end
             end
 

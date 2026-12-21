@@ -49,11 +49,9 @@ SMODS.Joker {
     artist = "Tisisrealnow",
   },
   in_pool = function(self, args)
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if ABN.is_modded_rank(playing_card) then
-        return true
-      end
-    end
+	for key, count in pairs(ABN.deck_state_table("ranks")) do
+	  if count > 0 and SMODS.Ranks[key].original_mod then return true end
+	end
     return false
   end
 }

@@ -7,8 +7,6 @@ SMODS.Joker {
     pos = { x = 5, y = 2 },
     abn_coder = "LasagnaFelidae",
 
-
-
     calculate = function(self, card, context)
         if context.first_hand_drawn and not context.blueprint then
             local eval = function() return G.GAME.current_round.hands_played == 0 and not G.RESET_JIGGLES end
@@ -39,11 +37,15 @@ SMODS.Joker {
         end
     end,
     in_pool = function(self, args)
-        for i, playing_card in ipairs(G.playing_cards or {}) do
-            if SMODS.get_enhancements(playing_card) or playing_card.edition or playing_card.seal then
-                return true
-            end
-        end
+		for key, count in pairs(ABN.deck_state_table("enhancements")) do
+			if count > 0 then return true end
+		end
+		for key, count in pairs(ABN.deck_state_table("editions")) do
+			if count > 0 then return true end
+		end
+		for key, count in pairs(ABN.deck_state_table("seals")) do
+			if count > 0 then return true end
+		end
         return false
     end,
     abn_artist_credits = {

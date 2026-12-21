@@ -58,21 +58,7 @@ SMODS.Joker {
   end,
 
   in_pool = function(self, args)
-    local has_stone = false
-    local has_wild = false
-
-    if G.playing_cards then
-      for _, c in ipairs(G.playing_cards) do
-        if c.config.center == G.P_CENTERS.m_stone then
-          has_stone = true
-        elseif c.config.center == G.P_CENTERS.m_wild then
-          has_wild = true
-        end
-        if has_stone and has_wild then break end
-      end
-    end
-
-    return has_stone and has_wild
+    return ABN.deck_state("enhancements", "m_wild") > 0 and ABN.deck_state("enhancements", "m_stone") > 0
   end,
 
   calculate = function(self, card, context)

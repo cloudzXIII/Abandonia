@@ -40,17 +40,16 @@ SMODS.Joker {
   in_pool = function(self, args)
     local has_modded_suit = false
     local has_vanilla_suit = false
-    local vanilla_suits = { "Hearts", "Clubs", "Spades", "Diamonds" }
-
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if not SMODS.has_no_suit(playing_card) then
-        if ABN.table_contains(vanilla_suits, playing_card.base.suit) then
-          has_vanilla_suit = true
-        else
+	for key, count in pairs(ABN.deck_state_table("suits")) do
+	  if count > 0 then
+        if SMODS.Suits[key].original_mod then
           has_modded_suit = true
+        else
+          has_vanilla_suit = true
         end
+        if has_modded_suit and has_vanilla_suit then return true end
       end
-    end
-    return has_modded_suit and has_vanilla_suit
+	end
+    return false
   end
 }

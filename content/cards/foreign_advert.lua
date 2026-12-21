@@ -81,17 +81,17 @@ SMODS.Joker {
     artist = "Tevi",
   },
   in_pool = function(self, args)
-    local vanilla = 0
-    local modded = 0
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if next(SMODS.get_enhancements(playing_card)) then
-        if ABN.is_vanilla_enh(playing_card.config.center.key) then
-          vanilla = vanilla + 1
+    local vanilla, modded = false, false
+	for key, count in pairs(ABN.deck_state_table("enhancements")) do
+	  if count > 0 then
+        if ABN.is_vanilla_enh(key) then
+          vanilla = true
         else
-          modded = modded + 1
+          modded = true
         end
+        if vanilla and modded then return true end
       end
-    end
-    return vanilla > 0 and modded > 0
+	end
+    return false
   end
 }

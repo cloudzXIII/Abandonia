@@ -53,11 +53,6 @@ SMODS.Joker{
 	},
 	in_pool = function(self, args)
 		if not G.GAME.abn_newestia then return false end
-		for _, card in ipairs(G.playing_cards or {}) do
-			if SMODS.has_enhancement(card, "m_abn_flux") or (card.edition and card.edition.key == "e_abn_collodion") then
-				return true
-			end
-		end
-		return false
+		return ABN.deck_state("enhancements", "m_abn_flux") > 0 or ABN.deck_state("editions", "e_abn_collodion") > 0
 	end
 }

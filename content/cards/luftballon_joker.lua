@@ -44,8 +44,7 @@ SMODS.Joker {
     end,
 
     in_pool = function(self, args)
-        if G.GAME.hands["abn_6oak"] and G.GAME.hands["abn_6oak"].played > 0 then return true end
-        return false
+        return G.GAME.hands["abn_6oak"] and G.GAME.hands["abn_6oak"].played > 0
     end,
 
     

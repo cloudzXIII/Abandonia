@@ -23,54 +23,15 @@ SMODS.Joker {
   end,
 
   in_pool = function(self)
-    -- check for Wild or Mercurial cards in the deck
-    local has_card = false
-    if G.playing_cards then
-      for _, card in ipairs(G.playing_cards) do
-        if card and card.config and card.config.center and (card.config.center == G.P_CENTERS.m_wild or card.config.center == G.P_CENTERS.m_abn_mercurial) then
-          has_card = true
-          break
-        end
-      end
-    end
-
-    -- check run data for played Spectrum hands
-    local hand_played = false
-    local spectrum_hands = {
-      "abn_Spectrum",
-      "abn_Specflush",
-      "abn_Straight Specflush",
-      "abn_Specflush House",
-      "abn_Specflush Five",
-      "abn_Specflush Six"
-    }
-
-    if G.GAME and G.GAME.hands then
-      for _, hand_name in ipairs(spectrum_hands) do
-        if G.GAME.hands[hand_name] and G.GAME.hands[hand_name].played > 0 then
-          hand_played = true
-          break
-        end
-      end
-    end
-
-    return has_card and hand_played
+    return G.GAME.abn_any_spectrum_played and (
+      ABN.deck_state("enhancements", "m_wild") > 0 or
+      ABN.deck_state("enhancements", "m_abn_mercurial") > 0)
   end,
 
   calculate = function(self, card, context)
     -- SCALING LOGIC: Happens 'before' the hand scores
-    if context.cardarea == G.jokers and context.before and not context.blueprint then
-      -- List of valid hands that trigger scaling
-      local valid_hands = {
-        ["abn_Spectrum"] = true,
-        ["abn_Specflush"] = true,
-        ["abn_Straight Specflush"] = true,
-        ["abn_Specflush House"] = true,
-        ["abn_Specflush Five"] = true,
-        ["abn_Specflush Six"] = true
-      }
-
-      if valid_hands[context.scoring_name] then
+    if context.before and not context.blueprint then
+      if next(context.poker_hands["abn_Spectrum"]) then
         for _, scoring_card in ipairs(context.scoring_hand) do
           local triggered = false
 

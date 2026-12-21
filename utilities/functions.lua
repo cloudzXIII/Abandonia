@@ -2,29 +2,19 @@
 SMODS.Attribute { key = "abn_double_sided_joker" }
 
 ABN.is_even = function(card)
-  local even_ranks = { "abn_12", "abn_14" }
-  if card:get_id() <= 10 and card:get_id() >= 0 and card:get_id() % 2 == 0 then
-    return true
-  end
-  for _, rank in ipairs(even_ranks) do
-    if card:get_id() == SMODS.Ranks[rank].id then
-      return true
-    end
-  end
-  return false
+  return card and card.base and ABN.rank_is_even(card.base.value)
+end
+
+ABN.rank_is_even = function(key)
+  return key == "2" or key == "4" or key == "6" or key == "8" or key == "10" or key == "abn_12" or key == "abn_14"
 end
 
 ABN.is_odd = function(card)
-  local odd_ranks = { "abn_11", "abn_13" }
-  if (card:get_id() <= 10 and card:get_id() >= 0 and card:get_id() % 2 == 1) or (card:get_id() == 14) then
-    return true
-  end
-  for _, rank in ipairs(odd_ranks) do
-    if card:get_id() == SMODS.Ranks[rank].id then
-      return true
-    end
-  end
-  return false
+  return card and card.base and ABN.rank_is_odd(card.base.value)
+end
+
+ABN.rank_is_odd = function(key)
+  return key == "Ace" or key == "3" or key == "5" or key == "7" or key == "9" or key == "abn_11" or key == "abn_13"
 end
 
 ABN.listStickers = function(card)
@@ -70,7 +60,18 @@ end
 
 
 ABN.is_number = function(card)
-  return not SMODS.has_no_rank(card) and not card:is_face() and card:get_id() ~= 14
+  return not SMODS.has_no_rank(card) and ABN.get_number_from_rank(card.base.value) ~= 0
+end
+
+--Expects SMODS.Ranks entry, or a rank key found in card.base.value
+--Returns 0 if it can't be converted to a number value.
+ABN.get_number_from_rank = function(rank)
+  if type(rank) == "string" then rank = SMODS.Ranks[rank] end
+  local key = rank.key
+  if rank.original_mod then
+    key = key:sub(rank.original_mod.prefix:len() + 2, key:len())
+  end
+  return tonumber(key) or 0
 end
 
 ABN.is_palindrome = function(table)
@@ -179,7 +180,7 @@ function ABN.count_stickers()
   return count, jokers
 end
 
--- Get Missing ranks in deck (used in lost media)
+-- Get Missing ranks in deck (used in lost media and mia joker)
 function ABN.get_missing_ranks()
   if G.GAME and G.playing_cards and #G.playing_cards > 0 then
     local current_ranks = {}
@@ -199,6 +200,30 @@ function ABN.get_missing_ranks()
 
     return missing_ranks
   end
+  return {}
+end
+
+-- Get Missing suits in deck (used in mia joker)
+function ABN.get_missing_suits()
+  if G.GAME and G.playing_cards and #G.playing_cards > 0 then
+    local current_suits = {}
+    local missing_suits = {}
+
+    for _, playing_card in ipairs(G.playing_cards) do
+      if not SMODS.has_no_suit(playing_card) then
+        current_suits[playing_card.base.value] = true
+      end
+    end
+
+    for _, suit in ipairs(G.GAME.abn_starting_suits) do
+      if not current_suits[suit] then
+        table.insert(missing_suits, suit)
+      end
+    end
+
+    return missing_suits
+  end
+  return {}
 end
 
 function ABN.random_sticker(card, seed)

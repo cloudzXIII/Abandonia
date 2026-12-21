@@ -10,13 +10,7 @@ SMODS.Joker {
 
   -- Pool condition: Must own a Petroleum card somewhere in the full deck
   in_pool = function(self)
-    if G.STAGE ~= G.STAGES.RUN or not G.playing_cards then return false end
-    for _, v in ipairs(G.playing_cards) do
-      if v.config and v.config.center == G.P_CENTERS.m_abn_petroleum then
-        return true
-      end
-    end
-    return false
+    return ABN.deck_state("enhancements", "m_abn_petroleum") > 0
   end,
 
   calculate = function(self, card, context)

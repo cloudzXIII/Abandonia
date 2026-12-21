@@ -14,19 +14,9 @@ SMODS.Joker {
         return { vars = { card.ability.extra.xmult_mod, localize(suit, 'suits_singular'), card.ability.extra.xmult, card.ability.extra.chips, card.ability.extra.dollars } }
     end,
 
-    countWilds = function(self, card)
-        local ct = 0
-        if G.playing_cards then
-            for i, playing_card in ipairs(G.playing_cards) do
-                if SMODS.has_enhancement(playing_card, "m_wild") then ct = ct + 1 end
-            end
-        end
-        return ct
-    end,
-
     calculate = function(self, card, context)
         if context.individual and context.cardarea == G.play then
-            local ct = self.countWilds()
+            local ct = ABN.deck_state("enhancements", "m_wild")
 
             if context.other_card:is_suit(G.GAME.current_round.abn_motocross_card.suit) then
                 card.ability.extra.xmult = card.ability.extra.xmult + (card.ability.extra.xmult_mod)
@@ -61,8 +51,6 @@ SMODS.Joker {
             }))
         end
     end,
-
-
 
     abn_artist_credits = {
         artist = "Nice Cream & Superb Thing",

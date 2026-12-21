@@ -4,7 +4,7 @@
 local joker_info = {
 	retsej = {
 		pos = {x = 5, y = 4},
-		check = function(card) return card.edition and SMODS.Centers[card.edition.key].original_mod end,
+		check = {type = "editions", table = G.P_CENTERS},
 		change = function(card)
 			card:set_edition(SMODS.poll_edition({guaranteed = true, options = {"e_foil", "e_holo", "e_polychrome", "e_negative"}}))
 		end,
@@ -14,7 +14,7 @@ local joker_info = {
 	},
 	niuqelrah = {
 		pos = {x = 6, y = 4},
-		check = function(card) return card.seal and SMODS.Seals[card.seal].original_mod end,
+		check = {type = "seals", table = SMODS.Seals},
 		change = function(card)
 			card:set_seal(SMODS.poll_seal({guaranteed = true, options = {"Red", "Gold", "Blue", "Purple"}}), false, true)
 		end,
@@ -24,7 +24,7 @@ local joker_info = {
 	},
 	ekoj = {
 		pos = {x = 7, y = 4},
-		check = function(card) return next(SMODS.get_enhancements(card)) and G.P_CENTERS[card.config.center.key].original_mod end,
+		check = {type = "enhancements", table = G.P_CENTERS},
 		change = function(card)
 			card:set_ability(SMODS.poll_enhancement({guaranteed = true, options = {"m_mult", "m_bonus", "m_wild", "m_glass", "m_stone", "m_steel", "m_lucky", "m_gold"}}), false, true)
 		end,
@@ -34,7 +34,7 @@ local joker_info = {
 	},
 	snart = {
 		pos = {x = 8, y = 4},
-		check = ABN.is_modded_suit,
+		check = {type = "suits", table = SMODS.Suits},
 		change = function(card)
 			local suit = pseudorandom_element({"Spades", "Clubs", "Hearts", "Diamonds"}, "j_abn_snart_suit")
 			SMODS.change_base(card, suit)
@@ -86,12 +86,10 @@ for k, v in pairs(joker_info) do
 			artist = "Da Gorbage Rat"
 		},
 		in_pool = function(self, args)
-			for _, card in ipairs(G.playing_cards or {}) do
-				if v.check(card) then
-					return true
-				end
+			for key, count in pairs(ABN.deck_state_table(v.check.type)) do
+				if count > 0 and v.check.table[key].original_mod then return true end
 			end
-			return false
-		end
+		    return false
+		end,
 	}
 end

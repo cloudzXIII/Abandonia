@@ -18,7 +18,6 @@ SMODS.Joker {
     
     config = { extra = { chips = 10, mult = 3 } },
     calculate = function(self, card, context)
-        
         if context.repetition and context.cardarea == G.play and #context.scoring_hand > 1 then
             local is_ret = true
             if G.GAME.current_round.hands_played == 0 then
@@ -74,11 +73,6 @@ SMODS.Joker {
         artist = "HyperReal63",
     },
     in_pool = function(self, args)
-        for _, playing_card in ipairs(G.playing_cards or {}) do
-            if playing_card.base.suit == "abn_suitless" then
-                return true
-            end
-        end
-        return false
+		return ABN.deck_state("suits", "abn_suitless") > 0
     end
 }

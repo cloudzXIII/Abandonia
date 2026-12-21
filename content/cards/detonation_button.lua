@@ -58,10 +58,8 @@ SMODS.Joker {
     artist = "Flote"
   },
   in_pool = function(self, args)
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if abn_has_detonation_enhancment(playing_card) then
-        return true
-      end
+    for _, enh in ipairs({ "m_mult", "m_bonus", "m_steel", "m_wild" }) do
+      if ABN.deck_state("enhancements", enh) > 0 then return true end
     end
     return false
   end

@@ -58,13 +58,8 @@ SMODS.Joker {
       end
     end
   end,
-  in_pool = function(self, args) --equivalent to `enhancement_gate = 'm_steel'`
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if SMODS.has_enhancement(playing_card, 'm_glass') then
-        return true
-      end
-    end
-    return false
+  in_pool = function(self, args)
+    return ABN.deck_state("enhancements", "m_glass") > 0
   end,
   abn_artist_credits = {
     artist = "Triangle Snack",

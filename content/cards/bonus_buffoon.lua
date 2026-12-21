@@ -13,31 +13,28 @@ SMODS.Joker {
     return { vars = { numerator, denominator, card.ability.extra.xmult, card.ability.extra.xmultadd } }
   end,
 
-  --only appear if you have an enhanced card and a commedian
+  --only appear if you have an enhanced card and a comedian
   in_pool = function(self)
     if not G.playing_cards or not G.jokers then return false end
 
     local has_comedian = false
-    local has_enhanced = false
 
-    -- Check for Comedian (Super Rare) Jokers
+    -- Check for Comedian Jokers
     for _, j in ipairs(G.jokers.cards) do
-      if j.config.center and j.config.center.rarity == "abn_SuperRare" then
+      if j.config.center and j.config.center.pools and j.config.center.pools.Comedians then
         has_comedian = true
         break
       end
     end
 
-    -- Check for Enhanced Cards in the deck
-    for _, card in ipairs(G.playing_cards) do
-      if card.config.center ~= G.P_CENTERS.m_base then
-        has_enhanced = true
-        break
-      end
-    end
+    -- No need to continue if there's no comedian.
+    if not has_comedian then return false end
 
-    -- Only return true if BOTH conditions are met
-    return has_comedian and has_enhanced
+    -- Check for Enhanced Cards in the deck
+    for key, count in pairs(ABN.deck_state_table("enhancements")) do
+      if count > 0 then return true end
+    end
+    return false
   end,
 
 

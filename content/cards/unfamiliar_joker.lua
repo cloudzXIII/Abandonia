@@ -8,16 +8,6 @@ SMODS.Joker {
     discovered = false,
     blueprint_compat = false,
 
-    config = {
-        extra = {}
-    },
-
-    loc_vars = function(self, info_queue, card)
-        return {
-            vars = {}
-        }
-    end,
-
     calculate = function(self, card, context)
         if context.individual and context.cardarea == G.play and not context.blueprint then
             local v = context.other_card

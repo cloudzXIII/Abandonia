@@ -699,15 +699,61 @@ function G.FUNCS.HUD_blind_badge(e)
 	end
 end
 
---abn_debug_uibox_test = nil
-local old_uibox_hud = create_UIBox_HUD
-function create_UIBox_HUD()
-	local ret = old_uibox_hud()
-	--ABN.iterate_edit_ui(ret.nodes[1].nodes[1].nodes[4], function(node)
-	--	if node.config then node.config.minh = nil end
-	--end)
-	--ret.nodes[1].nodes[1].config.padding = nil
-	--table.remove(ret.nodes[1].nodes[1].nodes[2].nodes, 1)
-	--abn_debug_uibox_test = ret.nodes[1].nodes[1]
-	return ret
+
+
+local old_ui_current_hand = create_UIBox_current_hand_row
+function create_UIBox_current_hand_row(handname, simple, in_collection)
+	local ui = old_ui_current_hand(handname, simple, in_collection)
+	if ui and not in_collection and G.GAME then
+		local insert_nodes = {before = {}, after = {}}
+		if G.GAME.hands[handname].abn_modulate and G.GAME.hands[handname].abn_modulate ~= 1 then
+			table.insert(insert_nodes.before, {n=G.UIT.T, config={text = "X", scale = 0.25, colour = G.C.ABN_MODULATE}})
+			table.insert(insert_nodes.before, {n=G.UIT.C, config={align = "cm", padding = 0.01, r = 0.1, colour = G.C.ABN_MODULATE, minw = 1.1}, nodes={
+				{n=G.UIT.T, config={text = number_format(G.GAME.hands[handname].abn_modulate, 1000000), scale = 0.45, colour = G.C.UI.TEXT_LIGHT}},
+				{n=G.UIT.B, config={w = 0.08, h = 0.01}}
+			}})
+		end
+		if G.GAME.hands[handname].abn_amp and G.GAME.hands[handname].abn_amp ~= 1 then
+			table.insert(insert_nodes.after, {n=G.UIT.T, config={text = "X", scale = 0.25, colour = G.C.ABN_AMPERAGE}})
+			table.insert(insert_nodes.after, {n=G.UIT.C, config={align = "cm", padding = 0.01, r = 0.1, colour = G.C.ABN_AMPERAGE, minw = 1.1}, nodes={
+				{n=G.UIT.T, config={text = number_format(G.GAME.hands[handname].abn_amp, 1000000), scale = 0.45, colour = G.C.UI.TEXT_LIGHT}},
+				{n=G.UIT.B, config={w = 0.08, h = 0.01}}
+			}})
+		end
+		if G.GAME.hands[handname].abn_mayhem and G.GAME.hands[handname].abn_mayhem ~= 0 then
+			table.insert(insert_nodes.after, {n=G.UIT.T, config={text = "+", scale = 0.45, colour = G.C.UI.TEXT_LIGHT}})
+			table.insert(insert_nodes.after, {n=G.UIT.C, config={align = "cm", padding = 0.01, r = 0.1, colour = G.C.ABN_MAYHEM_DARK, minw = 1.1}, nodes={
+				{n=G.UIT.T, config={text = number_format(G.GAME.hands[handname].abn_mayhem, 1000000), scale = 0.45, colour = G.C.UI.TEXT_LIGHT}},
+				{n=G.UIT.B, config={w = 0.08, h = 0.01}}
+			}})
+		end
+		local count = #insert_nodes.before + #insert_nodes.after
+		if count > 0 then
+			ABN.iterate_edit_ui(ui, function(node)
+				if node.config and node.config.colour == G.C.BLACK and not node.config.minw then
+					local old_count = 0.1
+					for _, n in ipairs(node.nodes) do
+						if n.n == G.UIT.C then
+							n.config.align = "cm"
+							old_count = old_count + 1
+							count = count + 1
+						end
+					end
+					for _, n in ipairs(insert_nodes.before) do
+						table.insert(node.nodes, 1, n)
+					end
+					for _, n in ipairs(insert_nodes.after) do
+						table.insert(node.nodes, n)
+					end
+					for _, n in ipairs(node.nodes) do
+						if n.config.minw then
+							n.config.minw = n.config.minw * old_count / count
+						end
+					end
+					return true
+				end
+			end)
+		end
+	end
+	return ui
 end

@@ -28,17 +28,9 @@ SMODS.Joker {
   end,
 
   in_pool = function(self, args)
-    if not G.playing_cards then return false end
-    local vanilla_suits = { Spades = false, Hearts = false, Clubs = false, Diamonds = false }
-    for _, playing_card in ipairs(G.playing_cards) do
-      if vanilla_suits[playing_card.base.suit] ~= nil then
-        vanilla_suits[playing_card.base.suit] = true
-      end
-    end
-    for _, has_suit in pairs(vanilla_suits) do
-      if not has_suit then return true end
-    end
-    return false
+	for key, count in pairs(ABN.deck_state_table("suits")) do
+	  if count <= 0 and not SMODS.Suits[key].original_mod then return true end
+	end
   end,
 
   calculate = function(self, card, context)

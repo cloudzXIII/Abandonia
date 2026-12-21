@@ -43,7 +43,7 @@ SMODS.Joker {
     loc_vars = function(self, info_queue, card)
         local missing_ranks, missing_suits = 0, 0
         if G.playing_cards then
-            missing_ranks, missing_suits = count_missing()
+            missing_ranks, missing_suits = #ABN.get_missing_ranks(), #ABN.get_missing_suits()
         end
         return {
             vars = {
@@ -56,14 +56,12 @@ SMODS.Joker {
     end,
 
     in_pool = function(self)
-        if not G.playing_cards then return false end
-        local missing_ranks, missing_suits = count_missing()
-        return missing_ranks > 0 or missing_suits > 0
+        return #ABN.get_missing_ranks() > 0 or #ABN.get_missing_suits() > 0
     end,
 
     calculate = function(self, card, context)
         if context.individual and context.cardarea == G.play then
-            local missing_ranks, missing_suits = count_missing()
+            local missing_ranks, missing_suits = #ABN.get_missing_ranks(), #ABN.get_missing_suits()
             return {
 				chips = card.ability.extra.chips * missing_ranks,
                 mult = card.ability.extra.mult * missing_suits,

@@ -53,11 +53,6 @@ SMODS.Joker {
     artist = "IPreferCheddar",
   },
   in_pool = function(self)
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if playing_card.edition and playing_card.edition.key == "e_abn_chthonian" then
-        return true
-      end
-    end
-    return false
+	return ABN.deck_state("editions", "e_abn_chthonian") > 0
   end
 }

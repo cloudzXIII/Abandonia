@@ -76,20 +76,7 @@ SMODS.Joker {
     end
   end,
   in_pool = function(self, args) --equivalent to `watergate = 'true and real'`
-    local check = false
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if SMODS.has_enhancement(playing_card, 'm_lucky') then
-        check = true
-      end
-    end
-    if check == true then
-      for _, playing_card2 in ipairs(G.playing_cards or {}) do
-        if playing_card2:get_id() == 'abn_13' then
-          return true
-        end
-      end
-    end
-    return false
+    return ABN.deck_state("enhancements", "m_lucky") > 0 and ABN.deck_state("ranks", "abn_13") > 0
   end,
   abn_artist_credits = {
     artist = "Ruby",

@@ -41,10 +41,7 @@ SMODS.Joker {
     if ABN.all_jokers(function(joker)
       if joker.edition and joker.edition.key == self.config.extra.edition then return end
     end) then return true end
-    for _, card in ipairs(G.playing_cards or {}) do
-      if card.edition and card.edition.key == self.config.extra.edition then return true end
-    end
-    return false
+	return ABN.deck_state("editions", self.config.extra.edition) > 0
   end,
   abn_artist_credits = {
     artist = "Iwas_nevergood",

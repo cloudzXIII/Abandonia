@@ -193,6 +193,9 @@ ABN.calculate = function(self, context)
   -- See content/misc/mayhem.lua
   ABN.calculate_mayhem(self, context)
 
+  -- See utilities/globals.lua
+  ABN.track_deck_modifications(self, context)
+
   if G.GAME and G.GAME.blind and G.GAME.blind.in_blind then
     -- See context/misc/blind_editions.lua
     local blind_edition = G.GAME.abn_blind_edition[G.GAME.blind_on_deck]
@@ -436,7 +439,7 @@ ABN.calculate = function(self, context)
   end
 
   -- Used by Elementalist Joker, only in pool if a six card hand has been played this run
-  if context.before and #context.full_hand == 6 and not G.GAME.abn_has_played_six_hand then
+  if context.before and #context.scoring_hand == 6 and not G.GAME.abn_has_played_six_hand then
     G.GAME.abn_has_played_six_hand = true
   end
 
@@ -467,6 +470,13 @@ ABN.calculate = function(self, context)
           return { numerator = math.ceil(context.denominator * grasshopper.config.prob / 100) }
         end
       end
+    end
+  end
+
+  if context.initial_scoring_step and G.GAME.abn_underhands_unlocked and G.GAME.current_round.current_hand.abn_underhand then
+    local asc = G.GAME.abn_underhands[G.GAME.current_round.current_hand.abn_underhand].asc
+    if asc and asc ~= 0 then
+      return {asc = asc}
     end
   end
 
@@ -524,15 +534,21 @@ function ABN.reset_game_globals(run_start)
 			end
 		end
 
-        --Used for ABN.get_missing_ranks()
+        --Used for ABN.get_missing_ranks() and ABN.get_missing_suits()
 		G.GAME.abn_starting_ranks = {}
+		G.GAME.abn_starting_suits = {}
 		local rank_map = {}
+		local suit_map = {}
 		G.E_MANAGER:add_event(Event({
 			func = function()
 				for _, card in ipairs(G.playing_cards) do
 					if not SMODS.has_no_rank(card) and not rank_map[card.base.value] then
 						rank_map[card.base.value] = true
 						table.insert(G.GAME.abn_starting_ranks, card.base.value)
+					end
+					if not SMODS.has_no_suit(card) and not suit_map[card.base.value] then
+						suit_map[card.base.value] = true
+						table.insert(G.GAME.abn_starting_suits, card.base.value)
 					end
 				end
 				return true

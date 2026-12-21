@@ -56,11 +56,6 @@ SMODS.Joker {
     artist = "Vlambambo",
   },
   in_pool = function(self, args)
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if playing_card.base.suit == "abn_suitless" then
-        return true
-      end
-    end
-    return false
+    return ABN.deck_state("suits", "abn_suitless") > 0
   end
 }

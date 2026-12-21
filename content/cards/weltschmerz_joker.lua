@@ -13,14 +13,7 @@ SMODS.Joker {
   end,
   
   in_pool = function(self, args)
-    if G.playing_cards then
-      for _, card in ipairs(G.playing_cards) do
-        if card.base.suit == "abn_suitless" then
-          return true
-        end
-      end
-    end
-    return false
+    return ABN.deck_state("suits", "abn_suitless") > 0
   end,
 
   calculate = function(self, card, context)

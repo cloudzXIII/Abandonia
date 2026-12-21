@@ -15,13 +15,7 @@ SMODS.Joker {
   end,
 
   in_pool = function(self)
-    if not G.playing_cards then return false end
-    for _, card in ipairs(G.playing_cards) do
-      if card and card.edition and card.edition.key == 'e_holo' then
-        return true
-      end
-    end
-    return false
+    return ABN.deck_state("editions", "e_holo") > 0
   end,
 
   calculate = function(self, card, context)

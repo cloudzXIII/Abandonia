@@ -355,7 +355,7 @@ SMODS.Consumable {
         G.E_MANAGER:add_event(Event({
           func = function()
             for _, c in ipairs(destroyed_cards) do
-              c:start_dissolve()
+              SMODS.destroy_cards(c)
             end
             return true
           end
@@ -426,7 +426,7 @@ SMODS.Consumable {
         if #destructible_jokers >= 2 then
           pseudoshuffle(destructible_jokers, pseudoseed('sacrifice_brand_destroy'))
           for i = 1, 2 do
-            destructible_jokers[i]:start_dissolve()
+            SMODS.destroy_cards(destructible_jokers[i])
           end
 
           -- Spawn Base Joker
@@ -569,7 +569,7 @@ SMODS.Consumable {
     if context.end_of_round and context.main_eval and not context.blueprint then
       if G.consumeables and #G.consumeables.cards > 0 then
         for _, c in ipairs(G.consumeables.cards) do
-          c:start_dissolve()
+          SMODS.destroy_cards(c)
         end
       end
     end

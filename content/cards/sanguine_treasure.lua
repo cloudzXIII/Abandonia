@@ -31,15 +31,7 @@ SMODS.Joker {
     end
   end,
   in_pool = function()
-    local gold_card_count = 0
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if SMODS.has_enhancement(playing_card, "m_gold") then
-        gold_card_count = gold_card_count + 1
-        if gold_card_count >= 3 then break end
-      end
-    end
-    if gold_card_count >= 3 then return true end
-    return false
+    return ABN.deck_state("enhancements", "m_gold") >= 3
   end,
 
   abn_artist_credits = {

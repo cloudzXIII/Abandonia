@@ -19,10 +19,10 @@ end
 
 SMODS.Joker({
 	key = "joker_deck",
-	rarity = 2,
+	rarity = 3,
 	atlas = "ABNJokerSheet14",
 	pos = { x = 3, y = 5 },
-	cost = 6,
+	cost = 8,
 	discovered = false,
 	blueprint_compat = true,
 	config = {

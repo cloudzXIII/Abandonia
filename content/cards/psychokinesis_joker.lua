@@ -33,12 +33,7 @@ SMODS.Joker {
     end,
 
     in_pool = function(self,args)
-        for i, playing_card in ipairs(G.playing_cards) do
-            if SMODS.has_enhancement(playing_card, "m_steel") or SMODS.has_enhancement(playing_card, "m_gold") then
-                return true
-            end
-        end
-        return false
+		return ABN.deck_state("enhancements", "m_steel") > 0 or ABN.deck_state("enhancements", "m_gold") > 0
     end,
 
 

@@ -24,7 +24,7 @@ SMODS.Joker {
     if G.playing_cards then
       for _, v in ipairs(G.playing_cards) do
         if ABN.is_dark(v) then
-          if v.edition and v.config.center ~= G.P_CENTERS.c_base then
+          if v.edition or next(SMODS.get_enhancements(v)) then
             return true
           end
         end

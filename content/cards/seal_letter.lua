@@ -23,13 +23,8 @@ SMODS.Joker {
         end
     end
   end,
-  in_pool=function (self,args)
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-        if playing_card.seal == "Red" then
-            return true
-        end
-    end
-    return false
+  in_pool = function (self,args)
+    return ABN.deck_state("seals", "Red") > 0
   end,
   abn_artist_credits = {
     artist = "Littleroot",

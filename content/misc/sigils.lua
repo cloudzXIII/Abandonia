@@ -104,7 +104,7 @@ ABN.Sigil {
   abn_sigil_transform = function(self, card, hand)
     for _, c in ipairs(G.play.cards) do
       if c ~= hand[1] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
   end,
@@ -123,7 +123,7 @@ ABN.Sigil {
   abn_sigil_transform = function(self, card, hand)
     for _, c in ipairs(G.play.cards) do
       if c ~= hand[1] and c ~= hand[2] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     if hand[1].base.value ~= hand[2].base.value then
@@ -165,7 +165,7 @@ ABN.Sigil {
     if #others < 2 then return true end
     for _, c in ipairs(G.play.cards) do
       if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for i = 1, 2 do
@@ -191,7 +191,7 @@ ABN.Sigil {
   abn_sigil_transform = function(self, card, hand)
     for _, c in ipairs(G.play.cards) do
       if c ~= hand[1] and c ~= hand[2] and c ~= hand[3] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for i = 2, 3 do
@@ -217,7 +217,7 @@ ABN.Sigil {
   abn_sigil_transform = function(self, card, hand)
     for _, c in ipairs(G.play.cards) do
       if c ~= hand[1] and c ~= hand[2] and c ~= hand[3] and c ~= hand[4] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for i = 2, 4 do
@@ -306,7 +306,7 @@ ABN.Sigil {
     end
     for _, c in ipairs(G.play.cards) do
       if c ~= straight[1] and c ~= straight[2] and c ~= straight[3] and c ~= straight[4] and c ~= straight[5] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       elseif rank_transforms[c] then
         SMODS.change_base(c, nil, rank_transforms[c])
         c:juice_up(0.3, 0.3)
@@ -330,7 +330,7 @@ ABN.Sigil {
     for _, c in ipairs(G.play.cards) do
       if not SMODS.has_any_suit(c) then
         if SMODS.has_no_suit(c) then
-          c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+          SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
         elseif c.base.suit ~= hand[1].base.suit then
           SMODS.change_base(c, hand[1].base.suit)
           c:juice_up(0.3, 0.3)
@@ -372,7 +372,7 @@ ABN.Sigil {
     if #others < 3 then return true end
     for _, c in ipairs(G.play.cards) do
       if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     table.insert(targets, targets[2])
@@ -462,7 +462,7 @@ ABN.Sigil {
     end
     for _, c in ipairs(G.play.cards) do
       if c ~= straight[1] and c ~= straight[2] and c ~= straight[3] and c ~= straight[4] and c ~= straight[5] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       elseif rank_transforms[c] or (c.base.suit ~= straight[1].base.suit and not SMODS.has_any_suit(c)) then
         SMODS.change_base(c, straight[1].base.suit, rank_transforms[c])
         c:juice_up(0.3, 0.3)
@@ -485,7 +485,7 @@ ABN.Sigil {
   abn_sigil_transform = function(self, card, hand)
     for _, c in ipairs(G.play.cards) do
       if c ~= hand[1] and c ~= hand[2] and c ~= hand[3] and c ~= hand[4] and c ~= hand[5] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for i = 2, 5 do
@@ -529,7 +529,7 @@ ABN.Sigil {
     if #others < 3 then return true end
     for _, c in ipairs(G.play.cards) do
       if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     table.insert(targets, targets[2])
@@ -561,7 +561,7 @@ ABN.Sigil {
   abn_sigil_transform = function(self, card, hand)
     for _, c in ipairs(G.play.cards) do
       if c ~= hand[1] and c ~= hand[2] and c ~= hand[3] and c ~= hand[4] and c ~= hand[5] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for i = 2, 5 do
@@ -608,7 +608,7 @@ ABN.Sigil {
     end
     for _, c in ipairs(G.play.cards) do
       if not card_map[c] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for i, c in ipairs(targets) do
@@ -643,7 +643,7 @@ ABN.Sigil {
   abn_sigil_transform = function(self, card, hand)
     for _, c in ipairs(G.play.cards) do
       if c ~= hand[1] and c ~= hand[2] and c ~= hand[3] and c ~= hand[4] and c ~= hand[5] and c ~= hand[6] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for i = 2, 6 do
@@ -671,7 +671,7 @@ ABN.Sigil {
   abn_sigil_transform = function(self, card, hand)
     for _, c in ipairs(G.play.cards) do
       if c ~= hand[1] and c ~= hand[2] and c ~= hand[3] and c ~= hand[4] and c ~= hand[5] and c ~= hand[6] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for i = 2, 6 do
@@ -717,7 +717,7 @@ ABN.Sigil {
     if #others < 4 then return true end
     for _, c in ipairs(G.play.cards) do
       if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] and c ~= others[4] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for t = 1, 2 do
@@ -767,7 +767,7 @@ ABN.Sigil {
     if #others < 3 then return true end
     for _, c in ipairs(G.play.cards) do
       if c ~= targets[1] and c ~= targets[2] and c ~= targets[3] and c ~= others[1] and c ~= others[2] and c ~= others[3] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for i = 1, 3 do
@@ -816,7 +816,7 @@ ABN.Sigil {
     end
     for _, c in ipairs(G.play.cards) do
       if not card_map[c] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for i, c in ipairs(targets) do
@@ -869,7 +869,7 @@ ABN.Sigil {
     if #others < 4 then return true end
     for _, c in ipairs(G.play.cards) do
       if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] and c ~= others[4] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     table.insert(targets, targets[2])
@@ -917,7 +917,7 @@ ABN.Sigil {
     if #others < 4 then return true end
     for _, c in ipairs(G.play.cards) do
       if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] and c ~= others[4] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     table.insert(targets, targets[2])
@@ -979,7 +979,7 @@ ABN.Sigil {
           c:juice_up(0.3, 0.3)
           play_sound('card1', 1)
         else
-          c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+          SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
         end
       end
     end
@@ -1022,7 +1022,7 @@ ABN.Sigil {
     end
     for _, c in ipairs(G.play.cards) do
       if not card_map[c] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for i, c in ipairs(targets) do
@@ -1090,7 +1090,7 @@ ABN.Sigil {
           play_sound('card1', 1)
         end
       else
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
   end,
@@ -1142,7 +1142,7 @@ ABN.Sigil {
     end
     for _, c in ipairs(G.play.cards) do
       if not card_map[c] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     for i, c in ipairs(targets) do
@@ -1242,7 +1242,7 @@ ABN.Sigil {
     local found_non_wild = false
     for _, c in ipairs(G.play.cards) do
       if c ~= straight[1] and c ~= straight[2] and c ~= straight[3] and c ~= straight[4] and c ~= straight[5] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       else
         local crank = rank_transforms[c]
         local wildify = false
@@ -1308,7 +1308,7 @@ ABN.Sigil {
     if #others < 3 then return true end
     for _, c in ipairs(G.play.cards) do
       if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       else
         if not SMODS.has_any_suit(c) then
           if not suit_map[c.base.suit] then
@@ -1375,7 +1375,7 @@ ABN.Sigil {
           count = count + 1
           suit = table.remove(suit_pool, pseudorandom(self.key.."_suit", 1, #suit_pool))
         else
-          c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+          SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
         end
       end
       if suit or c.base.value ~= hand[1].base.value then
@@ -1466,7 +1466,7 @@ ABN.Sigil {
     end
     for _, c in ipairs(G.play.cards) do
       if c ~= straight[1] and c ~= straight[2] and c ~= straight[3] and c ~= straight[4] and c ~= straight[5] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       else
         local suit = not SMODS.has_no_suit(c) and pseudorandom_element(suitless_suit_pool, self.key.."_suit")
         if rank_transforms[c] or suit then
@@ -1595,7 +1595,7 @@ ABN.Sigil {
     end
     for _, c in ipairs(G.play.cards) do
       if c ~= straight[1] and c ~= straight[2] and c ~= straight[3] and c ~= straight[4] and c ~= straight[5] and c ~= straight[6] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       elseif rank_transforms[c] or suit_transforms[c] then
         SMODS.change_base(c, suit_transforms[c], rank_transforms[c])
         c:juice_up(0.3, 0.3)
@@ -1645,7 +1645,7 @@ ABN.Sigil {
     if #others < 4 then return true end
     for _, c in ipairs(G.play.cards) do
       if c ~= targets[1] and c ~= targets[2] and c ~= others[1] and c ~= others[2] and c ~= others[3] and c ~= others[4] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     local suitless_trio = pseudorandom(self.key.."_which_trio", 1, sl_chances[1] + sl_chances[2]) <= sl_chances[1] and 1 or 2
@@ -1729,7 +1729,7 @@ ABN.Sigil {
     end
     for _, c in ipairs(G.play.cards) do
       if not card_map[c] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       end
     end
     local suit_pool = {}
@@ -1810,7 +1810,7 @@ ABN.Sigil {
     end
     for _, c in ipairs(G.play.cards) do
       if c ~= keep_cards[1] and c ~= keep_cards[2] and c ~= keep_cards[3] and c ~= keep_cards[4] and c ~= keep_cards[5] and c ~= keep_cards[6] then
-        c:start_dissolve({ G.C.RED }, nil, 1.6, false)
+        SMODS.destroy_cards(card, {colours = {G.C.RED}, dissolve_time_fac = 1.6})
       elseif suit_transforms[c] then
         SMODS.change_base(c, suit_transforms[c])
         c:juice_up(0.3, 0.3)

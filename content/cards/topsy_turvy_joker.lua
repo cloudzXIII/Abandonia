@@ -35,12 +35,7 @@ SMODS.Joker{
 		artist = "CebeeDrawz"
 	},
 	in_pool = function(self, args)
-		for _, card in ipairs(G.playing_cards or {}) do
-			if card.edition and card.edition.key == "e_abn_reversal" then
-				return true
-			end
-		end
-		return false
+		return ABN.deck_state("editions", "e_abn_reversal") > 0
 	end
 }
 

@@ -44,7 +44,7 @@ SMODS.Joker {
   in_pool = function(self, args)
     if not G.playing_cards then return false end
     for _, playing_card in ipairs(G.playing_cards) do
-      if playing_card.debuff or playing_card.facing == 'back' then
+      if playing_card.debuff or playing_card.ability.abn_perma_flipped then
         return true
       end
     end

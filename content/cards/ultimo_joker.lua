@@ -41,15 +41,11 @@ SMODS.Joker {
     artist = "Revenge",
   },
   in_pool = function(self, args)
-    local enhancements = {}
-    for _, v in ipairs(G.playing_cards or {}) do
-      enhancements[v.config.center.key] = true
-    end
-
-    local unique_enhancements = 0
-    for _ in pairs(enhancements) do
-      unique_enhancements = unique_enhancements + 1
-    end
-    return unique_enhancements >= 5
+    local uniques = 0
+	for key, count in pairs(ABN.deck_state_table("enhancements")) do
+	  if count > 0 then uniques = uniques + 1 end
+      if uniques >= 5 then return true end
+	end
+    return false
   end,
 }

@@ -23,31 +23,13 @@ SMODS.Joker {
   end,
 
   in_pool = function(self)
-    local has_playing_card = false
-    local has_joker = false
-
     -- Check Playing Cards
-    if G.playing_cards then
-      for _, card in ipairs(G.playing_cards) do
-        if card.edition and card.edition.key == 'e_abn_abandond' then
-          has_playing_card = true
-          break -- Found one, move to next check
-        end
-      end
-    end
+    if ABN.deck_state("editions", "e_abn_abandond") <= 0 then return false end
 
     -- Check Jokers
-    if G.jokers and G.jokers.cards then
-      for _, card in ipairs(G.jokers.cards) do
-        if card.edition and card.edition.key == 'e_abn_abandond' then
-          has_joker = true
-          break -- Found one
-        end
-      end
-    end
-
-    -- Only returns true if both flags were set to true
-    return has_playing_card and has_joker
+    return ABN.all_jokers(function(joker)
+      if joker.edition and joker.edition.key == 'e_abn_abandond' then return true end
+    end)
   end,
 
 

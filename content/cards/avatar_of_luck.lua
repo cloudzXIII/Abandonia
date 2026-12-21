@@ -20,15 +20,7 @@ SMODS.Joker {
   end,
 
   in_pool = function(self, args)
-    local lucky_count = 0
-    if G and G.playing_cards then
-      for _, playing_card in ipairs(G.playing_cards) do
-        if SMODS.has_enhancement(playing_card, 'm_lucky') then
-          lucky_count = lucky_count + 1
-        end
-      end
-    end
-    return lucky_count >= 6
+	return ABN.deck_state("enhancements", "m_lucky") >= 6
   end,
 
   add_to_deck = function(self, card, from_debuff)

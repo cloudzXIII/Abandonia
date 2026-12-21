@@ -52,9 +52,9 @@ SMODS.Joker{
 	},
 	in_pool = function(self, args)
 		local van_edi, mod_edi = false, false
-		for _, card in ipairs(G.playing_cards or {}) do
-			if card.edition then
-				if SMODS.Centers[card.edition.key].original_mod then
+		for key, count in pairs(ABN.deck_state_table("editions")) do
+			if count > 0 then
+				if SMODS.Centers[key].original_mod then
 					mod_edi = true
 				else
 					van_edi = true
@@ -62,6 +62,6 @@ SMODS.Joker{
 			end
 			if van_edi and mod_edi then return true end
 		end
-		return false
+        return false
 	end
 }

@@ -62,10 +62,6 @@ SMODS.Joker {
     artist = "Hyperx & Da Gorbage Rat",
   },
   in_pool = function(self, args)
-    for _, playing in ipairs(G.playing_cards or {}) do
-      if playing:is_suit("abn_Coin") then
-        return true
-      end
-    end
+    return ABN.deck_state("suits", "abn_Coin") > 0
   end
 }

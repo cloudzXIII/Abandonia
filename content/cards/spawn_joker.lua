@@ -60,16 +60,6 @@ SMODS.Joker {
     artist = "NiceCream",
   },
   in_pool = function(self, args)
-    local has_negative = false
-    local has_infra = false
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if playing_card.edition and playing_card.edition.key == "e_negative" then
-        has_negative = true
-      end
-      if SMODS.has_enhancement(playing_card, "m_abn_infra") then
-        has_infra = true
-      end
-    end
-    return has_infra and has_negative
+    return ABN.deck_state("enhancements", "m_abn_infra") > 0 and ABN.deck_state("editions", "e_negative") > 0
   end
 }

@@ -34,7 +34,7 @@ SMODS.Joker {
       local distinct_suits_count = 0
 
       for _, c in ipairs(G.playing_cards) do
-        if SMODS.has_enhancement(c, "m_lucky") then
+        if SMODS.has_enhancement(c, "m_lucky") and not SMODS.has_no_suit(c) then
           local suit = c.base.suit -- Fixed to look at base suit string
           if not lucky_suits[suit] then
             lucky_suits[suit] = true

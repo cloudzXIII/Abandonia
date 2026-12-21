@@ -126,12 +126,10 @@ SMODS.Joker {
   end,
 
   in_pool = function(self, args)
-    for i, v in ipairs(G.playing_cards or {}) do
-      if v.seal then
-        return true
-      end
-    end
-    return false
+		for key, count in pairs(ABN.deck_state_table("seals")) do
+			if count > 0 then return true end
+		end
+        return false
   end,
 
   abn_artist_credits = {

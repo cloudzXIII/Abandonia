@@ -55,11 +55,8 @@ SMODS.Joker {
   abn_artist_credits = {
     artist = "Da Gorbage Rat & Heart of Crow",
   },
+
   in_pool = function(self, args)
-    for _, playing in ipairs(G.playing_cards or {}) do
-      if playing:is_suit("abn_Tie") then
-        return true
-      end
-    end
+    return ABN.deck_state("suits", "abn_Tie") > 0
   end
 }

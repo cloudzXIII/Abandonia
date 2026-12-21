@@ -16,12 +16,7 @@ SMODS.Joker {
   config = { extra = { chips = 0, chips_gain = 20, mult = 0 } },
   
   in_pool = function(self)
-    for _, card in ipairs(G.playing_cards or {}) do
-      if SMODS.has_enhancement(card, "m_abn_fossil") then
-        return true
-      end
-    end
-    return false
+    return ABN.deck_state("enhancements", "m_abn_fossil") > 0
   end,
 
   calculate = function(self, card, context)

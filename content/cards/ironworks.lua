@@ -47,12 +47,6 @@ SMODS.Joker {
     artist = "Null",
   },
   in_pool = function(self)
-    local hot_iron = false
-    local steel = false
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if SMODS.has_enhancement(playing_card, 'm_steel') then steel = true end
-      if SMODS.has_enhancement(playing_card, 'm_abn_hot_iron') then hot_iron = true end
-    end
-    return hot_iron and steel
+    return ABN.deck_state("enhancements", "m_steel") > 0 and ABN.deck_state("enhancements", "m_abn_hot_iron") > 0
   end
 }
