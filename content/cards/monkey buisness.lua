@@ -6,31 +6,32 @@ SMODS.Joker {
   cost = 4,
   discovered = false,
   blueprint_compat = true,
+
+  in_pool = function(self, args)
+    for _, consumable in ipairs(G.consumeables and G.consumeables.cards or {}) do
+      if consumable.edition then return true end
+    end
+    return false
+  end,
   
-  update = function(self, card)
-	-- Shop consumables
-    if card.area == G.jokers then
-      if G.shop_jokers and G.shop_jokers.cards then
-        for _, c in ipairs(G.shop_jokers.cards) do 
-          if c.ability.set ~= "Joker" and c.ability.set ~= "Default" and c.ability.set ~= "Enhanced" and not c.ability.monkey_checked then
-            c.ability.monkey_checked = true
-            if pseudorandom('monkey_business') < 1/5 then
-				c:set_edition(poll_edition('monkey', nil, false, true))
-            end
-          end
-        end
+  calculate = function(self, card, context)
+    if context.setting_blind then
+      local targets = {}
+      for _, consumable in ipairs(G.consumeables.cards) do
+        if consumable.edition then targets[#targets + 1] = consumable end
       end
-	  
-	  -- Pack consumables
-	  if G.pack_cards and G.pack_cards.cards then
-        for _, c in ipairs(G.pack_cards.cards) do 
-          if c.ability.set ~= "Joker" and c.ability.set ~= "Default" and c.ability.set ~= "Enhanced" and not c.ability.monkey_checked then
-            c.ability.monkey_checked = true
-            if pseudorandom('monkey_business') < 1/5 then
-				c:set_edition(poll_edition('monkey', nil, false, true))
-            end
+      if #targets == 0 then return end
+
+      for _, consumable in ipairs(targets) do
+        G.E_MANAGER:add_event(Event({
+          trigger = 'after',
+          delay = 0.2,
+          func = function()
+            consumable:set_edition(poll_edition('abn_monkey_business', nil, false, true), true)
+            consumable:juice_up(0.3, 0.3)
+            return true
           end
-        end
+        }))
       end
     end
   end,
