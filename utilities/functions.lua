@@ -58,6 +58,10 @@ ABN.is_vanilla_suit = function(card)
   return false
 end
 
+ABN.is_suitless_suit = function(card)
+  if SMODS.has_playing_card_property(card, "replace_base_card") then return false end
+  return (card.base.suit == "abn_suitless" or card.base.suit == "abn_Vortex") and card.base.suit
+end
 
 ABN.is_number = function(card)
   return not SMODS.has_no_rank(card) and ABN.get_number_from_rank(card.base.value) ~= 0

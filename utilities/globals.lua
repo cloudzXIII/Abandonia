@@ -84,7 +84,7 @@ local function set_card(card, val)
 		G.GAME.abn_deck_state.enhancements[key] = G.GAME.abn_deck_state.enhancements[key] + val
 	end
 	if card.edition then
-		G.GAME.abn_deck_state.edition[card.edition.key] = G.GAME.abn_deck_state.edition[card.edition.key] + val
+		G.GAME.abn_deck_state.editions[card.edition.key] = G.GAME.abn_deck_state.editions[card.edition.key] + val
 	end
 	if card.seal then
 		G.GAME.abn_deck_state.seals[card.seal] = G.GAME.abn_deck_state.seals[card.seal] + val

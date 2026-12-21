@@ -22,6 +22,10 @@ local function one_select_card_and_one_select_joker_to_destroy()
 	return G.hand and G.hand.highlighted and #G.hand.highlighted == 1 and #hjokers == 1 and not hjokers[1].ability.eternal
 end
 
+local function match_suit(card, suit)
+	return card:is_suit(suit, false, true) or ABN.is_suitless_suit(card) == suit
+end
+
 SMODS.Consumable {
   key = "marquee",
   set = "artistry_cards",
@@ -87,7 +91,7 @@ SMODS.Consumable {
       func = function()
         local updated = false
         for _, playing_card in ipairs(G.playing_cards) do
-          if playing_card:is_suit(target_card.base.suit) then
+          if match_suit(playing_card, target_card.base.suit) then
             playing_card.ability.perma_bonus = (playing_card.ability.perma_bonus or 0) + chip_gain
             playing_card:juice_up(0.3, 0.3)
             updated = true
@@ -172,7 +176,7 @@ SMODS.Consumable {
       func = function()
         local updated = false
         for _, playing_card in ipairs(G.playing_cards) do
-          if playing_card:is_suit(target_card.base.suit) then
+          if match_suit(playing_card, target_card.base.suit) then
             playing_card.ability.perma_mult = (playing_card.ability.perma_mult or 0) + mult_gain
             playing_card:juice_up(0.3, 0.3)
             updated = true
@@ -369,7 +373,7 @@ SMODS.Consumable {
       func = function()
         local updated = false
         for _, playing_card in ipairs(G.playing_cards) do
-          if playing_card:is_suit(target_card.base.suit) then
+          if match_suit(playing_card, target_card.base.suit) then
             playing_card.ability.perma_p_dollars = (playing_card.ability.perma_p_dollars or 0) + p_dollars_gain
             playing_card:juice_up(0.3, 0.3)
             updated = true
@@ -463,7 +467,7 @@ SMODS.Consumable {
       func = function()
         local updated = false
         for _, playing_card in ipairs(G.playing_cards) do
-          if playing_card:is_suit(target_card.base.suit) then
+          if match_suit(playing_card, target_card.base.suit) then
             playing_card.ability.perma_x_chips = (playing_card.ability.perma_x_chips or 1) + x_chip_gain
             playing_card:juice_up(0.3, 0.3)
             updated = true
@@ -557,7 +561,7 @@ SMODS.Consumable {
       func = function()
         local updated = false
         for _, playing_card in ipairs(G.playing_cards) do
-          if playing_card:is_suit(target_card.base.suit) then
+          if match_suit(playing_card, target_card.base.suit) then
             playing_card.ability.perma_x_mult = (playing_card.ability.perma_x_mult or 1) + x_mult_gain
             playing_card:juice_up(0.3, 0.3)
             updated = true
@@ -651,7 +655,7 @@ SMODS.Consumable {
       func = function()
         local ranks_to_upgrade = {}
         for _, playing_card in ipairs(G.playing_cards) do
-          if playing_card:is_suit(target_card.base.suit) then
+          if match_suit(playing_card, target_card.base.suit) then
             local rank_val = playing_card.base.value
             if rank_val and G.GAME.abn_rank_upgrades[rank_val] then
               ranks_to_upgrade[rank_val] = true
@@ -746,7 +750,7 @@ SMODS.Consumable {
       func = function()
         local updated = false
         for _, playing_card in ipairs(G.playing_cards) do
-          if playing_card:is_suit(target_card.base.suit) then
+          if match_suit(playing_card, target_card.base.suit) then
             playing_card.ability.perma_repetitions = (playing_card.ability.perma_repetitions or 0) + retrigger_gain
             playing_card:juice_up(0.3, 0.3)
             updated = true
@@ -845,7 +849,7 @@ SMODS.Consumable {
             func = function()
                 local updated = false
                 for _, playing_card in ipairs(G.playing_cards) do
-                    if playing_card:is_suit(target_card.base.suit) then
+                    if match_suit(playing_card, target_card.base.suit) then
                         playing_card.ability.abn_perma_balance = (playing_card.ability.abn_perma_balance or 0) + balance_gain
                         playing_card:juice_up(0.3, 0.3)
                         updated = true
