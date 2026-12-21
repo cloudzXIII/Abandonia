@@ -3887,10 +3887,8 @@ return {
       j_abn_gallows_joker = {
         name = "Gallows Joker",
         text = {
-          "This Joker has a {C:green}#1# in #2#{} chance",
-          "to create {C:tarot}The Hanged Man{}",
-          "when a {C:attention}face{} card",
-          "is destroyed",
+          "When a {C:attention}Joker{} with an {C:dark_edition}Edition{}/{C:dark_edition}Enhancement{} is {C:mult}destroyed{}",
+		  "create a playing card with the same {C:dark_edition}Edition{}/{C:dark_edition}Enhancement{}",
         }
       },
 
@@ -5466,8 +5464,14 @@ return {
       j_abn_joker_once_again = {
         name = "Joker Once Again",
         text = {
-          "Add a {C:abn_white_seal}White Seal{}",
-          "to first scoring {C:attention}card{}",
+          {
+			"The {C:attention}first{} time an {C:dark_edition}Enhancement{} is placed on a card",
+			"place the same {C:dark_edition}Enhancement{} on the {C:attention}leftmost{} Joker",
+		  },
+		  {
+			"The {C:attention}first{} time an {C:dark_edition}Edition{} is added to a {C:attention}Joker{}",
+			"give the {C:attention}leftmost{} card the same {C:dark_edition}Edition{}",
+		  },
         },
       },
 
@@ -6736,7 +6740,8 @@ return {
       j_abn_monkey_buisness = {
         name = "Monkey Business",
         text = {
-          "{C:attention}Consumables{} can have different {C:dark_edition}editions",
+          "When a {C:attention}Blind is selected{}",
+		  "reroll the {C:dark_edition}Editions{} of all held {C:attention}Consumables{}",
         },
       },
 
@@ -7937,9 +7942,10 @@ return {
       j_abn_qrcode_joker = {
         name = "QR Code",
         text = {
-          "Create a {C:program_pack}Program{} card",
-          "when {C:attention}Blind{} is selected",
-          "{C:inactive}(Must have room)",
+          "When a {C:attention}Joker{} with an {C:dark_edition}Edition{} is bought",
+		  "create your last used {C:attention}Consumable{} with the same {C:dark_edition}Edition{}",
+		  "If this has the same {C:dark_edition}Edition{} gain {C:mult}Mult{} equal to {C:attention}X#1#{} their {C:money}sell value{}",
+		  "{C:inactive}Currently:{} {C:mult}+#2#{} {C:inactive}Mult",
         },
       },
 
@@ -8868,9 +8874,14 @@ return {
       j_abn_spilling_salt = {
         name = "Spilling Salt",
         text = {
-          "Scored {C:red}debuffed{} cards",
-          "increase their {C:planet}planet{} {C:attention}rank{}",
-          "by {C:attention}1"
+          {
+			"Scoring {C:attention}Even{} {C:abn_suitless}Null{} cards",
+			"gain {C:attention}#1#{} {C:mult}Mult Counters{}",
+		  },
+		  {
+			"Scoring {C:attention}Odd{} {C:abn_Vortex}Vortex{} cards",
+			"gain {C:attention}#2#{} {C:chips}Chip Counters{}",
+		  },
         },
       },
 
