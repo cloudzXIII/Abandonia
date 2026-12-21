@@ -27,7 +27,7 @@ ABN.Sigil = SMODS.Consumable:extend {
 
 	inject = function(self)
 		ABN.Sigil.super.inject(self)
-		if ABN.PokerHandToSigil[self.abn_sigil_hand] then
+		if ABN.PokerHandToSigil[self.abn_sigil_hand] and ABN.PokerHandToSigil[self.abn_sigil_hand] ~= self then
 			error("Attempt to register sigil for duplicate hand: "..self.abn_sigil_hand)
 		end
 		ABN.PokerHandToSigil[self.abn_sigil_hand] = self

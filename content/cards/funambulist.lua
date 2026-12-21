@@ -9,10 +9,10 @@ SMODS.Joker {
     local jokers_right = (total - pos)
     return {
       vars = {
-        cae.chips,
         cae.mult,
-        jokers_left > 0 and cae.mult * jokers_left or 0,
-        jokers_right > 0 and cae.chips * jokers_right or 0
+        cae.chips,
+        cae.mult * jokers_left,
+        cae.chips * jokers_right
       }
     }
   end,
