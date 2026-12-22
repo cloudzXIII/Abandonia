@@ -627,8 +627,8 @@ G.C.vort_time = 7
 G.C.vort_speed = 0.4
 
 local oldfunc = Game.main_menu
-Game.main_menu = function(change_context)
-  local ret = oldfunc(change_context)
+function Game:main_menu(change_context)
+  local ret = oldfunc(self, change_context)
   
   -- colors
   G.SPLASH_BACK:define_draw_steps({
@@ -689,7 +689,20 @@ Game.main_menu = function(change_context)
     end
     if #edition_keys > 0 then
       local random_edition = edition_keys[math.random(#edition_keys)]
-      title_logo_card:set_edition(random_edition, true)
+      title_logo_card.edition = {
+        [random_edition:sub(3)] = true,
+        type = random_edition:sub(3),
+        key = random_edition:sub(3)
+      }
+      local ed = G.P_CENTERS[random_edition]
+      G.E_MANAGER:add_event(Event({
+        trigger = "after", delay = 0.2, blocking = false, blockable = false,
+        func = function()
+          title_logo_card:juice_up(1, 0.5)
+          play_sound(ed.sound.sound, ed.sound.per, ed.sound.vol)
+          return true
+        end
+      }))
     end
 
     local seal_keys = {'Red', 'Blue', 'Gold', 'Purple'}
