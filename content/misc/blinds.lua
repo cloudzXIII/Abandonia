@@ -4376,16 +4376,21 @@ SMODS.Blind {
 
 local function abn_count_suits(cards)
   local suits = {}
+  local unique_suits = 0
   for _, v in ipairs(cards) do
-    suits[v.base.suit] = true
+    if SMODS.has_any_suit(v) then
+      unique_suits = unique_suits + 1
+    elseif not SMODS.has_no_suit(v) then
+      suits[v.base.suit] = true
+    end
   end
 
-  local unique_suits = 0
   for _ in pairs(suits) do
     unique_suits = unique_suits + 1
   end
   return unique_suits
 end
+
 SMODS.Blind {
   key = "genocidal_gene",
   dollars = 6,
@@ -4397,7 +4402,7 @@ SMODS.Blind {
   calculate = function(self, blind, context)
     if blind.disabled then return end
     if context.debuff_hand then
-      if context.scoring_name == "Straight" or abn_count_suits(cards) ~= 2 then
+      if context.scoring_name == "Straight" or abn_count_suits(context.scoring_hand) ~= 2 then
         blind.triggered = true
         return {
           debuff = true,

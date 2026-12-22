@@ -26,7 +26,7 @@ SMODS.Joker {
   end,
 
   calculate = function(self, card, context)
-    if context.retrigger_joker_check and context.other_card.ability.set == "weather_report" then
+    if context.retrigger_joker_check and context.other_card.ability and context.other_card.ability.set == "weather_report" then
       return { repetitions = 1 }
     end
 
