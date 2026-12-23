@@ -44,7 +44,7 @@ May add if lag spike issues resume later:
 		Spihcneve)
 
 Likely incompatible:
-- Perma bonuses, Perma Flipped, and Perma-Debuffed states, as they can be applied without use of functions
+- Perma bonuses and Perma Flipped states, as they can be applied without use of functions
 --]]
 
 function ABN.deck_state(type, key)
@@ -76,6 +76,9 @@ end
 
 -- +1 to add, -1 to remove
 local function set_card(card, val)
+	if card.debuff then val = -1 end
+	if (val > 0) == ((card.ability.abn_deck_state_tracking and 1 or -1) > 0) then return end
+	card.ability.abn_deck_state_tracking = not card.ability.abn_deck_state_tracking
 	if not SMODS.has_playing_card_property(card, "replace_base_card") then
 		G.GAME.abn_deck_state.suits[card.base.suit] = G.GAME.abn_deck_state.suits[card.base.suit] + val
 		G.GAME.abn_deck_state.ranks[card.base.value] = G.GAME.abn_deck_state.ranks[card.base.value] + val
@@ -125,16 +128,6 @@ function ABN.track_deck_modifications(self, context)
 		end
 	end
 	if not G.GAME or not G.GAME.abn_deck_state then return end
-	if context.playing_card_added then
-		for _, card in ipairs(context.cards) do
-			set_card(card, 1)
-		end
-	end
-	if context.remove_playing_cards then
-		for _, card in ipairs(context.removed) do
-			set_card(card, -1)
-		end
-	end
 	if context.change_suit and not SMODS.has_playing_card_property(context.other_card, "replace_base_card") then
 		update_value("suits", context.old_suit, context.new_suit)
 	end
@@ -152,9 +145,33 @@ function ABN.track_deck_modifications(self, context)
 	end
 end
 
+local ref_add_to_deck = Card.add_to_deck
+function Card:add_to_deck(from_debuff)
+	ref_add_to_deck(self, from_debuff)
+	if G.GAME and G.GAME.abn_deck_state and self.playing_card and not self.ability.abn_deck_state_tracking and self.added_to_deck then
+		set_card(self, 1)
+	end
+end
+
+local ref_remove_from_deck = Card.remove_from_deck
+function Card:remove_from_deck(from_debuff)
+	ref_remove_from_deck(self, from_debuff)
+	if G.GAME and G.GAME.abn_deck_state and self.playing_card and self.ability.abn_deck_state_tracking and not self.added_to_deck then
+		set_card(self, -1)
+	end
+end
+
+local ref_set_debuff = Card.set_debuff
+function Card:set_debuff(should_debuff)
+	ref_set_debuff(self, should_debuff)
+	if G.GAME and G.GAME.abn_deck_state and self.playing_card then
+		set_card(self, 1)
+	end
+end
+
 local ref_set_ability = Card.set_ability
 function Card:set_ability(center, initial, delay_sprites)
-	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.added_to_deck then
+	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.ability.abn_deck_state_tracking then
 		ref_set_ability(self, center, initial, delay_sprites)
 		return
 	end
@@ -170,7 +187,7 @@ end
 
 local ref_set_edition = Card.set_edition
 function Card:set_edition(edition, immediate, silent, delay)
-	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.added_to_deck then
+	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.ability.abn_deck_state_tracking then
 		ref_set_edition(self, edition, immediate, silent, delay)
 		return
 	end
@@ -186,7 +203,7 @@ end
 
 local ref_set_seal = Card.set_seal
 function Card:set_seal(_seal, silent, immediate)
-	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.added_to_deck then
+	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.ability.abn_deck_state_tracking then
 		ref_set_seal(self, _seal, silent, immediate)
 		return
 	end

@@ -413,8 +413,7 @@ return {
         name = "Archibald",
         text = {
           "This Joker gains {X:chips,C:white}X#2#{} Chips",
-          "if played hand contains",
-          "scoring {C:attention}even{} cards",
+          "per scoring {C:attention}even{} card",
           "{C:inactive}(Currently {C:white,X:chips}X#1#{C:inactive} Chips){}"
         }
       },
