@@ -2,6 +2,9 @@ ABN.underhand_planets = {
 	tira = {underhand = "instefication", pos = {x = 3, y = 7}, artist = "La Ginger"},
 	darwin = {underhand = "circumnavigation", pos = {x = 4, y = 7}, artist = "La Ginger"},
 	serina = {underhand = "augmentation", pos = {x = 5, y = 7}, artist = "La Ginger"},
+	archeopia = {underhand = "incrementation", pos = {x = 2, y = 8}, artist = "Okronix"},
+	klyntar = {underhand = "darksky", pos = {x = 3, y = 8}, artist = "Okronix"},
+	hala = {underhand = "starlight", pos = {x = 4, y = 8}, artist = "Okronix"},
 }
 
 function ABN.level_up_underhand(underhand, card, amount, instant)

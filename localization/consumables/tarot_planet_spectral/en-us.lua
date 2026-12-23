@@ -365,6 +365,78 @@ return {
           "{C:chips}+#4#{} chips",
         },
       },
+      c_abn_kul_ma = {
+        name = "Kul Ma",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{C:mult}+#3#{} Mult and",
+          "{C:chips}+#4#{} chips",
+        },
+      },
+      c_abn_oxima = {
+        name = "Oxima",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{C:mult}+#3#{} Mult and",
+          "{C:chips}+#4#{} chips",
+        },
+      },
+      c_abn_quamari = {
+        name = "Quamari",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{C:mult}+#3#{} Mult and",
+          "{C:chips}+#4#{} chips",
+        },
+      },
+      c_abn_kuyndu = {
+        name = "Kuyndu",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{C:mult}+#3#{} Mult and",
+          "{C:chips}+#4#{} chips",
+        },
+      },
+      c_abn_dbari = {
+        name = "D'Bari",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{C:mult}+#3#{} Mult and",
+          "{C:chips}+#4#{} chips",
+        },
+      },
+      c_abn_contraxia = {
+        name = "Contraxia",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{C:mult}+#3#{} Mult and",
+          "{C:chips}+#4#{} chips",
+        },
+      },
+      c_abn_earfk = {
+        name = "Earfk",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{C:mult}+#3#{} Mult and",
+          "{C:chips}+#4#{} chips",
+        },
+      },
+      c_abn_fandiar = {
+        name = "Fand'Iar",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{C:mult}+#3#{} Mult and",
+          "{C:chips}+#4#{} chips",
+        },
+      },
       --#region Rank Planets
       c_abn_lauto = {
         name = "Lauto",
@@ -568,6 +640,33 @@ return {
       },
       c_abn_serina = {
         name = "Serina",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{X:mult,C:white}+X#3#{} Mult and",
+          "{X:chips,C:white}+X#4#{} chips",
+        },
+      },
+      c_abn_archeopia = {
+        name = "Archeopia",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{X:mult,C:white}+X#3#{} Mult and",
+          "{X:chips,C:white}+X#4#{} chips",
+        },
+      },
+      c_abn_klyntar = {
+        name = "Klyntar",
+        text = {
+          "({V:1}lvl.#1#{}) Level up",
+          "{C:attention}#2#",
+          "{X:mult,C:white}+X#3#{} Mult and",
+          "{X:chips,C:white}+X#4#{} chips",
+        },
+      },
+      c_abn_hala = {
+        name = "Hala",
         text = {
           "({V:1}lvl.#1#{}) Level up",
           "{C:attention}#2#",
