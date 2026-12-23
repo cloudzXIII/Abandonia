@@ -2783,6 +2783,7 @@ SMODS.Voucher {
     atlas = "AbandoniaVouchers",
     pos = { x = 7, y = 6 },
     abn_rarity = 2,
+	requires = { "v_abn_chronovore" },
 
     redeem = function(self, card)
         ABN.enable_overscoring("temporal_antiquity", 2, 2)

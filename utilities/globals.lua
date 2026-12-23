@@ -47,6 +47,8 @@ Likely incompatible:
 - Perma bonuses and Perma Flipped states, as they can be applied without use of functions
 --]]
 
+local debug_deck_state = false
+
 function ABN.deck_state(type, key)
 	if not G.GAME or not G.GAME.abn_deck_state then return 0 end
 	assert(G.GAME.abn_deck_state[type], "Card modifier of type '"..tostring(type).."' is not configured for tracking.")
@@ -77,8 +79,9 @@ end
 -- +1 to add, -1 to remove
 local function set_card(card, val)
 	if card.debuff then val = -1 end
-	if (val > 0) == ((card.ability.abn_deck_state_tracking and 1 or -1) > 0) then return end
-	card.ability.abn_deck_state_tracking = not card.ability.abn_deck_state_tracking
+	if (val > 0) == (G.GAME.abn_deck_state.tracking[card.sort_id] and true or false) then return end
+	if debug_deck_state then print("set "..tostring(card.sort_id)..": "..val) end
+	G.GAME.abn_deck_state.tracking[card.sort_id] = not G.GAME.abn_deck_state.tracking[card.sort_id]
 	if not SMODS.has_playing_card_property(card, "replace_base_card") then
 		G.GAME.abn_deck_state.suits[card.base.suit] = G.GAME.abn_deck_state.suits[card.base.suit] + val
 		G.GAME.abn_deck_state.ranks[card.base.value] = G.GAME.abn_deck_state.ranks[card.base.value] + val
@@ -95,6 +98,7 @@ local function set_card(card, val)
 end
 
 local function update_value(type, old_key, new_key)
+	if debug_deck_state then print("update "..type..": -"..tostring(old_key)..", +"..tostring(new_key)) end
 	if old_key == new_key then return end
 	if old_key then
 		G.GAME.abn_deck_state[type][old_key] = G.GAME.abn_deck_state[type][old_key] - 1
@@ -109,7 +113,8 @@ function ABN.track_deck_modifications(self, context)
 		G.GAME.abn_deck_state = {
 			suits = {}, ranks = {},
 			enhancements = {}, seals = {},
-			editions = {}
+			editions = {},
+			tracking = {}
 		}
 		for key, data in pairs(G.P_CENTERS) do
 			if data.set == "Enhanced" then
@@ -128,10 +133,10 @@ function ABN.track_deck_modifications(self, context)
 		end
 	end
 	if not G.GAME or not G.GAME.abn_deck_state then return end
-	if context.change_suit and not SMODS.has_playing_card_property(context.other_card, "replace_base_card") then
+	if context.change_suit and not SMODS.has_playing_card_property(context.other_card, "replace_base_card") and G.GAME.abn_deck_state.tracking[context.other_card.sort_id] then
 		update_value("suits", context.old_suit, context.new_suit)
 	end
-	if context.change_rank and not SMODS.has_playing_card_property(context.other_card, "replace_base_card") then
+	if context.change_rank and not SMODS.has_playing_card_property(context.other_card, "replace_base_card") and G.GAME.abn_deck_state.tracking[context.other_card.sort_id] then
 		local old_value, new_value = nil, nil
 		for key, data in pairs(SMODS.Ranks) do
 			if data.id == context.old_rank then
@@ -147,47 +152,36 @@ end
 
 local ref_add_to_deck = Card.add_to_deck
 function Card:add_to_deck(from_debuff)
+	if debug_deck_state then print("add_to_deck "..tostring(self.sort_id)) end
 	ref_add_to_deck(self, from_debuff)
-	if G.GAME and G.GAME.abn_deck_state and self.playing_card and self.ability and not self.ability.abn_deck_state_tracking and self.added_to_deck then
+	if G.GAME and G.GAME.abn_deck_state and self.playing_card and not G.GAME.abn_deck_state.tracking[self.sort_id] and self.added_to_deck then
 		set_card(self, 1)
 	end
 end
 
 local ref_remove_from_deck = Card.remove_from_deck
 function Card:remove_from_deck(from_debuff)
+	if debug_deck_state then print("remove_from_deck "..tostring(self.sort_id)) end
 	ref_remove_from_deck(self, from_debuff)
-	if G.GAME and G.GAME.abn_deck_state and self.playing_card and self.ability and self.ability.abn_deck_state_tracking and not self.added_to_deck then
+	if G.GAME and G.GAME.abn_deck_state and self.playing_card and G.GAME.abn_deck_state.tracking[self.sort_id] and not self.added_to_deck then
 		set_card(self, -1)
 	end
 end
 
 local ref_set_debuff = Card.set_debuff
 function Card:set_debuff(should_debuff)
+	if debug_deck_state then print("set_debuff "..tostring(self.sort_id)) end
+	local was_debuffed = self.debuff
 	ref_set_debuff(self, should_debuff)
-	if G.GAME and G.GAME.abn_deck_state and self.playing_card then
+	if G.GAME and G.GAME.abn_deck_state and self.playing_card and self.added_to_deck and was_debuffed ~= self.debuff then
 		set_card(self, 1)
 	end
 end
 
-local ref_set_ability = Card.set_ability
-function Card:set_ability(center, initial, delay_sprites)
-	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.ability or not self.ability.abn_deck_state_tracking then
-		ref_set_ability(self, center, initial, delay_sprites)
-		return
-	end
-	local old_ability = self.config and self.config.center and self.config.center.key
-	local old_rbc = SMODS.has_playing_card_property(self, "replace_base_card")
-	ref_set_ability(self, center, initial, delay_sprites)
-	local new_ability = self.config and self.config.center and self.config.center.key
-	local new_rbc = SMODS.has_playing_card_property(self, "replace_base_card")
-	update_value("enhancements", old_ability ~= "c_base" and old_ability, new_ability ~= "c_base" and new_ability)
-	update_value("suits", not old_rbc and self.base.suit, not new_rbc and self.base.suit)
-	update_value("ranks", not old_rbc and self.base.value, not new_rbc and self.base.value)
-end
-
 local ref_set_edition = Card.set_edition
 function Card:set_edition(edition, immediate, silent, delay)
-	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.ability or not self.ability.abn_deck_state_tracking then
+	if debug_deck_state then print("set_edition "..tostring(self.sort_id)) end
+	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not G.GAME.abn_deck_state.tracking[self.sort_id] then
 		ref_set_edition(self, edition, immediate, silent, delay)
 		return
 	end
@@ -203,7 +197,8 @@ end
 
 local ref_set_seal = Card.set_seal
 function Card:set_seal(_seal, silent, immediate)
-	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.ability or not self.ability.abn_deck_state_tracking then
+	if debug_deck_state then print("set_seal "..tostring(self.sort_id)) end
+	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not G.GAME.abn_deck_state.tracking[self.sort_id] then
 		ref_set_seal(self, _seal, silent, immediate)
 		return
 	end

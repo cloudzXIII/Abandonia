@@ -62,15 +62,8 @@ SMODS.Consumable {
             trigger = 'after',
             delay = 0.4,
             func = function()
-                local new_card = copy_card(target, nil, nil, G.playing_card)
+                local new_card = SMODS.copy_card(target)
                 new_card:set_ability(G.P_CENTERS[card.ability.mod_conv])
-                new_card:add_to_deck()
-                G.deck.config.card_limit = G.deck.config.card_limit + 1
-                table.insert(G.playing_cards, new_card)
-                G.hand:emplace(new_card)
-                new_card:start_materialize()
-                
-                playing_card_joker_effects({new_card})
                 return true
             end
         }))
