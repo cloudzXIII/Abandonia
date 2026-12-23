@@ -689,6 +689,13 @@ SMODS.Atlas({
 })
 --#endregion
 
+SMODS.Atlas({
+  key = "AbandoniaUnspectral",
+  path = "inverted_spectrals.png",
+  px = 71,
+  py = 95,
+})
+
 --#region Flies
 SMODS.Atlas({
   key = "AbandoniaFlies",
