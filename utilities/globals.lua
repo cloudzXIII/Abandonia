@@ -148,7 +148,7 @@ end
 local ref_add_to_deck = Card.add_to_deck
 function Card:add_to_deck(from_debuff)
 	ref_add_to_deck(self, from_debuff)
-	if G.GAME and G.GAME.abn_deck_state and self.playing_card and not self.ability.abn_deck_state_tracking and self.added_to_deck then
+	if G.GAME and G.GAME.abn_deck_state and self.playing_card and self.ability and not self.ability.abn_deck_state_tracking and self.added_to_deck then
 		set_card(self, 1)
 	end
 end
@@ -156,7 +156,7 @@ end
 local ref_remove_from_deck = Card.remove_from_deck
 function Card:remove_from_deck(from_debuff)
 	ref_remove_from_deck(self, from_debuff)
-	if G.GAME and G.GAME.abn_deck_state and self.playing_card and self.ability.abn_deck_state_tracking and not self.added_to_deck then
+	if G.GAME and G.GAME.abn_deck_state and self.playing_card and self.ability and self.ability.abn_deck_state_tracking and not self.added_to_deck then
 		set_card(self, -1)
 	end
 end
@@ -171,7 +171,7 @@ end
 
 local ref_set_ability = Card.set_ability
 function Card:set_ability(center, initial, delay_sprites)
-	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.ability.abn_deck_state_tracking then
+	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.ability or not self.ability.abn_deck_state_tracking then
 		ref_set_ability(self, center, initial, delay_sprites)
 		return
 	end
@@ -187,7 +187,7 @@ end
 
 local ref_set_edition = Card.set_edition
 function Card:set_edition(edition, immediate, silent, delay)
-	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.ability.abn_deck_state_tracking then
+	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.ability or not self.ability.abn_deck_state_tracking then
 		ref_set_edition(self, edition, immediate, silent, delay)
 		return
 	end
@@ -203,7 +203,7 @@ end
 
 local ref_set_seal = Card.set_seal
 function Card:set_seal(_seal, silent, immediate)
-	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.ability.abn_deck_state_tracking then
+	if not G.GAME or not G.GAME.abn_deck_state or not self.playing_card or not self.ability or not self.ability.abn_deck_state_tracking then
 		ref_set_seal(self, _seal, silent, immediate)
 		return
 	end

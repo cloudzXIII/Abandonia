@@ -4406,7 +4406,7 @@ SMODS.Blind {
         blind.triggered = true
         return {
           debuff = true,
-          debuff_text = localize("k_abn_warning_genocidal_gene")
+          debuff_text = localize("k_abn_warning_genocidal_gene_"..(context.scoring_name == "Straight" and "hand" or "suit"))
         }
       end
     end
