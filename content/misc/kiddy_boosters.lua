@@ -138,7 +138,7 @@ SMODS.Booster({
   key = 'spectral_kiddy',
   atlas = 'ABNKiddyPack',
   pos = { x = 1, y = 1 },
-  config = { extra = 2, choose = 1, kiddy = true },
+  config = { extra = 1, choose = 1, kiddy = true },
   weight = 1,
   cost = 2,
   kind = "Spectral",
