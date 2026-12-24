@@ -1200,7 +1200,6 @@ SMODS.Back {
         vouchers = { "v_abn_ace_relic" },
     },
 
-    -- Same pattern as Photometry / Synesthetic Circle: drop vanilla suits (except Diamonds), create the modded ones.
     initial_deck = {
         suits = { "Hearts", "Spades", "Clubs" },
         exclude = true,
@@ -1231,5 +1230,200 @@ SMODS.Back {
 				debuff_text = localize("k_abn_harden_deck_warning")
 			}
         end
+    end,
+}
+
+do
+local original_game_update = Game.update
+function Game:update(dt)
+    original_game_update(self, dt)
+	if G.GAME and G.GAME.selected_back and G.GAME.selected_back.effect and G.GAME.selected_back.effect.center and G.GAME.selected_back.effect.center.key == 'b_abn_deck_of_red' and G.STATE ~= 8  then
+		G.GAME.round_resets.discards = G.GAME.current_round.discards_left
+    end
+end
+end
+
+SMODS.Back {
+    key = 'deck_of_red',
+    name = 'Deck of Red',
+    atlas = 'AbandoniaInverseDecks',
+    pos = { x = 0, y = 1 },
+
+    apply = function(self, back)
+        G.GAME.abn_inverse = true
+    end,
+
+    calculate = function(self, back, context)
+        if context.end_of_round and context.main_eval or context.skip_blind then
+			G.GAME.round_resets.discards = G.GAME.round_resets.discards + 3
+            G.GAME.current_round.discards_left = G.GAME.current_round.discards_left + 3
+		end
+    end,
+}
+
+do
+local original_game_update = Game.update
+function Game:update(dt)
+    original_game_update(self, dt)
+	if G.GAME and G.GAME.selected_back and G.GAME.selected_back.effect and G.GAME.selected_back.effect.center and G.GAME.selected_back.effect.center.key == 'b_abn_deck_of_blue' and G.STATE ~= 8  then
+		G.GAME.round_resets.hands = G.GAME.current_round.hands_left
+    end
+end
+end
+
+SMODS.Back {
+    key = 'deck_of_blue',
+    name = 'Deck of Blue',
+    atlas = 'AbandoniaInverseDecks',
+    pos = { x = 1, y = 1 },
+
+    apply = function(self, back)
+        G.GAME.abn_inverse = true
+    end,
+
+    calculate = function(self, back, context)
+        if context.end_of_round and context.main_eval or context.skip_blind then
+			G.GAME.round_resets.hands = G.GAME.round_resets.hands + 4
+            G.GAME.current_round.hands_left = G.GAME.current_round.hands_left + 4
+		end
+    end,
+}
+
+local card_set_cost_ref = Card.set_cost
+function Card:set_cost()
+    card_set_cost_ref(self)
+    if G.GAME and G.GAME.selected_back and G.GAME.selected_back.effect and G.GAME.selected_back.effect.center
+        and G.GAME.selected_back.effect.center.key == 'b_abn_deck_of_yellow'
+        and self.ability and self.ability.set == 'Joker' and not self.ability.couponed
+        and self.config and self.config.center then
+        local rarity = self.config.center.rarity
+        if rarity == 1 or rarity == 2 then
+            self.cost = 1
+        elseif rarity == 3 then
+            self.cost = self.cost * 2
+        end
+    end
+end
+
+SMODS.Back {
+    key = 'deck_of_yellow',
+    name = 'Deck of Yellow',
+    atlas = 'AbandoniaInverseDecks',
+    pos = { x = 2, y = 1 },
+    config = { extra = { debt = 10 } },
+
+    loc_vars = function(self, info_queue, back)
+        return {
+            vars = {
+                self.config.extra.debt,
+            }
+        }
+    end,
+
+    apply = function(self, back)
+        G.GAME.abn_inverse = true
+        G.GAME.bankrupt_at = G.GAME.bankrupt_at - self.config.extra.debt
+    end,
+}
+
+SMODS.Back {
+    key = 'argyle',
+    name = 'Argyle Deck',
+    atlas = 'AbandoniaInverseDecks',
+    pos = { x = 3, y = 2 },
+
+    config = {
+        vouchers = { "v_abn_broken_abacus" },
+    },
+
+    initial_deck = {
+        suits = { "Diamonds", "Hearts", "Spades", "Clubs" },
+        exclude = true,
+    },
+
+    abandonia = {
+        create_musica = true,
+        create_suitless = true,
+        create_stars = true,
+    },
+
+    loc_vars = function(self, info_queue, back)
+        return {
+            vars = {
+                localize { type = 'name_text', key = self.config.vouchers[1], set = 'Voucher' },
+            }
+        }
+    end,
+
+    apply = function(self, back)
+        G.GAME.abn_inverse = true
+    end,
+}
+
+SMODS.Back {
+    key = 'adopted',
+    name = 'Adopted Deck',
+    atlas = 'AbandoniaInverseDecks',
+    pos = { x = 1, y = 0 },
+
+    config = {
+        vouchers = { "v_abn_carbon_dating" },
+        extra = {
+            ante_scaling = 2,
+        },
+    },
+
+    initial_deck = {
+        ranks = { "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King" },
+        exclude = true,
+    },
+
+    abandonia = {
+        create_leafs = true,
+        create_bells = true,
+        create_acorns = true,
+        create_florettes = true,
+        create_stars = true,
+        create_moons = true,
+        create_crowns = true,
+        create_talons = true,
+    },
+
+    loc_vars = function(self, info_queue, back)
+        return {
+            vars = {
+                localize { type = 'name_text', key = self.config.vouchers[1], set = 'Voucher' },
+                self.config.extra.ante_scaling,
+            }
+        }
+    end,
+
+    apply = function(self, back)
+        G.GAME.abn_inverse = true
+        G.GAME.starting_params.ante_scaling =
+            G.GAME.starting_params.ante_scaling * self.config.extra.ante_scaling
+
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.1,
+            func = function()
+                local rank_mapping = {
+                    ['Ace'] = 'abn_11',
+                    ['2'] = 'abn_12',
+                    ['3'] = 'abn_13',
+                    ['4'] = 'abn_14',
+                }
+
+                for _, playing_card in ipairs(G.playing_cards or {}) do
+                    local new_rank = rank_mapping[playing_card.base.value]
+
+                    if new_rank then
+                        SMODS.change_base(playing_card, nil, new_rank)
+                    end
+                end
+
+                return true
+            end
+        }))
     end,
 }
