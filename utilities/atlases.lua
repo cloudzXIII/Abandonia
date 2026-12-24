@@ -590,6 +590,13 @@ SMODS.Atlas({
   px = 71,
   py = 95,
 })
+
+SMODS.Atlas({
+  key = "AbandoniaInverseDecks",
+  path = "inverted_decks.png",
+  px = 71,
+  py = 95,
+})
 --#endregion
 
 --#region Illusion
