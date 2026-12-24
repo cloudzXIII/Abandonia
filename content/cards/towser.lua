@@ -28,7 +28,7 @@ SMODS.Joker {
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,
                 ref_value = "echips",
-                scalar_table = "echips_gain",
+                scalar_value = "echips_gain",
                 operation = '+',
                 message_colour = G.C.CHIPS
             })
