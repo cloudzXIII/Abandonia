@@ -312,6 +312,51 @@ return {
 		  "{C:attention}Non-Slate{} hands {C:mult}cannot{} score",
         }
       },
+	  b_abn_deck_of_red = {
+        name = "Deck of Red",
+        text = {
+		  "{C:mult}Discards{} save between {C:attention}rounds{}",
+		  "{C:attention}reset{} and gain excess after each {C:attention}blind{}",
+		  "{C:unspectral}Unspectrals{} and {C:unarcana}Unarcanas{} can appear",
+        }
+      },
+	  b_abn_deck_of_blue = {
+        name = "Deck of Blue",
+        text = {
+		  "{C:chips}Hands{} save between {C:attention}rounds{}",
+		  "{C:attention}reset{} and gain excess after each {C:attention}blind{}",
+		  "{C:unspectral}Unspectrals{} and {C:unarcana}Unarcanas{} can appear",
+        }
+      },
+	  b_abn_deck_of_yellow = {
+        name = "Deck of Yellow",
+        text = {
+		  "Can go up to {C:money}$-#1#{} in {C:mult}debt{}",
+		  "{C:common}Common{} and {C:uncommon}Uncommon{} Jokers cost {C:money}$1{}",
+		  "{C:rare}Rare{} Jokers cost {C:attention}double{}",
+		  "{C:unspectral}Unspectrals{} and {C:unarcana}Unarcanas{} can appear",
+        }
+      },
+	  b_abn_argyle = {
+        name = "Argyle Deck",
+        text = {
+		  "Start with a full set of {C:abn_musica}Musicas{}, {C:inactive}Nulls{},",
+		  "{C:abn_star}Stars{} and {C:attention,T:v_abn_broken_abacus}Broken Abacus{}",
+		  "{C:unspectral}Unspectrals{} and {C:unarcana}Unarcanas{} can appear",
+        }
+      },
+	  b_abn_adopted = {
+        name = "Adopted Deck",
+        text = {
+		  "Start with only {C:attention}14's{}, {C:attention}13's{}, {C:attention}12's{}, and {C:attention}11's{}",
+		  "For {C:spades}Spades{}, {C:clubs}Clubs{}, {C:hearts}Hearts{}, {C:diamonds}Diamonds{},",
+		  "{C:abn_leaf}Leaves{}, {C:abn_bell}Bells{}, {C:abn_acorn}Acorns{}, {C:abn_florette}Florettes{},",
+		  "{C:abn_star}Stars{}, {C:abn_moon}Moons{}, {C:abn_crown}Crowns{}, and {C:abn_talon}Talons{}",
+		  "and the {C:attention,T:v_abn_carbon_dating}Carbon Dating{} Voucher",
+		  "{C:white,X:mult}2X{} {C:attention}blind requirements{}",
+		  "{C:unspectral}Unspectrals{} and {C:unarcana}Unarcanas{} can appear",
+        }
+      },
     },
   },
 }
