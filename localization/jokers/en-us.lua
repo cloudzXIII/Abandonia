@@ -11401,7 +11401,33 @@ return {
 		}
       },
 	  
+	  j_abn_littlesamu = {
+        name = "LittleSamu",
+        text = {
+          "Adds a random {C:attention}consumable{} card to each {C:tarot}Arcana Pack{}",
+          "{C:attention}Use{} to transform a selected Joker into the {C:attention}next{} Joker in {C:attention}Collection{} order",
+          "Gains {C:attention}#2#{} use when a {C:attention}Boss Blind{} is defeated",
+          "{C:inactive}Uses:{} {C:attention}#1#{}{C:inactive},{} {C:inactive}Next:{} {C:attention}#3#{}",
+		}
+      },
 	  
+	  j_abn_inky = {
+        name = "Inky",
+        text = {
+		  {
+			"Newly obtained {C:attention}Vanilla{} Jokers have",
+			"their values multiplied by {X:mult,C:white}X#1#{}",
+		  },
+		  {
+			"Newly obtained {C:attention}Modded{} Jokers have",
+			"their values multiplied by {X:mult,C:white}X#2#{}",
+		  },
+		  {
+			"{C:attention}Vanilla{} hands also give the {C:attention}base{}",
+			"{C:chips}Chips{} and {C:mult}Mult{} of a random {C:attention}Modded{} hand",
+		  },
+		}
+      },
 	  
     },
 	Other = {
