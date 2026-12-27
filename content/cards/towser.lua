@@ -45,6 +45,7 @@ SMODS.Joker {
         if context.starting_shop and not context.blueprint then
             if G.shop_booster.cards[1] then
                 G.shop_booster.cards[1]:set_ability(G.P_CENTERS.p_spectral_mega_1)
+				G.shop_booster.cards[1]:set_cost()
             end
         end
     end,
