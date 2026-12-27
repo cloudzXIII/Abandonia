@@ -257,15 +257,26 @@ function Game:init_game_object(...)
     return ret
 end
 
-function Abandonia.get_underhand(cards)
-	if not G.GAME or not G.GAME.abn_underhands_unlocked then return nil end
-    local best_key, best_pri
+function Abandonia.get_underhands(cards)
+    if not G.GAME or not G.GAME.abn_underhands_unlocked then return {} end
+    local found = {}
     for key, uh in pairs(Abandonia.Underhands) do
-        if uh.check_hand(cards) and (not best_pri or (uh.priority or 0) > best_pri) then
-            best_key, best_pri = key, uh.priority or 0
-        end
+        if uh.check_hand(cards) then found[#found + 1] = key end
     end
-    return best_key
+    table.sort(found, function(a, b)
+        local pa = Abandonia.Underhands[a].priority or 0
+        local pb = Abandonia.Underhands[b].priority or 0
+        if pa ~= pb then return pa > pb end
+        return a < b 
+    end)
+    for i = #found, (G.GAME.abn_underhand_limit or 1) + 1, -1 do
+        found[i] = nil
+    end
+    return found
+end
+
+function Abandonia.get_underhand(cards)
+    return Abandonia.get_underhands(cards)[1]
 end
 
 function Abandonia.get_uh_colours()
@@ -282,19 +293,26 @@ function G.FUNCS.get_poker_hand_info(_cards)
     local hand = G.GAME.current_round.current_hand
     if not hand then return text, loc_disp_text, poker_hands, scoring_hand, disp_text end
 
-    hand.abn_underhand = Abandonia.get_underhand(_cards)
-    local uh = hand.abn_underhand and Abandonia.Underhands[hand.abn_underhand]
-    hand.abn_underhand_text = uh and uh.name or ""
+    local keys = Abandonia.get_underhands(_cards)
+    hand.abn_underhand_list = keys
+    hand.abn_underhand = keys[1]
+
+    local names = {}
+    for i, key in ipairs(keys) do names[i] = Abandonia.Underhands[key].name end
+    hand.abn_underhand_text = table.concat(names, " + ")
     return text, loc_disp_text, poker_hands, scoring_hand, disp_text
 end
 
 G.FUNCS.abn_uh_UI_set = function(e)
     local hand = G.GAME.current_round.current_hand
     if not hand then return end
-    local uh = hand.abn_underhand and Abandonia.Underhands[hand.abn_underhand]
-    if uh and uh.paint then
+    local keys = hand.abn_underhand_list
+    if keys and #keys > 0 then
         local t = G.TIMERS and G.TIMERS.REAL or 0
-        for i, c in ipairs(Abandonia.get_uh_colours()) do uh.paint(c, i, t) end
+        local uh = Abandonia.Underhands[keys[math.floor(t / 1.5) % #keys + 1]]
+        if uh and uh.paint then
+            for i, c in ipairs(Abandonia.get_uh_colours()) do uh.paint(c, i, t) end
+        end
     end
     e.config.object:update_text()
 end
@@ -305,6 +323,7 @@ function G.FUNCS.evaluate_round()
     local hand = G.GAME.current_round.current_hand
     if hand then
         hand.abn_underhand = nil
+        hand.abn_underhand_list = nil
         hand.abn_underhand_text = ""
     end
 end
@@ -312,17 +331,18 @@ end
 
 function Abandonia.get_underhand_value(original, value_type)
     local hand = G.GAME.current_round.current_hand
-    local key = hand and hand.abn_underhand
-    local uh = key and Abandonia.Underhands[key]
-    if not uh then return original end
+    local value = original
 
-    local state = G.GAME.abn_underhands and G.GAME.abn_underhands[key]
-    local lvl = (state and state.level or 1) - 1
+    for _, key in ipairs(hand and hand.abn_underhand_list or {}) do
+        local uh = Abandonia.Underhands[key]
+        local state = G.GAME.abn_underhands and G.GAME.abn_underhands[key]
+        local lvl = (state and state.level or 1) - 1
 
-    if value_type == "mult" then
-        return original * (uh.x_mult + uh.l_mult * lvl)
-    elseif value_type == "chips" then
-        return original * (uh.x_chips + uh.l_chips * lvl)
+        if value_type == "mult" then
+            value = value * (uh.x_mult + uh.l_mult * lvl)
+        elseif value_type == "chips" then
+            value = value * (uh.x_chips + uh.l_chips * lvl)
+        end
     end
-    return original
+    return value
 end
