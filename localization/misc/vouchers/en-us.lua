@@ -302,11 +302,18 @@ return {
           }
         }
       },
-	  v_abn_forbidden_fruit = {
-        name = "Forbidden Fruit",
+	  v_abn_skullduggery = {
+        name = "Skullduggery",
         text = {
           "Unlock {C:dark_edition}Underhands",
 		  "Raise all {C:attention}Blind Requirements{} by {C:attention}10%{} per {C:attention}Ante{}",
+        }
+      },
+	  v_abn_clandestine = {
+        name = "Clandestine",
+        text = {
+          "Up to {C:attention}2{} {C:dark_edition}Underhands{} can be active at once",
+		  "Raise all {C:attention}Blind Requirements{} by {C:attention}40%{}"
         }
       },
 	  v_abn_new_frontier = {
