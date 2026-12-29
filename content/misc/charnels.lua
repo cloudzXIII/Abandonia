@@ -1219,7 +1219,7 @@ SMODS.Consumable {
   end,
   
   abn_artist_credits = {
-    artist = "LittleSamu",
+    artist = "Shepcicle",
   },
 }
 
