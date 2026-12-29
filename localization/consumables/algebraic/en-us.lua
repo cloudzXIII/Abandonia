@@ -89,7 +89,7 @@ return {
 					"The next scoring hand",
 					"with only {C:attention}numbered{} cards",
 					"and atleast {C:attention}1 {C:dark_edition}modded{} rank",
-					"{C:{C:attention}}levels up{} all played cards",
+					"{C:attention}levels up{} all played cards",
 					"{C:planet}planet {C:attention}ranks{} before scoring and",
 					"gives {X:mult,C:white}X#1#{} Mult and",
 					"{X:chips,C:white}X#2#{} Chips"
