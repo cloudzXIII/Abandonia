@@ -561,6 +561,7 @@ SMODS.Consumable {
   can_use = function(self, card)
     return G.hand and #G.hand.cards > 0
   end,
+
   use = function(self, card, area, copier)
     G.E_MANAGER:add_event(Event({
       trigger = 'after',
@@ -684,15 +685,7 @@ SMODS.Consumable {
   end,
 
   can_use = function(self, card)
-    if G.hand and #G.hand.cards > 0 then
-      local target_ranks = { abn_11 = true, abn_12 = true, abn_13 = true, abn_14 = true }
-      for _, hand_card in ipairs(G.hand.cards) do
-        if target_ranks[hand_card.base.value] then
-          return true
-        end
-      end
-    end
-    return false
+    return G.hand and #G.hand.cards > 0
   end,
 
   use = function(self, card, area, copier)
@@ -798,17 +791,6 @@ SMODS.Consumable {
   abn_artist_credits = {
     artist = "Comykel",
   },
-
-  in_pool = function(self, args)
-    local target_ranks = { abn_11 = true, abn_12 = true, abn_13 = true, abn_14 = true }
-
-    for _, playing_card in ipairs(G.playing_cards or {}) do
-      if target_ranks[playing_card.base.value] then
-        return true
-      end
-    end
-    return false
-  end
 }
 
 SMODS.Consumable {
