@@ -11429,6 +11429,30 @@ return {
 		}
       },
 	  
+	  j_abn_locacaca = {
+        name = "Locacaca",
+        text = {
+		  {
+			"{C:attention}Hand Size{} can't go below {C:attention}#1#",
+		  },
+		  {
+			"Upone use, remove {C:687ee7}Perishable{}, {C:c0b2a3}Fragile{}, and {C:c75985}Eternal{} from joker to the",
+			"{C:attention}right{}, and also add the {C:676388}Weight{} sticker and {C:attention}Stone{} enhencement to it",
+		  },
+		  {
+			"{C:attention}Stone Cards{} retain their {C:attention}Rank{} and {C:attention}Suit{}, and if one with a {C:dark_edition}modded",
+			"{C:attention}suit{} is played, it gains a random {C:attention}Seal{} if it doesn't already have one",
+			"{C:attention}Non-Stone Cards{} are {C:red}destroyed{} after scoring"
+		  },
+		  {
+			"Levelling up a {C:attention}Slate Hand{} adds {C:gold}+#2#{} Ascension Power to it",
+			"If first hand is a {C:attention}Slate Hand{}, scoring {C:attention}Stone Cards{} become {C:dark_edition}Vintage",
+			"Upon playing any {C:attention}Slate Hand{}, each joker with the {C:attention}Stone",
+			"enhancement gives {C:chips}Chips{} equal to the base {C:chips}Chips{} of that hand"
+		  },
+		}
+      },
+	  
     },
 	Other = {
       -- Bio Blueprint tooltips

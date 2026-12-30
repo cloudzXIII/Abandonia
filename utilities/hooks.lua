@@ -720,6 +720,13 @@ function create_UIBox_current_hand_row(handname, simple, in_collection)
 				{n=G.UIT.B, config={w = 0.08, h = 0.01}}
 			}})
 		end
+		if G.GAME.hands[handname].abn_asc and G.GAME.hands[handname].abn_asc ~= 0 then
+			table.insert(insert_nodes.after, {n=G.UIT.T, config={text = "+", scale = 0.45, colour = G.C.YELLOW}})
+			table.insert(insert_nodes.after, {n=G.UIT.C, config={align = "cm", padding = 0.01, r = 0.1, colour = G.C.BLACK, minw = 1.1}, nodes={
+				{n=G.UIT.T, config={text = number_format(G.GAME.hands[handname].abn_asc, 1000000), scale = 0.45, colour = G.C.YELLOW}},
+				{n=G.UIT.B, config={w = 0.08, h = 0.01}}
+			}})
+		end
 		if G.GAME.hands[handname].abn_mayhem and G.GAME.hands[handname].abn_mayhem ~= 0 then
 			table.insert(insert_nodes.after, {n=G.UIT.T, config={text = "+", scale = 0.45, colour = G.C.UI.TEXT_LIGHT}})
 			table.insert(insert_nodes.after, {n=G.UIT.C, config={align = "cm", padding = 0.01, r = 0.1, colour = G.C.ABN_MAYHEM_DARK, minw = 1.1}, nodes={

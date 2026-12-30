@@ -473,9 +473,12 @@ ABN.calculate = function(self, context)
     end
   end
 
-  if context.initial_scoring_step and G.GAME.abn_underhands_unlocked and G.GAME.current_round.current_hand.abn_underhand then
-    local asc = G.GAME.abn_underhands[G.GAME.current_round.current_hand.abn_underhand].asc
-    if asc and asc ~= 0 then
+  if context.initial_scoring_step then
+	local asc = G.GAME.hands[context.scoring_name].abn_asc or 0
+	if G.GAME.abn_underhands_unlocked and G.GAME.current_round.current_hand.abn_underhand then
+      asc = asc + (G.GAME.abn_underhands[G.GAME.current_round.current_hand.abn_underhand].asc or 0)
+	end
+    if asc ~= 0 then
       return {asc = asc}
     end
   end
@@ -699,7 +702,9 @@ function Game:main_menu(change_context)
         trigger = "after", delay = 0.2, blocking = false, blockable = false,
         func = function()
           title_logo_card:juice_up(1, 0.5)
-          play_sound(ed.sound.sound, ed.sound.per, ed.sound.vol)
+          if ed.sound then
+            play_sound(ed.sound.sound, ed.sound.per, ed.sound.vol)
+          end
           return true
         end
       }))
