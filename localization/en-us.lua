@@ -1326,6 +1326,13 @@ return {
 	  ['abn_Slate Five of a Kind'] = "Slate Five of a Kind",
 	  ['abn_Slate Spectrum'] = "Slate Spectrum",
 	  ['abn_Slate Skeet Straight'] = "Slate Skeet Straight",
+	  
+	  -- Down Hands
+	  ["abn_Down"] = "Down",
+      ["abn_Down House"] = "Down House",
+      ["abn_Straight Down"] = "Straight Down",
+      ["abn_Down Five"] = "Down Five",
+      ["abn_Down Spectrum"] = "Down Spectrum",
 
       -- Paperback Crossmod
       ['abn_Rapture'] = 'Rapture',
@@ -1469,6 +1476,28 @@ return {
         "A Skeet Straight made of",
         "cards that shouldn't have suits"
 	  },
+	  
+	  -- Down Hands
+	  ["abn_Down"] = {
+          "2 cards of one suit, 2 cards of",
+          "another suit, and a Wild card",
+      },
+      ["abn_Down House"] = {
+          "A Down and a Full House",
+          "at the same time",
+      },
+      ["abn_Straight Down"] = {
+          "A Down and a Straight",
+          "at the same time",
+      },
+      ["abn_Down Five"] = {
+          "A Down and a Five of a Kind",
+          "at the same time",
+      },
+      ["abn_Down Spectrum"] = {
+          "2 cards of one suit, 2 cards of",
+          "another suit, and 2 Wild cards",
+      },
 
       -- Paperback Crossmod
       ['abn_Rapture'] = {
