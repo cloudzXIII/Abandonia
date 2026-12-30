@@ -61,3 +61,10 @@ add_planet("dbari", {x = 1, y = 10}, "abn_Slate Five of a Kind", "SuberbThing")
 add_planet("contraxia", {x = 0, y = 10}, "abn_Slate Straight", "SuberbThing")
 add_planet("earfk", {x = 2, y = 10}, "abn_Slate House", "SuberbThing")
 add_planet("fandiar", {x = 3, y = 10}, "abn_Slate Spectrum", "SuberbThing")
+add_planet("aegir", {x = 5, y = 8}, "abn_Down", "NiceCream")
+add_planet("dimidium", {x = 4, y = 9}, "abn_Down House", "NiceCream")
+add_planet("smertrios", {x = 3, y = 9}, "abn_Straight Down", "NiceCream")
+add_planet("xanth", {x = 2, y = 9}, "abn_Down Five", "NiceCream")
+add_planet("taal", {x = 5, y = 9}, "abn_Down Spectrum", "NiceCream")
+
+

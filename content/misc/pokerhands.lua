@@ -1195,3 +1195,166 @@ SMODS.PokerHand {
         return straight
     end
 }
+
+-- Down Hands
+
+function ABN.get_down(hand, wilds_needed)
+
+	if not (G.GAME and (G.GAME.abn_down_hands_unlocked or 0) > 0) then return {} end
+	
+    local wilds, naturals = {}, {}
+
+    for _, card in ipairs(hand) do
+        if SMODS.has_any_suit(card) then
+            table.insert(wilds, card)
+        elseif not SMODS.has_no_suit(card) then
+            table.insert(naturals, card)
+        end
+    end
+
+    if #wilds < wilds_needed then return {} end
+
+    for _, first in ipairs(SMODS.Suit.obj_buffer) do
+        for _, second in ipairs(SMODS.Suit.obj_buffer) do
+            if first ~= second then
+                local used, chosen = {}, {}
+                local spare = #wilds - wilds_needed
+                local complete = true
+
+                for _, suit in ipairs({ first, second }) do
+                    local found = 0
+
+                    for _, card in ipairs(naturals) do
+                        if found < 2 and not used[card] and card:is_suit(suit, nil, true) then
+                            used[card] = true
+                            table.insert(chosen, card)
+                            found = found + 1
+                        end
+                    end
+
+                    if 2 - found > spare then
+                        complete = false
+                        break
+                    end
+                    spare = spare - (2 - found)
+                end
+
+                if complete then
+                    for i = 1, #wilds - spare do
+                        table.insert(chosen, wilds[i])
+                    end
+                    return { chosen }
+                end
+            end
+        end
+    end
+
+    return {}
+end
+
+SMODS.PokerHandPart {
+    key = 'down',
+    func = function(hand)
+        return ABN.get_down(hand, 1)
+    end
+}
+
+SMODS.PokerHand {
+    key = 'Down',
+    visible = false,
+    chips = 50,
+    mult = 5,
+    l_chips = 3,
+    l_mult = 15,
+    example = {
+        { 'S_K', true },
+        { 'S_9', true },
+        { 'H_7', true },
+        { 'H_4', true },
+        { 'D_2', true, enhancement = "m_wild" },
+    },
+    evaluate = function(parts)
+        return parts.abn_down
+    end
+}
+
+SMODS.PokerHand {
+    key = 'Down House',
+    visible = false,
+    chips = 150,
+    mult = 15,
+    l_chips = 6,
+    l_mult = 20,
+    example = {
+        { 'S_Q', true },
+        { 'S_Q', true },
+        { 'H_Q', true },
+        { 'H_8', true },
+        { 'D_8', true, enhancement = "m_wild" },
+    },
+    evaluate = function(parts)
+        if #parts._3 < 1 or #parts._2 < 2 or not next(parts.abn_down) then return {} end
+        return { SMODS.merge_lists(parts._all_pairs, parts.abn_down) }
+    end
+}
+
+SMODS.PokerHand {
+    key = 'Straight Down',
+    visible = false,
+    chips = 120,
+    mult = 9,
+    l_chips = 9,
+    l_mult = 25,
+    example = {
+        { 'S_J', true },
+        { 'S_T', true },
+        { 'H_9', true },
+        { 'H_8', true },
+        { 'D_7', true, enhancement = "m_wild" },
+    },
+    evaluate = function(parts)
+        if not next(parts._straight) or not next(parts.abn_down) then return {} end
+        return { SMODS.merge_lists(parts._straight, parts.abn_down) }
+    end
+}
+
+SMODS.PokerHand {
+    key = 'Down Five',
+    visible = false,
+    chips = 170,
+    mult = 17,
+    l_chips = 12,
+    l_mult = 35,
+    above_hand = 'Flush Five',
+    example = {
+        { 'S_7', true },
+        { 'S_7', true },
+        { 'H_7', true },
+        { 'H_7', true },
+        { 'D_7', true, enhancement = "m_wild" },
+    },
+    evaluate = function(parts)
+        if not next(parts._5) or not next(parts.abn_down) then return {} end
+        return { SMODS.merge_lists(parts._5, parts.abn_down) }
+    end
+}
+
+SMODS.PokerHand {
+    key = 'Down Spectrum',
+    visible = false,
+    chips = 220,
+    mult = 19,
+    l_chips = 15,
+    l_mult = 40,
+    example = {
+        { 'S_A', true },
+        { 'S_J', true },
+        { 'H_9', true },
+        { 'H_6', true },
+        { 'D_4', true, enhancement = "m_wild" },
+        { 'C_2', true, enhancement = "m_wild" },
+    },
+    evaluate = function(parts, hand)
+        return ABN.get_down(hand, 2)
+    end
+}
