@@ -11453,6 +11453,14 @@ return {
 		}
       },
 	  
+	  j_abn_lesprit_nouveau = {
+        name = "L'Esprit Nouveau",
+        text = {
+          "Unlock {C:attention}Down Hands{}",
+		  "{C:attention}Wild{} cards are shuffled to the {C:attention}top{} the deck",
+		}
+      },
+	  
     },
 	Other = {
       -- Bio Blueprint tooltips
