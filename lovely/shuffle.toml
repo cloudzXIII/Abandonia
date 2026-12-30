@@ -116,6 +116,18 @@ if self == G.deck then
             table.insert(self.cards, card)
         end
     end
+	
+	-- L'Esprit Nouveau: Moves Wild cards to the top
+    local has_lesprit_nouveau = next(SMODS.find_card("j_abn_lesprit_nouveau"))
+    if has_lesprit_nouveau then
+        for i = #self.cards, 1, -1 do
+            local card = self.cards[i]
+            if SMODS.has_any_suit(card) then
+                table.remove(self.cards, i)
+                table.insert(self.cards, card)
+            end
+        end
+    end
 end
 '''
 match_indent = true
