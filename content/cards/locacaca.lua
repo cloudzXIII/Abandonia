@@ -49,8 +49,12 @@ SMODS.Joker{
 			local level_up = context.new_level - context.old_level
 			local hand = G.GAME.hands[context.scoring_name]
 			local cur_asc = hand.abn_asc or 0
-			if level_up > 0 or cur_asc > 0 then
-				hand.abn_asc = cur_asc + joker.ability.extra.asc * level_up
+			if level_up ~= 0 and (level_up > 0 or cur_asc > 0) then
+				hand.abn_asc = math.max(0, cur_asc + joker.ability.extra.asc * level_up)
+				return {
+					message = localize({type = "variable", key = level_up > 0 and "a_asc" or "a_asc_minus", vars = {joker.ability.extra.asc * level_up}}),
+					colour = G.C.YELLOW
+				}
 			end
 		end
 		if context.other_joker and context.other_joker.ability.abn_stk_stone and string.find(context.scoring_name, "abn_Slate") then
