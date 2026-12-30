@@ -1392,8 +1392,8 @@ SMODS.PokerHand {
     visible = false,
     chips = 21,
     mult = 7,
-    l_chips = 3,
-    l_mult = 15,
+    l_chips = 10,
+    l_mult = 11,
 	abn_is_blackjack_hand = true,
     example = {
         { 'S_K', true },
@@ -1409,8 +1409,8 @@ SMODS.PokerHand {
     visible = false,
     chips = 105,
     mult = 8,
-    l_chips = 3,
-    l_mult = 15,
+    l_chips = 18,
+    l_mult = 24,
 	abn_is_blackjack_hand = true,
     example = {
         { 'H_2', true },
@@ -1430,8 +1430,8 @@ SMODS.PokerHand {
     visible = false,
     chips = 121,
     mult = 11,
-    l_chips = 3,
-    l_mult = 15,
+    l_chips = 21,
+    l_mult = 42,
 	abn_is_blackjack_hand = true,
     example = {
         { 'S_2', true },
