@@ -310,6 +310,24 @@ return {
 		  "within any {C:attention}Jimbo Stake"
         }
       },
+
+      abn_down_hands = {
+        name = "Down Hands",
+        text = {
+          "Hand types that contain two",
+          "cards of one {C:hearts}suit{}, two cards of",
+          "another {C:clubs}suit{}, and a {C:attention}Wild Card"
+        }
+      },
+
+      abn_blackjack_hands = {
+        name = "Blackjack Hands",
+        text = {
+          "Hand types were played",
+          "cards' {C:attention}ranks{} add up to {C:attention}21",
+          "{C:attention}Aces{} can count as {C:attention}1{} or {C:attention}11"
+        }
+      },
       --#endregion
 
       --#region Flypaper Fly Types
@@ -1334,6 +1352,11 @@ return {
       ["abn_Down Five"] = "Down Five",
       ["abn_Down Spectrum"] = "Down Spectrum",
 
+      -- Blackjack Hands
+	  ["abn_Blackjack"] = "Blackjack",
+	  ["abn_Flush Blackjack"] = "Flush Blackjack",
+	  ["abn_Spectrum Blackjack"] = "Spectrum Blackjack",
+
       -- Paperback Crossmod
       ['abn_Rapture'] = 'Rapture',
       ['abn_Rapture Spectrum'] = 'Rapture Spectrum',
@@ -1497,6 +1520,20 @@ return {
       ["abn_Down Spectrum"] = {
           "2 cards of one suit, 2 cards of",
           "another suit, and 2 Wild cards",
+      },
+
+      -- Blackjack Hands
+      ["abn_Blackjack"] = {
+          "Any number of cards whose ranks add",
+          "up to 21 (Aces can count as 1 or 11)"
+      },
+      ["abn_Flush Blackjack"] = {
+          "Five cards of the same suit, whose ranks",
+          "up to 21 (Aces can count as 1 or 11)"
+      },
+      ["abn_Spectrum Blackjack"] = {
+          "Five cards of different suits, whose ranks",
+          "up to 21 (Aces can count as 1 or 11)"
       },
 
       -- Paperback Crossmod

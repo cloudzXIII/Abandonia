@@ -10,6 +10,10 @@ SMODS.Joker {
     eternal_compat = true,
     perishable_compat = true,
 
+	loc_vars = function(self, info_queue, joker)
+		info_queue[#info_queue + 1] = {set = "Other", key = "abn_down_hands"}
+	end,
+
     add_to_deck = function(self, card, from_debuff)
         G.GAME.abn_down_hands_unlocked = (G.GAME.abn_down_hands_unlocked or 0) + 1
     end,

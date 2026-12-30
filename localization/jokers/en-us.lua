@@ -11456,8 +11456,18 @@ return {
 	  j_abn_lesprit_nouveau = {
         name = "L'Esprit Nouveau",
         text = {
-          "Unlock {C:attention}Down Hands{}",
+          "Unlocks {C:attention}Down Hands",
 		  "{C:attention}Wild{} cards are shuffled to the {C:attention}top{} the deck",
+		}
+      },
+	  
+	  j_abn_casino_loadout = {
+        name = "Casino Loadout",
+        text = {
+          "Unlocks {C:attention}Blackjack Hands",
+		  "Gives {C:money}money{} equal to the combined",
+          "{C:attention}levels{} of known Blackjack hands",
+          "{C:inactive}(Currently: {C:money}$#1#{C:inactive})"
 		}
       },
 	  

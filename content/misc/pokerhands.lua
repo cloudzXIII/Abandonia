@@ -1358,3 +1358,90 @@ SMODS.PokerHand {
         return ABN.get_down(hand, 2)
     end
 }
+
+function ABN.get_blackjack(hand)
+	if not (G.GAME and (G.GAME.abn_blackjack_unlocked or 0) > 0) then return {} end
+	
+	local rank_cards = {}
+    local rank_total = 0
+	local aces = 0
+
+    for _, card in ipairs(hand) do
+        if not SMODS.has_no_rank(card) then
+			table.insert(rank_cards, card)
+            rank_total = rank_total + card.base.nominal
+			if card.base.id == 14 then aces = aces + 1 end
+        end
+    end
+
+	while rank_total > 21 and aces > 0 do
+		rank_total = rank_total - 10
+		aces = aces - 1
+	end
+
+	return rank_total == 21 and {rank_cards} or {}
+end
+
+SMODS.PokerHandPart {
+    key = 'blackjack',
+    func = ABN.get_blackjack
+}
+
+SMODS.PokerHand {
+    key = 'Blackjack',
+    visible = false,
+    chips = 21,
+    mult = 7,
+    l_chips = 3,
+    l_mult = 15,
+	abn_is_blackjack_hand = true,
+    example = {
+        { 'S_K', true },
+        { 'C_A', true },
+    },
+    evaluate = function(parts)
+        return parts.abn_blackjack
+    end
+}
+
+SMODS.PokerHand {
+    key = 'Flush Blackjack',
+    visible = false,
+    chips = 105,
+    mult = 8,
+    l_chips = 3,
+    l_mult = 15,
+	abn_is_blackjack_hand = true,
+    example = {
+        { 'H_2', true },
+        { 'H_3', true },
+        { 'H_4', true },
+        { 'H_5', true },
+        { 'H_7', true },
+    },
+    evaluate = function(parts)
+		if not next(parts._flush) or not next(parts.abn_blackjack) then return {} end
+		return { SMODS.merge_lists(parts._flush, parts.abn_blackjack) }
+    end
+}
+
+SMODS.PokerHand {
+    key = 'Spectrum Blackjack',
+    visible = false,
+    chips = 121,
+    mult = 11,
+    l_chips = 3,
+    l_mult = 15,
+	abn_is_blackjack_hand = true,
+    example = {
+        { 'S_2', true },
+        { 'D_2', true, enhancement = "m_wild" },
+        { 'H_4', true },
+        { 'C_5', true },
+        { 'D_8', true },
+    },
+    evaluate = function(parts)
+		if not next(parts.abn_spectrum) or not next(parts.abn_blackjack) then return {} end
+		return { SMODS.merge_lists(parts.abn_spectrum, parts.abn_blackjack) }
+    end
+}
