@@ -17,6 +17,7 @@ SMODS.Joker {
     if consumable then
       info_queue[#info_queue + 1] = consumable
     end
+    info_queue[#info_queue + 1] = { key = 'e_negative_consumable', set = 'Edition', config = { extra = 1 } }
 
     local last_used_name = consumable and localize({ type = 'name_text', key = consumable.key, set = consumable.set }) or
         localize('k_none')
@@ -59,7 +60,8 @@ SMODS.Joker {
               func = function()
                 SMODS.add_card {
                   set = card.ability.extra.set,
-                  key = G.GAME.abn.last_consumable_used[card.ability.extra.set]
+                  key = G.GAME.abn.last_consumable_used[card.ability.extra.set],
+                  edition = "e_negative"
                 }
                 G.GAME.consumeable_buffer = 0
                 return true

@@ -7988,15 +7988,15 @@ return {
         name = "RAM Joker",
         text = {
           {
-            "This Joker gains {C:white,X:mult}X#4#{} Chips",
+            "This Joker gains {C:white,X:chips}X#4#{} Chips",
             "when a {C:dark_edition}Modded{} consumable is sold,",
             "gains {C:white,X:mult}X#2#{} Mult when a",
             "{C:inactive}Vanilla{} consumable is sold",
-            "{C:inactive}(Currently {C:white,X:mult}X#1#{} Chips, {C:white,X:mult}X#3#{C:inactive} Mult)"
+            "{C:inactive}(Currently {C:white,X:chips}X#1#{} Chips, {C:white,X:mult}X#3#{C:inactive} Mult)"
           },
           {
-            "When {C:attention}Big Blind{} is selected, create",
-            "the last {C:ram}RAM{} card used this run",
+            "When {C:attention}Big Blind{} is selected, create a {C:dark_edition}Negative",
+            "copy of the last {C:ram}RAM{} card used this run",
             "{C:inactive}(Currently{} {C:ram}#5#{C:inactive})"
           }
         }
