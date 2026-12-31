@@ -1356,6 +1356,8 @@ return {
 	  ["abn_Blackjack"] = "Blackjack",
 	  ["abn_Flush Blackjack"] = "Flush Blackjack",
 	  ["abn_Spectrum Blackjack"] = "Spectrum Blackjack",
+	  ["abn_Spectrum Blackjack House"] = "Spectrum Blackjack House",
+	  ["abn_Straight Blackjack"] = "Straight Blackjack",
 
       -- Paperback Crossmod
       ['abn_Rapture'] = 'Rapture',
@@ -1528,12 +1530,20 @@ return {
           "up to 21 (Aces can count as 1 or 11)"
       },
       ["abn_Flush Blackjack"] = {
-          "Five cards of the same suit, whose ranks",
+          "Five cards of the same suit, whose ranks add",
           "up to 21 (Aces can count as 1 or 11)"
       },
       ["abn_Spectrum Blackjack"] = {
-          "Five cards of different suits, whose ranks",
+          "Five cards of different suits, whose ranks add",
           "up to 21 (Aces can count as 1 or 11)"
+      },
+      ["abn_Spectrum Blackjack House"] = {
+          "A Spectrum House, whose ranks also add",
+          "up to 21 (Aces can count as 1 or 11)"
+      },
+      ["abn_Straight Blackjack"] = {
+          "Six cards of consecutive ranks, whose ranks",
+          "also add up to 21 (Aces can count as 1 or 11)"
       },
 
       -- Paperback Crossmod

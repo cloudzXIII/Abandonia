@@ -1445,3 +1445,47 @@ SMODS.PokerHand {
 		return { SMODS.merge_lists(parts.abn_spectrum, parts.abn_blackjack) }
     end
 }
+
+SMODS.PokerHand {
+    key = 'Spectrum Blackjack House',
+    visible = false,
+    chips = 28,
+    mult = 52,
+    l_chips = 28,
+    l_mult = 50,
+	abn_is_blackjack_hand = true,
+	above_hand = 'abn_Spectrum House',
+    example = {
+        { 'D_3', true },
+        { 'C_3', true, enhancement = "m_wild" },
+        { 'C_5', true },
+        { 'S_5', true },
+        { 'H_5', true },
+    },
+    evaluate = function(parts)
+		if #parts._3 < 1 or #parts._2 < 2 or not next(parts.abn_spectrum) or not next(parts.abn_blackjack) then return {} end
+		return { SMODS.merge_lists(parts.abn_spectrum, parts.abn_blackjack, parts._all_pairs) }
+    end
+}
+
+SMODS.PokerHand {
+    key = 'Straight Blackjack',
+    visible = false,
+    chips = 35,
+    mult = 49,
+    l_chips = 27,
+    l_mult = 41,
+	abn_is_blackjack_hand = true,
+    example = {
+        { 'D_A', true },
+        { 'C_2', true },
+        { 'C_3', true },
+        { 'S_4', true },
+        { 'H_5', true },
+        { 'S_6', true },
+    },
+    evaluate = function(parts, hand)
+		if not next(parts._straight) or not next(parts.abn_blackjack) or #hand < 6 then return {} end
+		return { SMODS.merge_lists(parts._straight, parts.abn_blackjack) }
+    end
+}
