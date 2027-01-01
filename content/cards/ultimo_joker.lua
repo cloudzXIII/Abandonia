@@ -2,11 +2,6 @@
 SMODS.Joker {
   key = 'ultimo_joker',
 
-  loc_vars = function(self, info_queue, card)
-    local cae = card.ability.extra
-    return { vars = { cae.repetitions } }
-  end,
-
   rarity = 3,
   atlas = 'ABNJokerSheet4',
   pos = { x = 3, y = 1 },
@@ -14,38 +9,28 @@ SMODS.Joker {
   discovered = false,
   blueprint_compat = true,
 
-  config = { extra = { repetitions = 0 } },
   calculate = function(self, card, context)
-    if context.before and not context.blueprint then
-      local enhancements = {}
-      for _, v in ipairs(context.scoring_hand) do
-        if v.set == "Enhanced" then
-          enhancements[v.config.center.key] = true
+    if context.before then
+      local enhancements = 0
+      for _, c in ipairs(context.scoring_hand) do
+        if ABN.has_vanilla_enh(c) then
+          enhancements = enhancements + 1
         end
       end
 
-      local unique_enhancements = 0
-      for _ in pairs(enhancements) do
-        unique_enhancements = unique_enhancements + 1
-      end
+      if enhancements > 0 then
+        G.abn_rescore_cards = G.abn_rescore_cards or {}
+        for i = 1, enhancements do
+          table.insert(G.abn_rescore_cards, context.scoring_hand)
+        end
 
-      card.ability.extra.repetitions = unique_enhancements
-    end
-    if context.repetition and context.cardarea == G.play and card.ability.extra.repetitions > 0 then
-      return {
-        repetitions = card.ability.extra.repetitions
-      }
+        if G.GAME.current_round.hands_played == 0 and not SMODS.PokerHands[context.scoring_name].original_mod and ABN.has_vanilla_enh(card) then
+          return {level_up = enhancements}
+        end
+      end
     end
   end,
   abn_artist_credits = {
     artist = "Revenge",
   },
-  in_pool = function(self, args)
-    local uniques = 0
-	for key, count in pairs(ABN.deck_state_table("enhancements")) do
-	  if count > 0 then uniques = uniques + 1 end
-      if uniques >= 5 then return true end
-	end
-    return false
-  end,
 }

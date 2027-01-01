@@ -9915,9 +9915,16 @@ return {
       j_abn_ultimo_joker = {
         name = "Ultimo Joker",
         text = {
-          "Retrigger all played cards",
-          "once for every unique",
-          "{C:attention}Enhancement{} in scoring hand"
+          {
+            "{C:attention}Rescore{} all played cards once for every card",
+            "with a {C:inactive}vanilla {C:attention}enhancement{} in scoring hand"
+          },
+          {
+            "If {C:attention}first played hand{} this round is a {C:inactive}vanilla",
+            "hand, and this joker has a {C:inactive}vanilla {C:attention}enhancement,",
+            "{C:attention}level up{} that hand a number of times equal to the",
+            "number of scoring cards with {C:inactive}vanilla {C:attention}enhancements"
+          },
         }
       },
 
@@ -11471,6 +11478,26 @@ return {
 		}
       },
 	  
+	  j_abn_potemkins_croupier = {
+        name = "Potemkin's Croupier",
+        text = {
+		  {
+			"Unlocks {C:attention}Blackjack{} and {C:attention}Down Hands",
+		  },
+		  {
+			"Playing any {C:attention}Blackjack Hand{} will {C:attention}level{} it up",
+			"before scoring, but cost {C:money}money{} equal to its {C:attention}level",
+			"If total money is {C:money}-$#1#{} or less, {C:red}self-destructs"
+		  },
+		  {
+            "Playing any {C:attention}Down Hand{} grants",
+            "{C:money}money{} equal to its level",
+			"If this joker has the {C:attention}Steel{} enhancement,",
+			"{C:attention}level up{} any played {C:attention}Down Hand{} before scoring"
+		  },
+		}
+      },
+	  
     },
 	Other = {
       -- Bio Blueprint tooltips
@@ -11587,6 +11614,44 @@ return {
     },
   },
   misc = {
+    quips = {
+      abn_gambit_destroy = {
+        "Every man has a price to",
+        "charge, and a price to pay."
+      },
+      abn_gambit_discard = {
+        "I'm a thief when all else",
+        "fails... and all else failed."
+      },
+      abn_gambit_facedown = {
+        "Playing for keeps is",
+        "still playing, mon ami,",
+        "so take a card... any card!"
+      },
+      abn_gambit_fivecards = {
+        "Gambit ain't no pirate,",
+        "chère. He only take what",
+        "deserve to be taken!"
+      },
+      abn_gambit_greeting = {
+        "The name's Remy LeBeau,",
+        "Le Diable Blanc. But you",
+        "can call me the Gambit."
+      },
+      abn_gambit_moddedhand = {
+        "Gonna get flashier than",
+        "Mardi Gras 'round here!"
+      },
+      j_abn_potemkins_croupier_blackjack = {
+        "The wheel of fate is turning!"
+      },
+      j_abn_potemkins_croupier_down = {
+        "Heaven or Hell"
+      },
+      j_abn_potemkins_croupier_suicide = {
+        "I served my nation well..."
+      },
+    },
     dictionary = {
       -- Jevil effects
       abn_unique_suit_1 = {

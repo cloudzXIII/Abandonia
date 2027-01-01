@@ -919,35 +919,6 @@ return {
 
   },
   misc = {
-    quips = {
-      abn_gambit_destroy = {
-        "Every man has a price to",
-        "charge, and a price to pay."
-      },
-      abn_gambit_discard = {
-        "I'm a thief when all else",
-        "fails... and all else failed."
-      },
-      abn_gambit_facedown = {
-        "Playing for keeps is",
-        "still playing, mon ami,",
-        "so take a card... any card!"
-      },
-      abn_gambit_fivecards = {
-        "Gambit ain't no pirate,",
-        "chère. He only take what",
-        "deserve to be taken!"
-      },
-      abn_gambit_greeting = {
-        "The name's Remy LeBeau,",
-        "Le Diable Blanc. But you",
-        "can call me the Gambit."
-      },
-      abn_gambit_moddedhand = {
-        "Gonna get flashier than",
-        "Mardi Gras 'round here!"
-      },
-    },
     challenge_names = {},
     dictionary = {
       -- Misc

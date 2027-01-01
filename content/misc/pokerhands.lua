@@ -1266,6 +1266,7 @@ SMODS.PokerHand {
     mult = 5,
     l_chips = 3,
     l_mult = 15,
+	abn_is_down_hand = true,
     example = {
         { 'S_K', true },
         { 'S_9', true },
@@ -1285,6 +1286,7 @@ SMODS.PokerHand {
     mult = 15,
     l_chips = 6,
     l_mult = 20,
+	abn_is_down_hand = true,
     example = {
         { 'S_Q', true },
         { 'S_Q', true },
@@ -1305,6 +1307,7 @@ SMODS.PokerHand {
     mult = 9,
     l_chips = 9,
     l_mult = 25,
+	abn_is_down_hand = true,
     example = {
         { 'S_J', true },
         { 'S_T', true },
@@ -1325,6 +1328,7 @@ SMODS.PokerHand {
     mult = 17,
     l_chips = 12,
     l_mult = 35,
+	abn_is_down_hand = true,
     above_hand = 'Flush Five',
     example = {
         { 'S_7', true },
@@ -1346,6 +1350,7 @@ SMODS.PokerHand {
     mult = 19,
     l_chips = 15,
     l_mult = 40,
+	abn_is_down_hand = true,
     example = {
         { 'S_A', true },
         { 'S_J', true },

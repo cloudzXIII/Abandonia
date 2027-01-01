@@ -973,6 +973,20 @@ ABN.is_vanilla_enh = function(enh_key)
   end
 end
 
+ABN.has_vanilla_enh = function(card)
+	if not card or not card.ability then return false end
+	if card.playing_card then
+		for key in pairs(SMODS.get_enhancements(card) or {}) do
+			if not G.P_CENTERS[key].original_mod then
+				return true
+			end
+		end
+		return false
+	else
+		return card.ability.abn_stk_mult or card.ability.abn_stk_bonus or card.ability.abn_stk_gold or card.ability.abn_stk_steel or card.ability.abn_stk_glass or card.ability.abn_stk_stone or card.ability.abn_stk_lucky
+	end
+end
+
 ABN.get_unique_played_poker_hands = function()
   local played = 0
   for i, v in pairs(G.GAME.hands) do
@@ -1309,4 +1323,50 @@ function ABN.suit_shade_tooltip(shade)
 		end
 	end
 	return {set = "Other", key = "abn_"..shade.."_suit", vars = {elements = {{n = G.UIT.C, config = {align = "cm"}, nodes = nodes}}}}
+end
+
+function ABN.joker_say_stuff(joker, key, n)
+	if joker.abn_talking then return false end
+	joker.abn_talking = true
+	if not joker.children.abn_speech_bubble then
+		joker.children.abn_speech_bubble = UIBox{
+			definition = G.UIDEF.speech_bubble(key, {quip = true}),
+			config = {align = "bm", offset = {x = 0, y = 0}, parent = joker}
+		}
+		joker.children.abn_speech_bubble:set_role{
+			role_type = 'Minor',
+			xy_bond = 'Weak',
+			r_bond = 'Strong',
+			major = joker,
+		}
+		joker.children.abn_speech_bubble.states.visible = false
+	end
+	local i = 0
+	joker.abn_event = function()
+		return Event({
+			trigger = 'after',
+			delay = 0.13 * G.SETTINGS.GAMESPEED,
+			blockable = false,
+			blocking = false,
+			func = function()
+				if joker.children.abn_speech_bubble then joker.children.abn_speech_bubble.states.visible = true end
+				i = i + 1
+				--For timing purposes, allow an extra silent iteration before speech bubble disappears
+				if i > n then
+					if joker.children.abn_speech_bubble then
+						joker.children.abn_speech_bubble:remove()
+						joker.children.abn_speech_bubble = nil
+					end
+					joker.abn_talking = false
+				else
+					if i <= math.floor(n/3 + 0.5) and i % 2 == 0 then joker:juice_up() end
+					play_sound("voice"..math.random(1, 11), (math.random()*0.2+1), 0.5)
+					G.E_MANAGER:add_event(joker.abn_event())
+				end
+				return true
+			end
+		})
+	end
+	G.E_MANAGER:add_event(joker.abn_event())
+	return true
 end
